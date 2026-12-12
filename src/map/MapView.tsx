@@ -44,6 +44,8 @@ interface Props {
   coveredRight?: number
   /** Overlays drawn over the map, e.g. the side panel. */
   children?: ReactNode
+  /** Sizes the viewport: the map fills whatever height the page gives it. */
+  className?: string
 }
 
 const asTransform = (v: View) => zoomIdentity.translate(v.x, v.y).scale(v.k)
@@ -64,7 +66,14 @@ function clamped(z: ZoomBehavior<SVGSVGElement, unknown>, v: View, w: number, h:
  * The pannable, zoomable Map of Paths. d3-zoom owns the transform and writes it straight to the
  * <g> through a ref, so React never re-renders during a drag or zoom (R2).
  */
-export function MapView({ patches, selectedId, onSelect, coveredRight = 0, children }: Props) {
+export function MapView({
+  patches,
+  selectedId,
+  onSelect,
+  coveredRight = 0,
+  children,
+  className,
+}: Props) {
   const svgRef = useRef<SVGSVGElement>(null)
   const worldRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -186,7 +195,7 @@ export function MapView({ patches, selectedId, onSelect, coveredRight = 0, child
   }
 
   return (
-    <div className={s.viewport}>
+    <div className={className ? `${s.viewport} ${className}` : s.viewport}>
       {/* Keyboard users reach each patch with Tab; the map itself pans with the mouse. */}
       <svg ref={svgRef} className={s.svg} onClick={onClick} onKeyDown={onKeyDown}>
         <g ref={worldRef}>

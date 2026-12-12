@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: calc(210 * var(--u)) auto 1fr;
   align-items: center;
-  min-height: 46px;
+  min-height: var(--footer-height);
   padding: 0 calc(36 * var(--u)) 0 var(--title-gutter);
   font-size: var(--text-small);
   line-height: 1;

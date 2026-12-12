@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { Page } from '../components/Page.tsx'
 import { mapActions } from '../content/map.ts'
@@ -22,6 +22,16 @@ export function MapPage() {
     [setParams],
   )
 
+  // The map block fills one screen. Opening a patch scrolls the header away, so the whole map
+  // and the side panel are in view and the panel's own scrollbar is the only one that matters.
+  const stageRef = useRef<HTMLDivElement>(null)
+  const selectedId = selected?.id ?? null
+  useEffect(() => {
+    if (!selectedId) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    stageRef.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+  }, [selectedId])
+
   useEffect(() => {
     if (!selected) return
     const onKey = (e: KeyboardEvent) => {
@@ -33,27 +43,30 @@ export function MapPage() {
 
   return (
     <Page title={pages.map.title}>
-      <div className={s.actions}>
-        {[mapActions.addPatch, mapActions.search].map((label) => (
-          <button
-            key={label}
-            type="button"
-            className={s.action}
-            aria-disabled="true"
-            title={mapActions.notInPrototype}
-          >
-            <span className={s.actionText}>{label}</span>
-          </button>
-        ))}
+      <div ref={stageRef} className={s.stage}>
+        <div className={s.actions}>
+          {[mapActions.addPatch, mapActions.search].map((label) => (
+            <button
+              key={label}
+              type="button"
+              className={s.action}
+              aria-disabled="true"
+              title={mapActions.notInPrototype}
+            >
+              <span className={s.actionText}>{label}</span>
+            </button>
+          ))}
+        </div>
+        <MapView
+          patches={patches}
+          selectedId={selectedId}
+          onSelect={select}
+          coveredRight={selected ? PANEL_WIDTH : 0}
+          className={s.map}
+        >
+          {selected && <SidePanel patch={selected} onClose={() => select(null)} />}
+        </MapView>
       </div>
-      <MapView
-        patches={patches}
-        selectedId={selected?.id ?? null}
-        onSelect={select}
-        coveredRight={selected ? PANEL_WIDTH : 0}
-      >
-        {selected && <SidePanel patch={selected} onClose={() => select(null)} />}
-      </MapView>
     </Page>
   )
 }

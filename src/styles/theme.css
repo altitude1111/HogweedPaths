@@ -73,4 +73,5 @@
   --title-gutter: calc(30 * var(--u));
   --tile-aspect: 1918 / 475; /* one full-width row of the atlas page */
   --tile-radius: calc(150 * var(--u)); /* stadium corners: circular, r 150 in every Figma frame */
+  --footer-height: 46px; /* one line; the map page fills the screen above it */
 }
