@@ -1,0 +1,6030 @@
+{
+ "id": "132:34713",
+ "name": "artifacts",
+ "type": "FRAME",
+ "children": [
+  {
+   "id": "132:34714",
+   "name": "artifacts",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 36.2,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 11927,
+    "y": 11843,
+    "width": 1835,
+    "height": 155
+   },
+   "characters": "artifacts",
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 129.49,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 132.08,
+    "lineHeightPx": 155.39,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34715",
+   "name": "We used to count the taller stems on our way to the Study Centre. My sister started at the corner of SPC 3. I started where the path turned. We never got the same number. See the memory →",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 12521,
+    "y": 12041,
+    "width": 398,
+    "height": 110
+   },
+   "characters": "We used to count the taller stems on our way \nto the Study Centre. My sister started at the corner of SPC 3. I started where the path turned. We never got the same number.\nSee the memory →",
+   "styleOverrideTable": {
+    "54": {
+     "fontFamily": "Inter Display",
+     "fontPostScriptName": "InterDisplay-Bold",
+     "fontStyle": "Bold",
+     "fontWeight": 700,
+     "textDecoration": "UNDERLINE",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ]
+    }
+   },
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-Regular",
+    "fontStyle": "Regular",
+    "fontWeight": 400,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34716",
+   "name": "Selected zone:",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 11927,
+    "y": 12009,
+    "width": 298,
+    "height": 22
+   },
+   "characters": "Selected zone:",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-SemiBold",
+    "fontStyle": "SemiBold",
+    "fontWeight": 600,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34717",
+   "name": "Ruropolis S18, Zone M34 Open the path map →",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 11927,
+    "y": 12041,
+    "width": 298,
+    "height": 44
+   },
+   "characters": "Ruropolis S18, Zone M34\nOpen the path map →",
+   "styleOverrideTable": {
+    "73": {
+     "fontFamily": "Inter Display",
+     "fontPostScriptName": "InterDisplay-SemiBold",
+     "fontStyle": "SemiBold",
+     "fontWeight": 600,
+     "textDecoration": "UNDERLINE",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ]
+    },
+    "76": {
+     "fontFamily": "Inter Display",
+     "fontPostScriptName": "InterDisplay-SemiBold",
+     "fontStyle": "SemiBold",
+     "fontWeight": 600,
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ]
+    }
+   },
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-Regular",
+    "fontStyle": "Regular",
+    "fontWeight": 400,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34718",
+   "name": "Zone growth:",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 13008,
+    "y": 12009,
+    "width": 298,
+    "height": 22
+   },
+   "characters": "Zone growth:",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-SemiBold",
+    "fontStyle": "SemiBold",
+    "fontWeight": 600,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34719",
+   "name": "↑ 567 m² correspond to the expected seasonal range",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 13008,
+    "y": 12041,
+    "width": 257,
+    "height": 60
+   },
+   "characters": "↑ 567 m²\ncorrespond to the expected seasonal range",
+   "styleOverrideTable": {
+    "82": {
+     "fontFamily": "Inter Display",
+     "fontPostScriptName": "InterDisplay-Medium",
+     "fontStyle": "Medium",
+     "fontWeight": 500,
+     "lineHeightPx": 19.8,
+     "lineHeightPercent": 90.91,
+     "lineHeightPercentFontSize": 110,
+     "lineHeightUnit": "FONT_SIZE_%"
+    },
+    "83": {
+     "fontFamily": "Inter Display",
+     "fontPostScriptName": "InterDisplay-Medium",
+     "fontStyle": "Medium",
+     "fontWeight": 500,
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "lineHeightPx": 19.8,
+     "lineHeightPercent": 90.91,
+     "lineHeightPercentFontSize": 110,
+     "lineHeightUnit": "FONT_SIZE_%"
+    }
+   },
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-SemiBold",
+    "fontStyle": "SemiBold",
+    "fontWeight": 600,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 19.8,
+    "lineHeightPercent": 90.91,
+    "lineHeightPercentFontSize": 110,
+    "lineHeightUnit": "FONT_SIZE_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34720",
+   "name": "The memory from Solar Day 21:",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 12521,
+    "y": 12009,
+    "width": 298,
+    "height": 22
+   },
+   "characters": "The memory from Solar Day 21:",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-SemiBold",
+    "fontStyle": "SemiBold",
+    "fontWeight": 600,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34721",
+   "name": "887:56",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 13639,
+    "y": 12004,
+    "width": 128,
+    "height": 48
+   },
+   "characters": "887:56",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-Regular",
+    "fontStyle": "Regular",
+    "fontWeight": 400,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "RIGHT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 1.2,
+    "lineHeightPx": 48.4,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34722",
+   "name": "Since the last recorded visit",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 13380,
+    "y": 12053,
+    "width": 387,
+    "height": 22
+   },
+   "characters": "Since the last recorded visit",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-SemiBold",
+    "fontStyle": "SemiBold",
+    "fontWeight": 600,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "RIGHT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34723",
+   "name": "Group 2087333131",
+   "type": "GROUP",
+   "children": [
+    {
+     "id": "132:34724",
+     "name": "Group 2087333118",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "132:34725",
+       "name": "Group 2087333113",
+       "type": "GROUP",
+       "rotation": 0,
+       "children": [
+        {
+         "id": "132:34726",
+         "name": "Ellipse 125",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12564.29,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34727",
+         "name": "Ellipse 132",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12654.38,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34728",
+         "name": "Ellipse 126",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12474.15,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34729",
+         "name": "Ellipse 130",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12384.14,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34730",
+         "name": "Ellipse 127",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12564.29,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34731",
+         "name": "Ellipse 133",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "fillOverrideTable": {
+          "1": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12654.38,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34732",
+         "name": "Ellipse 128",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12384.01,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34733",
+         "name": "Ellipse 131",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12294,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34734",
+         "name": "Ellipse 129",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12474.15,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34735",
+         "name": "Ellipse 6676",
+         "type": "VECTOR",
+         "fillOverrideTable": {
+          "59": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12294,
+          "y": 17611.61,
+          "width": 475.89,
+          "height": 433.58
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokeWeight": 0.36,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "absoluteBoundingBox": {
+        "x": 12294,
+        "y": 17525,
+        "width": 475.89,
+        "height": 520.19
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34736",
+       "name": "Arrow 15",
+       "type": "VECTOR",
+       "rotation": -1.57,
+       "fillOverrideTable": {
+        "3": null,
+        "4": null
+       },
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 12531.67,
+        "y": 17710,
+        "width": 0,
+        "height": 40
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34737",
+       "name": "Ellipse 161",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12526.67,
+        "y": 17984,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34738",
+       "name": "Ellipse 164",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12526.67,
+        "y": 17928,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34739",
+       "name": "Ellipse 163",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12526.67,
+        "y": 17852,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 12294,
+      "y": 17525,
+      "width": 475.89,
+      "height": 520.19
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34740",
+     "name": "Group 2087333125",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "132:34741",
+       "name": "Group 2087333113",
+       "type": "GROUP",
+       "rotation": 0,
+       "children": [
+        {
+         "id": "132:34742",
+         "name": "Ellipse 125",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13220.29,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34743",
+         "name": "Ellipse 132",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13310.38,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34744",
+         "name": "Ellipse 126",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13130.15,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34745",
+         "name": "Ellipse 130",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13040.14,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34746",
+         "name": "Ellipse 127",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13220.29,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34747",
+         "name": "Ellipse 133",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "fillOverrideTable": {
+          "1": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13310.38,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34748",
+         "name": "Ellipse 128",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13040.01,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34749",
+         "name": "Ellipse 131",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12950,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34750",
+         "name": "Ellipse 129",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13130.15,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34751",
+         "name": "Ellipse 6676",
+         "type": "VECTOR",
+         "fillOverrideTable": {
+          "59": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12950,
+          "y": 17611.61,
+          "width": 475.89,
+          "height": 433.58
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokeWeight": 0.36,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "absoluteBoundingBox": {
+        "x": 12950,
+        "y": 17525,
+        "width": 475.89,
+        "height": 520.19
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34752",
+       "name": "Arrow 15",
+       "type": "VECTOR",
+       "rotation": -1.57,
+       "fillOverrideTable": {
+        "3": null,
+        "4": null
+       },
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 13187.67,
+        "y": 17710,
+        "width": 0,
+        "height": 40
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34753",
+       "name": "Ellipse 161",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13182.67,
+        "y": 17984,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34754",
+       "name": "Ellipse 164",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13182.67,
+        "y": 17928,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34755",
+       "name": "Ellipse 163",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13182.67,
+        "y": 17852,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 12950,
+      "y": 17525,
+      "width": 475.89,
+      "height": 520.19
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34756",
+     "name": "Group 2087333129",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "132:34757",
+       "name": "Group 2087333113",
+       "type": "GROUP",
+       "rotation": 0,
+       "children": [
+        {
+         "id": "132:34758",
+         "name": "Ellipse 125",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13872.29,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34759",
+         "name": "Ellipse 132",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13962.38,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34760",
+         "name": "Ellipse 126",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13782.15,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34761",
+         "name": "Ellipse 130",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13692.14,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34762",
+         "name": "Ellipse 127",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13872.29,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34763",
+         "name": "Ellipse 133",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "fillOverrideTable": {
+          "1": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13962.38,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34764",
+         "name": "Ellipse 128",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13692.01,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34765",
+         "name": "Ellipse 131",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13602,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34766",
+         "name": "Ellipse 129",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13782.15,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34767",
+         "name": "Ellipse 6676",
+         "type": "VECTOR",
+         "fillOverrideTable": {
+          "59": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13602,
+          "y": 17611.61,
+          "width": 475.89,
+          "height": 433.58
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokeWeight": 0.36,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "absoluteBoundingBox": {
+        "x": 13602,
+        "y": 17525,
+        "width": 475.89,
+        "height": 520.19
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34768",
+       "name": "Arrow 15",
+       "type": "VECTOR",
+       "rotation": -1.57,
+       "fillOverrideTable": {
+        "3": null,
+        "4": null
+       },
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 13839.67,
+        "y": 17710,
+        "width": 0,
+        "height": 40
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34769",
+       "name": "Ellipse 161",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13834.67,
+        "y": 17984,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34770",
+       "name": "Ellipse 164",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13834.67,
+        "y": 17928,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34771",
+       "name": "Ellipse 163",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13834.67,
+        "y": 17852,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 13602,
+      "y": 17525,
+      "width": 475.89,
+      "height": 520.19
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34772",
+     "name": "Group 2087333130",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "132:34773",
+       "name": "Group 2087333113",
+       "type": "GROUP",
+       "rotation": 0,
+       "children": [
+        {
+         "id": "132:34774",
+         "name": "Ellipse 125",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11912.29,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34775",
+         "name": "Ellipse 132",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12002.38,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34776",
+         "name": "Ellipse 126",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11822.15,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34777",
+         "name": "Ellipse 130",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11732.14,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34778",
+         "name": "Ellipse 127",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11912.29,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34779",
+         "name": "Ellipse 133",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "fillOverrideTable": {
+          "1": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12002.38,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34780",
+         "name": "Ellipse 128",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11732.01,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34781",
+         "name": "Ellipse 131",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11642,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34782",
+         "name": "Ellipse 129",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11822.15,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34783",
+         "name": "Ellipse 6676",
+         "type": "VECTOR",
+         "fillOverrideTable": {
+          "59": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.28,
+            "g": 0.7,
+            "b": 0.45,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11642,
+          "y": 17611.61,
+          "width": 475.89,
+          "height": 433.58
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokeWeight": 0.36,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "absoluteBoundingBox": {
+        "x": 11642,
+        "y": 17525,
+        "width": 475.89,
+        "height": 520.19
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34784",
+       "name": "Arrow 15",
+       "type": "VECTOR",
+       "rotation": -1.57,
+       "fillOverrideTable": {
+        "3": null,
+        "4": null
+       },
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 11879.67,
+        "y": 17710,
+        "width": 0,
+        "height": 40
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34785",
+       "name": "Ellipse 161",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 11874.67,
+        "y": 17984,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34786",
+       "name": "Ellipse 164",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 11874.67,
+        "y": 17928,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34787",
+       "name": "Ellipse 163",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 11874.67,
+        "y": 17852,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 11642,
+      "y": 17525,
+      "width": 475.89,
+      "height": 520.19
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34788",
+     "name": "Group 2087333131",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "132:34789",
+       "name": "Group 2087333113",
+       "type": "GROUP",
+       "rotation": 0,
+       "children": [
+        {
+         "id": "132:34790",
+         "name": "Ellipse 125",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13546.29,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34791",
+         "name": "Ellipse 132",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13636.38,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34792",
+         "name": "Ellipse 126",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13456.15,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34793",
+         "name": "Ellipse 130",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13366.14,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34794",
+         "name": "Ellipse 127",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13546.28,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34795",
+         "name": "Ellipse 133",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "fillOverrideTable": {
+          "1": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13636.38,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34796",
+         "name": "Ellipse 128",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13366.01,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34797",
+         "name": "Ellipse 131",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13276,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34798",
+         "name": "Ellipse 129",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13456.15,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34799",
+         "name": "Ellipse 6676",
+         "type": "VECTOR",
+         "fillOverrideTable": {
+          "59": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 13276,
+          "y": 17611.61,
+          "width": 475.89,
+          "height": 433.39
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokeWeight": 0.36,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "absoluteBoundingBox": {
+        "x": 13276,
+        "y": 17525,
+        "width": 475.89,
+        "height": 520
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34800",
+       "name": "Arrow 15",
+       "type": "VECTOR",
+       "rotation": 1.57,
+       "fillOverrideTable": {
+        "3": null,
+        "4": null
+       },
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 13513.67,
+        "y": 17954,
+        "width": 0,
+        "height": 40
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34801",
+       "name": "Ellipse 161",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13508.67,
+        "y": 17710,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34802",
+       "name": "Ellipse 164",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13508.67,
+        "y": 17766,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34803",
+       "name": "Ellipse 163",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 13508.67,
+        "y": 17842,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 13276,
+      "y": 17525,
+      "width": 475.89,
+      "height": 520
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34804",
+     "name": "Group 2087333132",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "132:34805",
+       "name": "Group 2087333113",
+       "type": "GROUP",
+       "rotation": 0,
+       "children": [
+        {
+         "id": "132:34806",
+         "name": "Ellipse 125",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12894.29,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34807",
+         "name": "Ellipse 132",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12984.38,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34808",
+         "name": "Ellipse 126",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12804.15,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34809",
+         "name": "Ellipse 130",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12714.14,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34810",
+         "name": "Ellipse 127",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12894.28,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34811",
+         "name": "Ellipse 133",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "fillOverrideTable": {
+          "1": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12984.38,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34812",
+         "name": "Ellipse 128",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12714.01,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34813",
+         "name": "Ellipse 131",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12624,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34814",
+         "name": "Ellipse 129",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12804.15,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34815",
+         "name": "Ellipse 6676",
+         "type": "VECTOR",
+         "fillOverrideTable": {
+          "59": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12624,
+          "y": 17611.61,
+          "width": 475.89,
+          "height": 433.39
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokeWeight": 0.36,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "absoluteBoundingBox": {
+        "x": 12624,
+        "y": 17525,
+        "width": 475.89,
+        "height": 520
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34816",
+       "name": "Arrow 15",
+       "type": "VECTOR",
+       "rotation": 1.57,
+       "fillOverrideTable": {
+        "3": null,
+        "4": null
+       },
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 12861.67,
+        "y": 17954,
+        "width": 0,
+        "height": 40
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34817",
+       "name": "Ellipse 161",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12856.67,
+        "y": 17710,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34818",
+       "name": "Ellipse 164",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12856.67,
+        "y": 17766,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34819",
+       "name": "Ellipse 163",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12856.67,
+        "y": 17842,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 12624,
+      "y": 17525,
+      "width": 475.89,
+      "height": 520
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34820",
+     "name": "Group 2087333133",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "132:34821",
+       "name": "Group 2087333113",
+       "type": "GROUP",
+       "rotation": 0,
+       "children": [
+        {
+         "id": "132:34822",
+         "name": "Ellipse 125",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12238.29,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34823",
+         "name": "Ellipse 132",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12328.38,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34824",
+         "name": "Ellipse 126",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12148.15,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34825",
+         "name": "Ellipse 130",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12058.14,
+          "y": 17611.63,
+          "width": 25.29,
+          "height": 26.71
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34826",
+         "name": "Ellipse 127",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12238.28,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34827",
+         "name": "Ellipse 133",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "fillOverrideTable": {
+          "1": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12328.38,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34828",
+         "name": "Ellipse 128",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12058.01,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34829",
+         "name": "Ellipse 131",
+         "type": "VECTOR",
+         "rotation": 0,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11968,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34830",
+         "name": "Ellipse 129",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 12148.15,
+          "y": 17525,
+          "width": 115.42,
+          "height": 86.63
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        },
+        {
+         "id": "132:34831",
+         "name": "Ellipse 6676",
+         "type": "VECTOR",
+         "fillOverrideTable": {
+          "59": null
+         },
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "absoluteBoundingBox": {
+          "x": 11968,
+          "y": 17611.61,
+          "width": 475.89,
+          "height": 433.39
+         },
+         "complexStrokeProperties": {
+          "strokeType": "BASIC"
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokeWeight": 0.36,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "absoluteBoundingBox": {
+        "x": 11968,
+        "y": 17525,
+        "width": 475.89,
+        "height": 520
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34832",
+       "name": "Arrow 15",
+       "type": "VECTOR",
+       "rotation": 1.57,
+       "fillOverrideTable": {
+        "3": null,
+        "4": null
+       },
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 12205.67,
+        "y": 17954,
+        "width": 0,
+        "height": 40
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34833",
+       "name": "Ellipse 161",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12200.67,
+        "y": 17710,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34834",
+       "name": "Ellipse 164",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12200.67,
+        "y": 17766,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      },
+      {
+       "id": "132:34835",
+       "name": "Ellipse 163",
+       "type": "ELLIPSE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.55,
+       "strokeAlign": "INSIDE",
+       "absoluteBoundingBox": {
+        "x": 12200.67,
+        "y": 17842,
+        "width": 10,
+        "height": 10
+       },
+       "preserveRatio": true,
+       "targetAspectRatio": {
+        "x": 30,
+        "y": 30
+       },
+       "arcData": {
+        "startingAngle": 0,
+        "endingAngle": 6.28,
+        "innerRadius": 0
+       },
+       "complexStrokeProperties": {
+        "strokeType": "BASIC"
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 11968,
+      "y": 17525,
+      "width": 475.89,
+      "height": 520
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    }
+   ],
+   "clipsContent": false,
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "backgroundColor": {
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "a": 0
+   },
+   "absoluteBoundingBox": {
+    "x": 11642,
+    "y": 17525,
+    "width": 2435.89,
+    "height": 520.19
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34836",
+   "name": "©hogweed paths",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 11917,
+    "y": 13708,
+    "width": 116,
+    "height": 15
+   },
+   "characters": "©hogweed paths",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-Medium",
+    "fontStyle": "Medium",
+    "fontWeight": 500,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 12,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0.36,
+    "lineHeightPx": 14.52,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34837",
+   "name": "design of social innovation. cyprus",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 13525,
+    "y": 13708,
+    "width": 246,
+    "height": 15
+   },
+   "characters": "design of social innovation. cyprus",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-Medium",
+    "fontStyle": "Medium",
+    "fontWeight": 500,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 12,
+    "textAlignHorizontal": "RIGHT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0.36,
+    "lineHeightPx": 14.52,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34838",
+   "name": "series of speculative projects about feral species",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 12126,
+    "y": 13708,
+    "width": 355,
+    "height": 15
+   },
+   "characters": "series of speculative projects about feral species",
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-Medium",
+    "fontStyle": "Medium",
+    "fontWeight": 500,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 12,
+    "textAlignHorizontal": "RIGHT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0.36,
+    "lineHeightPx": 14.52,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34842",
+   "name": "Rectangle 149485462",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 11888,
+    "y": 12603,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34941",
+   "name": "Rectangle 149485482",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 11888,
+    "y": 13329,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34942",
+   "name": "Rectangle 149485483",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 11888,
+    "y": 12966,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34844",
+   "name": "Rectangle 149485463",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 12847,
+    "y": 12603,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34943",
+   "name": "Rectangle 149485484",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 12847,
+    "y": 13329,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34944",
+   "name": "Rectangle 149485485",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 12847,
+    "y": 12966,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34846",
+   "name": "Rectangle 149485464",
+   "type": "RECTANGLE",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.74,
+      "g": 0.76,
+      "b": 0.78,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 12368,
+    "y": 12603,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34945",
+   "name": "Rectangle 149485486",
+   "type": "RECTANGLE",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.74,
+      "g": 0.76,
+      "b": 0.78,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 12368,
+    "y": 13329,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34946",
+   "name": "Rectangle 149485487",
+   "type": "RECTANGLE",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.74,
+      "g": 0.76,
+      "b": 0.78,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 12368,
+    "y": 12966,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34850",
+   "name": "Rectangle 149485466",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12368,
+    "y": 12603,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34947",
+   "name": "Rectangle 149485488",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12368,
+    "y": 13329,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34948",
+   "name": "Rectangle 149485489",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12368,
+    "y": 12966,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34852",
+   "name": "Rectangle 149485467",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12847,
+    "y": 12603,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34949",
+   "name": "Rectangle 149485490",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12847,
+    "y": 13329,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34950",
+   "name": "Rectangle 149485491",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12847,
+    "y": 12966,
+    "width": 479,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34862",
+   "name": "Rectangle 149485471",
+   "type": "RECTANGLE",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.74,
+      "g": 0.76,
+      "b": 0.78,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 13326,
+    "y": 12603,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34951",
+   "name": "Rectangle 149485492",
+   "type": "RECTANGLE",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.74,
+      "g": 0.76,
+      "b": 0.78,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 13326,
+    "y": 13329,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34952",
+   "name": "Rectangle 149485493",
+   "type": "RECTANGLE",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.74,
+      "g": 0.76,
+      "b": 0.78,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "cornerRadius": 150,
+   "cornerSmoothing": 0,
+   "absoluteBoundingBox": {
+    "x": 13326,
+    "y": 12966,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34848",
+   "name": "Rectangle 149485465",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 11888,
+    "y": 12603,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34953",
+   "name": "Rectangle 149485494",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 11888,
+    "y": 13329,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34954",
+   "name": "Rectangle 149485495",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 11888,
+    "y": 12966,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34864",
+   "name": "Rectangle 149485473",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13326,
+    "y": 12603,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34955",
+   "name": "Rectangle 149485496",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13326,
+    "y": 13329,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34956",
+   "name": "Rectangle 149485497",
+   "type": "RECTANGLE",
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13326,
+    "y": 12966,
+    "width": 480,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34957",
+   "name": "an 9",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12056.76,
+    "y": 13124,
+    "width": 133,
+    "height": 48
+   },
+   "characters": "an 9",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34958",
+   "name": "an 73",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12523,
+    "y": 13124,
+    "width": 169,
+    "height": 48
+   },
+   "characters": "an 73",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34959",
+   "name": "an 60",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13001,
+    "y": 13124,
+    "width": 170,
+    "height": 48
+   },
+   "characters": "an 60",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "214:18980",
+   "name": "Group 2087333378",
+   "type": "GROUP",
+   "children": [
+    {
+     "id": "132:34926",
+     "name": "Rectangle 149485474",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "cornerRadius": 150,
+     "cornerSmoothing": 0,
+     "absoluteBoundingBox": {
+      "x": 11888,
+      "y": 12240,
+      "width": 480,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34927",
+     "name": "Rectangle 149485475",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "cornerRadius": 150,
+     "cornerSmoothing": 0,
+     "absoluteBoundingBox": {
+      "x": 12847,
+      "y": 12240,
+      "width": 479,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34928",
+     "name": "Rectangle 149485476",
+     "type": "RECTANGLE",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.74,
+        "g": 0.76,
+        "b": 0.78,
+        "a": 1
+       }
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "cornerRadius": 150,
+     "cornerSmoothing": 0,
+     "absoluteBoundingBox": {
+      "x": 12368,
+      "y": 12240,
+      "width": 479,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34929",
+     "name": "Rectangle 149485477",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 12368,
+      "y": 12240,
+      "width": 479,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34930",
+     "name": "Rectangle 149485478",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 12847,
+      "y": 12240,
+      "width": 479,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34931",
+     "name": "Rectangle 149485479",
+     "type": "RECTANGLE",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.74,
+        "g": 0.76,
+        "b": 0.78,
+        "a": 1
+       }
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "cornerRadius": 150,
+     "cornerSmoothing": 0,
+     "absoluteBoundingBox": {
+      "x": 13326,
+      "y": 12240,
+      "width": 480,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34932",
+     "name": "Rectangle 149485480",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 11888,
+      "y": 12240,
+      "width": 480,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34933",
+     "name": "Rectangle 149485481",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 13326,
+      "y": 12240,
+      "width": 480,
+      "height": 363
+     },
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34854",
+     "name": "an 1",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 0.5,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 12059.76,
+      "y": 12398,
+      "width": 127,
+      "height": 48
+     },
+     "characters": "an 1",
+     "styleOverrideTable": {
+      "1": {
+       "fontSize": 40
+      }
+     },
+     "style": {
+      "fontFamily": "Constrictor Var TRIAL",
+      "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+      "fontStyle": "X-Wide Light",
+      "fontWeight": 300,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 40,
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 12,
+      "lineHeightPx": 48,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5,
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34934",
+     "name": "an 563",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 0.5,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 12505,
+      "y": 12398,
+      "width": 204,
+      "height": 48
+     },
+     "characters": "an 563",
+     "styleOverrideTable": {
+      "1": {
+       "fontSize": 40
+      }
+     },
+     "style": {
+      "fontFamily": "Constrictor Var TRIAL",
+      "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+      "fontStyle": "X-Wide Light",
+      "fontWeight": 300,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 40,
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 12,
+      "lineHeightPx": 48,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5,
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34935",
+     "name": "an 638",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 0.5,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 12984,
+      "y": 12398,
+      "width": 205,
+      "height": 48
+     },
+     "characters": "an 638",
+     "styleOverrideTable": {
+      "1": {
+       "fontSize": 40
+      }
+     },
+     "style": {
+      "fontFamily": "Constrictor Var TRIAL",
+      "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+      "fontStyle": "X-Wide Light",
+      "fontWeight": 300,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 40,
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 12,
+      "lineHeightPx": 48,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5,
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    },
+    {
+     "id": "132:34936",
+     "name": "an 23",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 0.5,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 13480,
+      "y": 12398,
+      "width": 171,
+      "height": 48
+     },
+     "characters": "an 23",
+     "styleOverrideTable": {
+      "1": {
+       "fontSize": 40
+      }
+     },
+     "style": {
+      "fontFamily": "Constrictor Var TRIAL",
+      "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+      "fontStyle": "X-Wide Light",
+      "fontWeight": 300,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 40,
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 12,
+      "lineHeightPx": 48,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5,
+     "complexStrokeProperties": {
+      "strokeType": "BASIC"
+     }
+    }
+   ],
+   "clipsContent": false,
+   "rectangleCornerRadii": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cornerSmoothing": 0,
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "backgroundColor": {
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "a": 0
+   },
+   "absoluteBoundingBox": {
+    "x": 11888,
+    "y": 12240,
+    "width": 1918,
+    "height": 363
+   },
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34960",
+   "name": "an 2",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13498,
+    "y": 13124,
+    "width": 135,
+    "height": 48
+   },
+   "characters": "an 2",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34937",
+   "name": "an 57",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12039.76,
+    "y": 12761,
+    "width": 167,
+    "height": 48
+   },
+   "characters": "an 57",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34961",
+   "name": "an 5",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12055.76,
+    "y": 13487,
+    "width": 134,
+    "height": 48
+   },
+   "characters": "an 5",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34938",
+   "name": "an 16",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12526,
+    "y": 12761,
+    "width": 162,
+    "height": 48
+   },
+   "characters": "an 16",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34962",
+   "name": "an 53",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 12523,
+    "y": 13487,
+    "width": 169,
+    "height": 48
+   },
+   "characters": "an 53",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34939",
+   "name": "an 7",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13019,
+    "y": 12761,
+    "width": 134,
+    "height": 48
+   },
+   "characters": "an 7",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34963",
+   "name": "an 88",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13001,
+    "y": 13487,
+    "width": 170,
+    "height": 48
+   },
+   "characters": "an 88",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34940",
+   "name": "an 7891",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13450,
+    "y": 12761,
+    "width": 230,
+    "height": 48
+   },
+   "characters": "an 7891",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  },
+  {
+   "id": "132:34964",
+   "name": "an 101",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 0.5,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": 13470,
+    "y": 13487,
+    "width": 191,
+    "height": 48
+   },
+   "characters": "an 101",
+   "styleOverrideTable": {
+    "1": {
+     "fontSize": 40
+    }
+   },
+   "style": {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+    "fontStyle": "X-Wide Light",
+    "fontWeight": 300,
+    "textCase": "UPPER",
+    "textAutoResize": "WIDTH_AND_HEIGHT",
+    "fontSize": 40,
+    "textAlignHorizontal": "CENTER",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 12,
+    "lineHeightPx": 48,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5,
+   "complexStrokeProperties": {
+    "strokeType": "BASIC"
+   }
+  }
+ ],
+ "clipsContent": true,
+ "background": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 0.74,
+    "g": 0.76,
+    "b": 0.78,
+    "a": 1
+   }
+  }
+ ],
+ "fills": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 0.74,
+    "g": 0.76,
+    "b": 0.78,
+    "a": 1
+   }
+  }
+ ],
+ "strokeWeight": 1,
+ "strokeAlign": "INSIDE",
+ "backgroundColor": {
+  "r": 0.74,
+  "g": 0.76,
+  "b": 0.78,
+  "a": 1
+ },
+ "layoutGrids": [
+  {
+   "pattern": "COLUMNS",
+   "sectionSize": 135,
+   "visible": false,
+   "color": {
+    "r": 1,
+    "g": 0,
+    "b": 0,
+    "a": 0.1
+   },
+   "alignment": "STRETCH",
+   "gutterSize": 20,
+   "offset": 40,
+   "count": 12
+  }
+ ],
+ "absoluteBoundingBox": {
+  "x": 11887,
+  "y": 11828,
+  "width": 1920,
+  "height": 1910
+ },
+ "complexStrokeProperties": {
+  "strokeType": "BASIC"
+ }
+}

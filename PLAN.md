@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0 done (2026-12-12). Phase 1 done (2026-12-12, branch `phase-1-shell`). R1 in progress.
+Status: draft v1, 2026-12-12. Phase 0, Phase 1 and R1 done (2026-12-12). Next: Phase 2 and Phase 3 (with R2), in parallel.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -28,17 +28,16 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 
 ## 2. What is in the Figma file
 
-This list comes from the Figma API (layer names and sizes). **Please confirm or correct it**: the API shows some frames the owner may not see, and the original link (`node-id=214-15182`) points to a node the API reports as missing. Phase R1 checks this again with the REST API.
+✅ **Settled by R1** (full detail in `docs/research/R1-figma-export.md`). The file has two pages: **Page 1** is the live design; **"arch"** holds the older home variants, slides 1–10, the poster and the loose Atlas text, none of which is used. The node ids live in `scripts/figma-frames.json`. The original link (`node-id=214-15182`) points to a node that doesn't exist.
 
 ### Pages (1920 px wide)
 
 | Figma frame | Node id | Size | Becomes | Notes |
 |---|---|---|---|---|
-| home | `214:14255` | 1920×11413 | `/` Home | Top: 3 large circle motifs, intro text, 6 nav tiles. Then a long column of large map symbols and a circle/X pattern at the bottom. |
+| home | `214:14255` | 1920×20616 | `/` Home | Top: 3 large circle motifs, intro text, 6 nav tiles. Then "hogweed signs" / "humans signs", a column of map symbols with captions, an artifacts strip, and a 4×4 grid of map cells at the bottom (looks unfinished). |
 | atlas | `124:31067` | 1920×1866 | `/atlas` | 3 large tiles: Mother's Tales, Leaves Stems and Flowers, Book of Circles |
 | mother's tales | `132:33650` | 1920×2946 | `/atlas/mothers-tales` | Intro text (H. sosnowskyi), loop illustration, 6 tiles: Geographical Distribution, Morphology, Biology and Ecology, Pathways for Movement, Impacts, Control |
-| map | `59:5778` | 1920×1503 | `/map` (patch selected) | Side panel: patch details, participants, artifacts |
-| map | `121:24389` | 1920×1503 | `/map` (panel scrolled) | Same panel scrolled down: memories and messages, "Add a memory", "Add a message" |
+| map | `59:5778` | 1920×1503 | `/map` (patch selected) | Side panel, one tall scrolling column: patch details, participants, artifacts, memories, messages. (The separate "panel scrolled" frame `121:24389` is gone.) |
 | add a patch | `120:21220` | 1920×1504 | `/map` in "add patch" mode | Side panel becomes a palette: 3 sizes (1X <10M, 4X <100M, 8X <500M) and 4 colours = 4 patch types |
 | artifacts | `132:34713` | 1920×1910 | `/artifacts` | 4×4 grid of tiles "AN 1", "AN 563", … |
 | cleaning | `132:34965` | 1920×914 | `/cleaning` | "Page in development" |
@@ -49,10 +48,10 @@ This list comes from the Figma API (layer names and sizes). **Please confirm or 
 
 | Figma frame | Node id | Size | Use |
 |---|---|---|---|
-| the whole map | `96:6965` | 5761×1920 | The map artwork. Made of 6 tiles of 1920×960 (3 columns × 2 rows), about 2,700 layers, around 200 patch-like symbols. |
-| legend | `111:13443` (copy at `214:13540`) | 927×955 | Symbol legend; also the source for icon SVGs |
+| the whole map | `96:6965` | 5761×1920 | The map artwork. 6 tiles of 1920×960 (3 columns × 2 rows) = sectors M34 – A…F of "Ruropolis C21, Zone M34". 181 patches (141 active, 40 cleaned). |
+| legend | `111:13443` (copy at `214:18474`, ignored) | 927×955 | Symbol legend; also the source for icon SVGs |
 
-### Frames found by the API that may not be pages (please confirm)
+### Frames not used (moved to the "arch" page by the designer)
 
 | Figma frame | Node id | Size | Assumption |
 |---|---|---|---|
@@ -63,10 +62,11 @@ This list comes from the Figma API (layer names and sizes). **Please confirm or 
 | Loose text blocks | e.g. "[2] Morphology.", "[3] Biology and Ecology." | — | Possible content for the Atlas sub-pages. Used as placeholder text if useful. |
 
 ### Shared UI seen on every page
-- **Header:** huge spaced italic-serif page title; an info strip with "Selected zone" (link to the map), "The memory from Solar Day 21" (link "See the memory"), "Zone growth", and a green counter "887:56 — since the last recorded visit".
+- **Header:** huge spaced italic-serif page title; an info strip with "Selected zone: Ruropolis C21, Zone M34" (link to the map; older screenshots say S18, which is wrong), "The memory from Solar Day 21" (link "See the memory"), "Zone growth", and a green counter "887:56 — since the last recorded visit".
 - **Nav tiles:** rounded "stadium" shapes with italic serif labels, green 1 px grid lines.
 - **Footer:** "©Hogweed Paths · Series of speculative projects about feral species · Design of Social Innovation, Cyprus".
-- **Palette:** grey background (about `#BCC1C4`), white line art, green accent (about `#2DA155`). Exact values come from the Figma export.
+- **Palette (from R1):** background `#BDC2C7`, white line art, accent `#47B274`, accent-dark `#3D9964`, map grid `#DAE0E5`, selected patch `#CACED2`. Generated into `src/styles/tokens.css`.
+- **Fonts (from R1):** body **Inter Display** (Inter's display optical size, not plain Inter); headings "Constrictor Var TRIAL" weight 300, uppercase. Page titles are justified to the full width (letter spacing differs per title).
 
 ---
 
@@ -75,7 +75,7 @@ This list comes from the Figma API (layer names and sizes). **Please confirm or 
 | Topic | Decision | Why |
 |---|---|---|
 | **Hosting** | **GitHub Pages** from a **public** repo, deployed by a GitHub Actions workflow on every push to `main`. Default URL `https://<user>.github.io/<repo>/`. | Free, no extra accounts, the code already lives on GitHub. The site is static, so nothing else is needed. Public repo confirmed. |
-| **Fonts** | Body: **Inter** (free, open licence), self-hosted as WOFF2. Headings: the design uses **Constrictor TRIAL XWide Light**. **Start with a similar free font** and switch to Constrictor once the licence is settled. All heading styles use one CSS variable, `--font-display`, so the switch means changing one `@font-face` rule and that variable. **Phase 1 picked Roboto Serif Italic** (width 150, weight 150, plus an extra −8° slant); the switch is one block of `--font-display*` variables in `src/styles/theme.css`. The trial file stays out of the repo until then (`.gitignore`). R1 confirms from the Figma text styles which font, weight, size and letter spacing each text uses. | Avoids the licence question for now and makes the later switch trivial. |
+| **Fonts** | Body: **Inter** (free, open licence), self-hosted as WOFF2. Headings: the design uses **Constrictor TRIAL XWide Light**. **Start with a similar free font** and switch to Constrictor once the licence is settled. All heading styles use one CSS variable, `--font-display`, so the switch means changing one `@font-face` rule and that variable. **Phase 1 picked Roboto Serif Italic** (width 150, weight 150, plus an extra −8° slant); the switch is one block of `--font-display*` variables in `src/styles/theme.css`. The trial file stays out of the repo until then (`.gitignore`). R1 confirmed: the body font in Figma is **Inter Display** (Inter's display optical size; the variable Inter font covers it through its `opsz` axis), and headings are "Constrictor Var TRIAL" weight 300. Sizes and spacing per role are in `src/styles/tokens.css`. | Avoids the licence question for now and makes the later switch trivial. |
 | **Clickable patches** | Ring with a dot (hogweed patch) and solid dot (cleaned patch, needs a follow-up). All other symbols are static artwork. | Confirmed. |
 | **Patch type** | Each patch has a **type**, shown as its colour: white, beige, mint or lavender. Existing patches are all white. "Add a patch" lets you pick a size and a type. | Confirmed. |
 | **Header info strip** | Static text, the same on every page. Links go to the map and to a seeded patch. | Confirmed. |
@@ -99,7 +99,9 @@ This list comes from the Figma API (layer names and sizes). **Please confirm or 
 
 Answered so far: fonts, public repo, clickable patches, patch types, header strip (see section 3).
 
-1. **Frame list** in section 2: please confirm which frames are pages, especially the older "home" frames and frames 1–10. R1 also checks this with the REST API, which lists every page and frame in the file.
+1. ~~Frame list~~: settled by R1 (the designer moved the unused frames to an "arch" page).
+4. ~~"Ruropolis S18" vs "C21"~~: **C21 is correct** (answered 2026-12-12). The designer will fix the page headers in Figma; until then, write "Ruropolis C21, Zone M34" in the header text even though the screenshots show S18.
+5. **Coloured patches:** the add-patch palette defines 4 patch colours, but no coloured patch is drawn on the map yet. How should one look (coloured dot, ring or fill)? Needed in Phase 4.
 2. **Constrictor licence (not blocking):** the site starts with a similar free heading font. Whenever the licence is settled (a web licence, or a trial licence that allows public web use), switching takes one small change. Until then the trial file is gitignored.
 3. **Home page symbol column**: are the large symbols on the 11k home page a static illustration, or should they animate on scroll? Default: static.
 
@@ -119,6 +121,11 @@ Each spike produces a short write-up in `docs/research/` and, where relevant, co
 - Export the legend symbols and decorative illustrations (umbels, loops, zig-zags, stadium tiles) as SVG icons.
 - Pull colours, font names and text styles into `src/styles/tokens.css`.
 - **Done when:** `npm run figma:export` runs again without errors and prints a change summary, and its outputs are committed and reviewed against the screenshots.
+- ✅ **Done 2026-12-12.** Write-up: `docs/research/R1-figma-export.md`. Notes:
+  - Tier 1 limits depend on the token owner's seat: 10/min (Dev/Full, Starter) or up to 20/month (View/Collab). The export uses at most 3 calls per run and caches renders per file revision; `--offline` regenerates with no calls.
+  - Patches are classified by shape, not layer name ("hogweed S" is also used for non-patch symbols). Ids are `P<n>`, kept per Figma node id across re-exports; **P5 = node `96:9645`** (pinned from the "p5" label in the design). A designer can fix an id by naming the layer `P12`.
+  - Extra output not in the original list: place labels from the map page design (`labels` in `patches.geometry.json`), page screenshots in `design/figma/screens/`, and inventories of all text styles and colours.
+  - Scripts run with Node's built-in TypeScript support (`node scripts/figma-export.ts`), type-checked through `tsconfig.node.json`. New dev dependencies: `@xmldom/xmldom`, `svgo`.
 
 ### R2. Map performance check (short)
 - Test `base.svg` rendered as an `<image>` (fast, not interactive) against inline SVG, with d3-zoom, about 200 patches and the 1920 layout.
@@ -305,9 +312,9 @@ Step 0       Step 1        Step 2 (parallel)        Step 3 (parallel)           
 
 | Step | Session | Work | Needs before it can start | Runs alongside |
 |---|---|---|---|---|
-| 0 | **You** | ✅ Figma token: stored in `C:\Work\Hogweed\.env.local`, verified. ✅ GitHub repo created (private for now). ✅ Node.js and `gh` installed. Run `gh auth login` once (section 12). Confirm the frame list (section 4). | — | — |
+| 0 | **You** | ✅ Figma token: stored in `C:\Work\Hogweed\.env.local`, verified. ✅ GitHub repo created (private for now). ✅ Node.js and `gh` installed. Run `gh auth login` once (section 12). ✅ Frame list settled by R1. | — | — |
 | 1 | **A** | **Phase 0**: scaffold, deploy pipeline, "Hello" page live. Short, about an hour. | Repo | Nothing. Every later session builds on this scaffold, so it goes first and alone. |
-| 2 | **B** | **R1**: Figma export script, map layer classification, `base.svg`, `patches.geometry.json`, icons, `tokens.css`, frame list settled. | Phase 0 merged, token in `.env.local` | C |
+| 2 | **B** | ✅ **R1**: Figma export script, map layer classification, `base.svg`, `patches.geometry.json`, icons, `tokens.css`, frame list settled. | Phase 0 merged, token in `.env.local` | C |
 | 2 | **C** | **Phase 1**: fonts, `theme.css`, header, footer, nav tiles, routes. | Phase 0 merged | B |
 | 3 | **D** | **Phase 2**: static pages. Ask first which pages are stable. | Phase 1 merged, R1 merged (illustration SVGs, tokens) | E |
 | 3 | **E** | **R2** (first hour), then **Phase 3**: map view. | Phase 1 merged (header), R1 merged (`base.svg`, patch data) | D |
