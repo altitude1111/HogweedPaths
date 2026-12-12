@@ -1,0 +1,47 @@
+{
+  "$comment": "Hand-written patch details, keyed by patch id. Merged with patches.geometry.json (generated) by src/map/seed.ts. Patches without an entry get generated placeholder text.",
+  "P5": {
+    "createdAt": "21th Solar Day of Cicle 13895",
+    "general": {
+      "species": "Heracleum sphondylium",
+      "estimatedAge": "2.5 years",
+      "cover": "70 – 75 meters",
+      "contamination": "moderated",
+      "status": "Awaiting revisit"
+    },
+    "participants": ["Tonia", "Zoia", "Clavdia", "Zina"],
+    "artifacts": [
+      { "id": "a1", "type": "recording", "label": "Recording • 0:42" },
+      { "id": "a2", "type": "image", "label": "Image 1 • 374NN" },
+      { "id": "a3", "type": "image", "label": "Image 2 • 302NN" }
+    ],
+    "memories": [
+      {
+        "id": "m1",
+        "title": "The Memory from Solar Day 72",
+        "author": "Tonia",
+        "text": "When we stopped using K89, we still came home the same way. For a while, I didn’t notice anything different about the path. Then one day, on my way back to LCC–A1, I saw hogweed growing by the bend. I stopped. I’d passed that bend the day before, but I couldn’t remember looking.\n\nSo I called it a new patch. I don’t know how long it had been there. I only know that on Solar Day 72, I stopped to look."
+      }
+    ],
+    "messages": [
+      {
+        "id": "s1",
+        "author": "Tonia",
+        "mention": "M34 – A",
+        "text": "I noticed a patch near LCC–A1 today, just by the bend. Maybe it came up after we stopped using K89. We stopped because it made people cough, and we were worried about seasonal allergies. I don’t know if that’s why the hogweed is there."
+      },
+      {
+        "id": "s2",
+        "author": "Zina",
+        "mention": "M34 – A",
+        "text": "I will pass the bend next cycle on my way to SPC–A3 for supplies. I’ll stop and have a look."
+      },
+      {
+        "id": "s3",
+        "author": "Tonia",
+        "mention": "Zina",
+        "text": "Thanks. Come by LCC–A1 on your way back. It would be good to see you."
+      }
+    ]
+  }
+}

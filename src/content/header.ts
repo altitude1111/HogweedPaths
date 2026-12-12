@@ -6,13 +6,14 @@
 export const headerStrip = {
   zone: {
     label: 'Selected zone:',
-    value: 'Ruropolis S18, Zone M34',
+    value: 'Ruropolis C21, Zone M34', // the Figma headers still say S18; C21 is correct
     link: { text: 'Open the path map', to: '/map' },
   },
   memory: {
     label: 'The memory from Solar Day 21:',
     text:
-      'We used to count the taller stems on our way to the Study Centre. ' +
+      // \n: a line break in the Figma text.
+      'We used to count the taller stems on our way\nto the Study Centre. ' +
       'My sister started at the corner of SPC 3. I started where the path turned. ' +
       'We never got the same number.',
     // Opens a seeded patch once the map exists (Phase 3).

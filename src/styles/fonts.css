@@ -1,7 +1,8 @@
 /*
  * Self-hosted fonts (bundled by Vite from the @fontsource packages, open licences).
- * Body: Inter, weight axis. Display: Roboto Serif italic, weight + width axes.
+ * Body: Inter, weight and optical-size axes (Figma's "Inter Display" is Inter at opsz 32).
+ * Display: Roboto Serif italic, weight + width axes.
  * The Constrictor trial file is never committed (see .gitignore and theme.css).
  */
-@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/inter/opsz.css'; /* weight + optical size axes */
 @import '@fontsource-variable/roboto-serif/wdth-italic.css';

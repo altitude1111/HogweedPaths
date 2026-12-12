@@ -1,0 +1,174 @@
+/* Measured from the Figma "map" frame: 401 px wide, content 40 px in (321 px wide), sections ~35 px apart. */
+
+.panel {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 401px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 41px 40px 48px;
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-fg) transparent;
+}
+
+.header {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  fill: var(--color-fg);
+}
+
+.iconRing {
+  fill: none;
+  stroke: var(--color-fg);
+  stroke-width: 2;
+}
+
+.heading {
+  flex: 1;
+  font-size: var(--figma-text-panel-heading-size);
+  font-weight: var(--figma-text-panel-heading-weight);
+  line-height: var(--figma-text-panel-heading-line-height);
+  letter-spacing: var(--figma-text-panel-heading-letter-spacing);
+  text-transform: uppercase;
+}
+
+.close {
+  width: 32px;
+  height: 32px;
+  margin-right: -8px;
+  border: 0;
+  background: none;
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--color-accent);
+}
+
+.label {
+  margin-bottom: 23px;
+  font-size: var(--figma-text-panel-label-size);
+  font-weight: var(--figma-text-panel-label-weight);
+  line-height: var(--figma-text-panel-label-line-height);
+  letter-spacing: var(--figma-text-panel-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.date {
+  margin: 21px 0 35px;
+}
+
+.section {
+  padding: 35px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.section:last-child {
+  padding-bottom: 0;
+}
+
+.text {
+  font-size: var(--figma-text-panel-text-size);
+  font-weight: var(--figma-text-panel-text-weight);
+  line-height: var(--figma-text-panel-text-line-height);
+  letter-spacing: 0;
+}
+
+.row {
+  display: block;
+}
+
+.prose {
+  white-space: pre-line;
+}
+
+.names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--figma-text-panel-text-size);
+  line-height: var(--figma-text-panel-text-line-height);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.artifacts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artifacts li {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 1px solid var(--color-line);
+  font-size: var(--figma-text-panel-label-size);
+  font-weight: var(--figma-text-panel-label-weight);
+  letter-spacing: var(--figma-text-panel-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.item + .item {
+  margin-top: 16px;
+}
+
+.memoryTitle,
+.author {
+  font-size: var(--figma-text-panel-author-size);
+  line-height: var(--figma-text-panel-author-line-height);
+}
+
+.memoryTitle {
+  margin-bottom: 19px;
+  font-weight: 600;
+}
+
+.author {
+  font-weight: var(--figma-text-panel-author-weight);
+}
+
+.mention {
+  font-weight: 500;
+}
+
+/* "Start following", "Add a memory"...: green links in the design, visual only for now. */
+.action {
+  display: block;
+  margin-top: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: var(--figma-text-panel-action-size);
+  font-weight: var(--figma-text-panel-action-weight);
+  line-height: var(--figma-text-panel-action-line-height);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: not-allowed;
+}
+
+.names + .action {
+  margin-top: 10px;
+}

@@ -1,7 +1,19 @@
-import { pages } from '../content/pages.ts'
-import { InDevelopment } from './InDevelopment.tsx'
+import { NavTile } from '../components/NavTile.tsx'
+import { Page } from '../components/Page.tsx'
+import { TileGrid } from '../components/TileGrid.tsx'
+import { artifactLabels } from '../content/artifacts.ts'
+import { pageFrame } from '../content/pages.ts'
+import s from './Artifacts.module.css'
 
-/** Shell: Phase 2 adds the 4×4 grid of artifact tiles. */
+/** 4 × 4 artifact tiles (Figma "artifacts" frame, 132:34713). Visual only: no artifact pages yet. */
 export function Artifacts() {
-  return <InDevelopment title={pages.artifacts.title} />
+  return (
+    <Page {...pageFrame('artifacts')}>
+      <TileGrid as="div" className={s.grid} columns={4} rowHeight={363} labelSize="small">
+        {artifactLabels.map((label) => (
+          <NavTile key={label} label={label} />
+        ))}
+      </TileGrid>
+    </Page>
+  )
 }

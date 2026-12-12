@@ -3,18 +3,29 @@
   display: grid;
   place-items: center;
   aspect-ratio: var(--tile-aspect);
+  width: 100%;
   background: var(--color-bg);
   color: var(--color-fg);
   text-decoration: none;
 }
 
-/* The stadium outline, touching the grid lines of its cell. Its ends are elliptical, not round. */
+/* Reset for the button form (tile switches). */
+button.tile {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* The stadium outline, touching the grid lines of its cell. */
 .tile::before {
   content: '';
   position: absolute;
   inset: -0.5px; /* straight edges hide under the grid lines */
   border: var(--line-art) solid var(--color-line);
-  border-radius: var(--tile-end-radius) / 50%;
+  border-radius: var(--tile-radius);
   transition: background-color 150ms ease;
 }
 
@@ -26,6 +37,19 @@
   outline-offset: -8px;
 }
 
+/*
+ * Selected tab of a tile switch. PROVISIONAL: Figma doesn't show a selected state yet.
+ * Change it here once the designer draws one.
+ */
+.selected::before {
+  border-color: var(--color-accent);
+  background-color: var(--color-tile-hover);
+}
+
+.selected .label {
+  color: var(--color-accent);
+}
+
 .label {
   position: relative; /* above the outline */
   padding: 0 calc(40 * var(--u));
@@ -33,11 +57,12 @@
   font-style: var(--font-display-style);
   font-weight: var(--font-display-weight);
   font-stretch: var(--font-display-stretch);
-  font-size: var(--text-tile);
-  line-height: 1.1;
+  font-size: var(--tile-label-size, var(--text-tile));
+  line-height: 1.2;
   letter-spacing: var(--tracking-tile);
   text-align: center;
   text-transform: uppercase;
+  white-space: pre-line; /* line breaks from the design */
 }
 
 .labelText {

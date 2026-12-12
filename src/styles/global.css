@@ -8,6 +8,7 @@ html {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-body);
+  font-variation-settings: var(--font-body-variation); /* the display font file has no opsz axis */
   font-size: var(--text-body);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);

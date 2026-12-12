@@ -1,0 +1,53 @@
+/* Figma: cells 480 wide, a 475 px stadium over a 100 px label strip. */
+.cell {
+  display: grid;
+  grid-template-rows: calc(475 * var(--u)) calc(100 * var(--u));
+  color: var(--color-fg);
+  text-decoration: none;
+}
+
+.cell:focus-visible {
+  outline-offset: -8px;
+}
+
+.stadium {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.stadium::before {
+  content: '';
+  position: absolute;
+  inset: -0.5px;
+  border: var(--line-art) solid var(--color-line);
+  border-radius: var(--tile-radius);
+  transition: background-color 150ms ease;
+}
+
+.cell:hover .stadium::before {
+  background-color: var(--color-tile-hover);
+}
+
+.stadium > * {
+  position: relative; /* above the outline's hover fill */
+}
+
+.label {
+  display: grid;
+  place-items: center;
+  border-top: calc(2 * var(--line-grid)) solid var(--color-grid);
+  font-family: var(--font-display);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-stretch: var(--font-display-stretch);
+  font-size: var(--tile-label-size);
+  letter-spacing: var(--tracking-tile);
+  text-transform: uppercase;
+}
+
+.labelText {
+  display: inline-block;
+  margin-right: calc(-1 * var(--tracking-tile));
+  transform: skewX(var(--font-display-skew));
+}

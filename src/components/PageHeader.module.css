@@ -31,18 +31,24 @@
 .label {
   margin-bottom: 10px;
   font-size: var(--text-body);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .value {
   color: var(--color-accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .text {
-  max-width: 400px;
-  text-wrap: pretty;
+  max-width: min(400px, 100%); /* never wider than its column on narrow screens */
   font-weight: 400;
+}
+
+/* The design's hand-placed line breaks only fit when the columns are near their design width. */
+@media (min-width: 1600px) {
+  .text {
+    white-space: pre-line;
+  }
 }
 
 .link {
@@ -66,12 +72,12 @@
   font-size: var(--text-counter);
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-counter);
 }
 
 .counterText {
   margin-top: 0;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* "correspond to the expected / seasonal range" wraps in the design. */
