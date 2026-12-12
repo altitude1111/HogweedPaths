@@ -1,0 +1,80 @@
+/* Geometry from the Figma "atlas" frame: title caps at y 45–137, strip at y 185, grid at y 393. */
+
+.header {
+  padding-bottom: calc(66 * var(--u));
+}
+
+.heading {
+  padding: calc(28 * var(--u)) var(--title-gutter) 0;
+  font-weight: inherit;
+}
+
+.homeLink {
+  display: block;
+  text-decoration: none;
+}
+
+.strip {
+  display: grid;
+  /* Column starts at x 40, 634 and 1121; the counter is right-aligned to x 1880. */
+  grid-template-columns: 594fr 487fr 379fr 380fr;
+  margin-top: calc(27 * var(--u));
+  padding: 0 var(--page-gutter);
+}
+
+.strip section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.label {
+  margin-bottom: 10px;
+  font-size: var(--text-body);
+  font-weight: 500;
+}
+
+.value {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.text {
+  max-width: 400px;
+  text-wrap: pretty;
+  font-weight: 400;
+}
+
+.link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--color-fg);
+}
+
+.strip .counter {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.counterValue {
+  color: var(--color-accent);
+  font-size: var(--text-counter);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.counterText {
+  margin-top: 0;
+  font-weight: 500;
+}
+
+/* "correspond to the expected / seasonal range" wraps in the design. */
+.narrow {
+  max-width: 240px;
+}

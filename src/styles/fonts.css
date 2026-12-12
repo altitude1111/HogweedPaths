@@ -1,0 +1,7 @@
+/*
+ * Self-hosted fonts (bundled by Vite from the @fontsource packages, open licences).
+ * Body: Inter, weight axis. Display: Roboto Serif italic, weight + width axes.
+ * The Constrictor trial file is never committed (see .gitignore and theme.css).
+ */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/roboto-serif/wdth-italic.css';

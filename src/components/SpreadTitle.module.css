@@ -1,0 +1,22 @@
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-stretch: var(--font-display-stretch);
+  font-size: var(--text-title);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  transform: skewX(var(--font-display-skew));
+}
+
+.space {
+  width: 0;
+}

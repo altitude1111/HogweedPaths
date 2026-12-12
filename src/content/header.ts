@@ -1,0 +1,30 @@
+/*
+ * The info strip under every page title. Static text, the same on every page.
+ * Text copied from the Figma "atlas" frame.
+ */
+
+export const headerStrip = {
+  zone: {
+    label: 'Selected zone:',
+    value: 'Ruropolis S18, Zone M34',
+    link: { text: 'Open the path map', to: '/map' },
+  },
+  memory: {
+    label: 'The memory from Solar Day 21:',
+    text:
+      'We used to count the taller stems on our way to the Study Centre. ' +
+      'My sister started at the corner of SPC 3. I started where the path turned. ' +
+      'We never got the same number.',
+    // Opens a seeded patch once the map exists (Phase 3).
+    link: { text: 'See the memory', to: '/map?patch=P5' },
+  },
+  growth: {
+    label: 'Zone growth:',
+    value: '↑ 567 m²',
+    text: 'correspond to the expected seasonal range',
+  },
+  counter: {
+    value: '887:56',
+    text: 'Since the last recorded visit',
+  },
+}

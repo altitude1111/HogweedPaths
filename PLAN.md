@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0 done, R1 done (2026-12-12). Next: Phase 1, then Phase 2 and Phase 3 (with R2) in parallel.
+Status: draft v1, 2026-12-12. Phase 0, Phase 1 and R1 done (2026-12-12). Next: Phase 2 and Phase 3 (with R2), in parallel.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -75,7 +75,7 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 | Topic | Decision | Why |
 |---|---|---|
 | **Hosting** | **GitHub Pages** from a **public** repo, deployed by a GitHub Actions workflow on every push to `main`. Default URL `https://<user>.github.io/<repo>/`. | Free, no extra accounts, the code already lives on GitHub. The site is static, so nothing else is needed. Public repo confirmed. |
-| **Fonts** | Body: **Inter** (free, open licence), self-hosted as WOFF2. Headings: the design uses **Constrictor TRIAL XWide Light**. **Start with a similar free font** and switch to Constrictor once the licence is settled. All heading styles use one CSS variable, `--font-display`, so the switch means changing one `@font-face` rule and that variable. The trial file stays out of the repo until then (`.gitignore`). R1 confirmed: the body font in Figma is **Inter Display** (Inter's display optical size; the variable Inter font covers it through its `opsz` axis), and headings are "Constrictor Var TRIAL" weight 300. Sizes and spacing per role are in `src/styles/tokens.css`. | Avoids the licence question for now and makes the later switch trivial. |
+| **Fonts** | Body: **Inter** (free, open licence), self-hosted as WOFF2. Headings: the design uses **Constrictor TRIAL XWide Light**. **Start with a similar free font** and switch to Constrictor once the licence is settled. All heading styles use one CSS variable, `--font-display`, so the switch means changing one `@font-face` rule and that variable. **Phase 1 picked Roboto Serif Italic** (width 150, weight 150, plus an extra −8° slant); the switch is one block of `--font-display*` variables in `src/styles/theme.css`. The trial file stays out of the repo until then (`.gitignore`). R1 confirmed: the body font in Figma is **Inter Display** (Inter's display optical size; the variable Inter font covers it through its `opsz` axis), and headings are "Constrictor Var TRIAL" weight 300. Sizes and spacing per role are in `src/styles/tokens.css`. | Avoids the licence question for now and makes the later switch trivial. |
 | **Clickable patches** | Ring with a dot (hogweed patch) and solid dot (cleaned patch, needs a follow-up). All other symbols are static artwork. | Confirmed. |
 | **Patch type** | Each patch has a **type**, shown as its colour: white, beige, mint or lavender. Existing patches are all white. "Add a patch" lets you pick a size and a type. | Confirmed. |
 | **Header info strip** | Static text, the same on every page. Links go to the map and to a seeded patch. | Confirmed. |
@@ -168,6 +168,14 @@ Each phase is one working session or a few. Each ends with a deploy you can open
 - Components: `PageHeader` (spaced title + info strip), `Footer`, `NavTile` (stadium shape, hover state), `TileGrid`, `InDevelopment` page template.
 - Routes for every page, all reachable from the home tiles.
 - **Done when:** every route renders header and footer and navigation works.
+- ✅ **Done 2026-12-12** (branch `phase-1-shell`, worked in a separate worktree because R1 ran in the main checkout at the same time). Notes:
+  - **Heading font:** compared Roboto Serif, Playfair, Fraunces, Cormorant Garamond and Bodoni Moda against the Figma title and Constrictor rendered locally. Roboto Serif Italic at width 150 (the widest), weight 150, with an extra `skewX(-8deg)` is the closest match for width, weight and slant. Fonts come from `@fontsource-variable/*` (bundled by Vite, self-hosted, open licences), not `public/fonts/`.
+  - **Constrictor trial file:** it draws a "TRIAL" mark through `:` and `’`, so "887:56" and "MOTHER’S" would be marked. It can't be used as a stand-in even locally; it needs the licensed file.
+  - **Theme** (`src/styles/theme.css`) values were measured from the Figma "atlas" frame: background `#BDC2C7`, accent `#47B274`, Inter 17/22 with −1% tracking, 2 px green grid lines over the stadium outlines, elliptical stadium ends. Large type and page geometry scale with `--u` (1 design px at 1920 wide); body text has fixed sizes. Checked against the Figma frame by overlaying screenshots at 1920; within a few pixels.
+  - **Components:** `Page` (header + main + footer, sets the document title), `PageHeader` (`SpreadTitle` + info strip; the title links home), `Footer` (the copyright links home), `NavTile` (link, or visual only without `to`), `TileGrid`, `PageTiles`. Page list, header strip and footer text live in `src/content/`.
+  - **Routes** (`src/routes.tsx`, typed so a page without a route fails the build): all 10 pages, plus `/atlas/leaves-stems-and-flowers` and `/atlas/book-of-circles` as "in development" pages. Unknown URLs redirect home. Atlas is finished (it was the reference frame). Home is a shell with 6 tiles in 2 columns. Mother's Tales, Map and Artifacts are "in development" shells in their own files, so Phases 2 and 3 replace them without touching the routes.
+  - **Guesses for Phase 2 to check:** page titles other than "Hogweed Atlas", the home tile set and layout, and the "in development" layout (assumed: header + one tile row + footer, which matches the 914 px frame height).
+  - The Figma MCP allowed one screenshot (the atlas frame) before hitting the Starter-plan limit again. No REST calls were used, so R1 keeps its quota.
 
 ### Phase 2. Static pages
 Build the pages you mark as most stable first. Before this phase, ask which frames are still changing.
