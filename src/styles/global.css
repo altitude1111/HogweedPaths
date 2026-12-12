@@ -22,6 +22,11 @@ body {
   min-width: 1280px;
 }
 
+/* The page width that --u (theme.css) measures, without the scrollbar. */
+#root {
+  container-type: inline-size;
+}
+
 h1,
 h2,
 h3,

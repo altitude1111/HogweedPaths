@@ -1,6 +1,10 @@
 /* Geometry from the Figma "mother's tales" frame; numbers are design pixels at 1920 wide. */
 
-/* Green text at y 493 (100 under the header); the body column starts beside its last line. */
+/*
+ * Green text at y 493 (100 under the header). The body column goes below it by default; `.beside`
+ * (set by MothersTales.tsx once it has measured that the last green line ends before the column)
+ * pulls it up beside that line, as in the design.
+ */
 .intro {
   padding: calc(100 * var(--u)) var(--page-gutter) 0;
 }
@@ -18,6 +22,10 @@
   display: grid;
   grid-template-columns: 1fr calc(600 * var(--u));
   gap: calc(40 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+
+.body.beside {
   margin-top: calc(-41 * var(--u));
 }
 

@@ -38,8 +38,10 @@
   /*
    * Fluid unit: 1 design pixel of the 1920 px wide Figma frames.
    * Large type and page geometry scale with it; body text stays at fixed sizes.
+   * 100cqw is the width of #root (a size container, global.css). Unlike 100vw it leaves out
+   * the scrollbar, so rows of fixed-size pieces (the home circles) fit the page exactly.
    */
-  --u: calc(min(100vw, 1920px) / 1920);
+  --u: calc(min(100cqw, 1920px) / 1920);
 
   /* Type scale */
   --text-title: calc(130 * var(--u)); /* page title, spread across the full width */

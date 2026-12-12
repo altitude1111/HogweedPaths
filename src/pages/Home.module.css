@@ -1,10 +1,19 @@
 /* Geometry from the Figma "home" frame; numbers are design pixels at 1920 wide. */
 
-/* Three 613 px circles from x 41, right under the header (y 393). */
+/*
+ * Three 613 px circles from x 41, right under the header (y 393), touching each other with no
+ * space between them. Equal columns keep them touching at any page width.
+ */
 .motifs {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 var(--page-gutter);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 calc(40 * var(--u)) 0 calc(41 * var(--u));
+}
+
+.motifs .motif {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
 }
 
 /* Large green text at y 1057, then two text columns that start beside its last line (y 1373). */
@@ -23,9 +32,17 @@
   text-wrap: pretty;
 }
 
+/*
+ * Below the green text by default. `.beside` (set by Home.tsx once it has measured that the last
+ * green line ends before the columns) pulls them up beside that line, as in the design.
+ */
 .story {
   display: grid;
   grid-template-columns: calc(594 * var(--u)) 1fr;
+  margin-top: calc(24 * var(--u));
+}
+
+.story.beside {
   margin-top: calc(-36 * var(--u));
 }
 
