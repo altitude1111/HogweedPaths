@@ -1,3 +1,19 @@
+/*
+ * Action bar and map together fill the screen above the footer, so once the page is scrolled
+ * to the end the whole map and the side panel are in view: only the panel scrolls then.
+ * The header above scrolls away. On short screens the map keeps a usable minimum height.
+ */
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--footer-height));
+}
+
+.map {
+  flex: 1 0 auto;
+  min-height: 440px;
+}
+
 /* "Add a patch" / "Search" bar: two 960 px cells, 90 px tall, between green grid lines. */
 .actions {
   display: grid;

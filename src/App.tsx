@@ -1,12 +1,16 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { pages, type PageId } from './content/pages.ts'
 import { routeElements } from './routes.tsx'
 
-/** HashRouter keeps the scroll position between pages; start each page at the top. */
+/**
+ * HashRouter keeps the scroll position between pages; start each page at the top.
+ * A layout effect, so it runs before the page's own effects, which may scroll further
+ * (the map page scrolls to the map when a patch is selected in the URL).
+ */
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
   return null

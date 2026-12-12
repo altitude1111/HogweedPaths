@@ -1,13 +1,19 @@
-/* The map viewport: full width, 960 design px tall (one sector at 2X). */
+/*
+ * The map viewport: full width; its height comes from the page (MapPage fills the screen with it).
+ * The 2 px white line along the bottom is in the Figma frame; the info box and the side panel
+ * sit on it.
+ */
 .viewport {
   position: relative;
-  height: calc(960 * var(--u));
-  min-height: 560px;
   overflow: hidden;
   background: var(--color-bg);
+  border-bottom: 2px solid var(--color-line);
 }
 
+/* Absolute, so the map follows the viewport's flexed height rather than setting it. */
 .svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
