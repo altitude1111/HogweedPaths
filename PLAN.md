@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1 and Phase 2 done (2026-12-12). Next: Phase 3 (with R2).
+Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1, Phase 2, R2 and Phase 3 done (2026-12-12). Next: Phase 4. Things in the Figma file that need fixing or working around: section 13.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -132,6 +132,13 @@ Each spike produces a short write-up in `docs/research/` and, where relevant, co
 - Check that panning and zooming stay smooth in Chrome, Firefox and Safari. If not, the fallback is a pre-rendered PNG at 2× for the base layer.
 - **Done when:** a recommendation exists, plus a throwaway demo page.
 - Done at the start of the Phase 3 session, not as a separate session (see section 11).
+- ✅ **Done 2026-12-12.** Write-up: `docs/research/R2-map-performance.md`; demo: `docs/research/r2-demo/` (dev server only). Notes:
+  - **Use `<image href="map/base.svg">` inside the one map `<svg>`**, with the patch layer next to it in a `<g>` that d3-zoom transforms. The map is small (44 KB, about 450 elements), and every approach was smooth. `<image>` beat inline SVG in every browser, keeps one coordinate system, and stays sharp at 8X.
+  - **No PNG fallback.** It was no faster, loaded slowly and was blurry past 4X.
+  - **Phase 3 rule:** set the zoom transform on the `<g>` through a ref in the d3-zoom handler, never through React state, so the patches don't re-render every frame.
+  - If a demo machine stutters: an HTML wrapper with a CSS transform and `will-change` during gestures (demo mode `css-layer`) was the fastest everywhere; it is a change inside the map component only.
+  - Edge costs more per frame than Chrome for vector content, but was still smooth at the display rate. Safari on a Mac is untested (WebKit on Windows was fine). Chrome and Edge block remote debugging on this machine (admin policy), so the benchmark page runs itself and posts its results to a local collector.
+  - Dependencies added for Phase 3: `d3-zoom`, `d3-selection`, `d3-transition`, `d3-interpolate`.
 
 Fonts no longer need research: you named them. R1 only confirms which text uses which font.
 
@@ -196,7 +203,7 @@ Build the pages you mark as most stable first. Before this phase, ask which fram
   - **Artifacts:** 4 × 4 tiles, visual only (decided 2026-12-12).
   - **Illustrations** are inlined from `src/assets/svg/illustrations` by `src/assets/illustrations.ts` (ids get a per-file prefix, because SVGO names them all `a`) and sized in design pixels × `--u`. Page text and the symbol/grid lists live in `src/content/home.ts`, `mothersTales.ts`, `artifacts.ts`. A test checks that every illustration the content names exists, so a re-export that renames one fails CI.
   - **Corrections to Phase 1**, found in the side-by-side check: the body font is now Inter at **optical size 32** (= "Inter Display", `@fontsource-variable/inter/opsz.css`); with it the large text wraps line for line like Figma. Info strip back to Figma's values (18/22, no tracking, labels and values weight 600, counter 40 px). Stadium corners are **circular, r 150** (`--tile-radius`), not elliptical. Outlines are 2 px.
-  - **Figma quirks** kept out of the build: the home grid's first row is numbered out of order by the export (`home-grid-01` is the third cell; `content/home.ts` lists them in visual order); its labels read "ar.no 7" twice and the last row has none (numbered 1–16 here); a stray "hjhk" under a mask in the home text was dropped.
+  - Figma quirks found while building these pages are listed in section 13.
   - Checked at 1920 and 1366 px in Chrome. The designer's hand line break in the header memory text applies from 1600 px up only.
 
 ### Phase 3. Map, view only
@@ -205,6 +212,20 @@ Build the pages you mark as most stable first. Before this phase, ask which fram
 - Patch hover and selected states. Clicking a patch opens the side panel (General, Participants, Artifacts, Memories, Messages) with seed data. The URL holds the selection (`/#/map?patch=P5`). The header link "See the memory" opens a seeded patch.
 - Seed data: generated placeholders for all patches, plus 3–5 hand-written patches copied from the design (P5 with Tonia, Zoia, Clavdia, Zina).
 - **Done when:** you can pan, zoom, click any patch and read its details.
+- ✅ **Done 2026-12-12** (branch `phase-3-map`, worktree `C:\Work\Hogweed-map`). Notes:
+  - **Code:**
+    - `src/map/`: `MapView` (d3-zoom, base `<image>`, transform written to a `<g>` through a ref), `PatchLayer`, `MapLabels`, `InfoBox`, `SidePanel`, `seed.ts` (geometry + content + placeholders), `zoom.ts` (zoom steps and view maths, unit-tested).
+    - `src/store/`: Zustand store with `persist` under `hogweed-paths:v1`. All storage goes through `storage.ts`.
+    - Page text is in `src/content/map.ts`.
+  - **Zoom steps:** 1X = whole map, 2X = design view (one sector across the viewport), 4X, 8X. They scale with the viewport width. Wheel and drag zoom continuously; + / − go to the next step; the info box names the nearest step and the sector under the centre ("Patch M34 – A", as in the design). The map height is 960 design px (`960 * --u`), so 1366 wide shows the same view, scaled.
+  - **Selection** is in the URL (`/#/map?patch=P5`). A selected patch that is off screen or under the panel glides into view. Esc, the panel's × and a click on empty map close the panel. While the panel is open, the map can pan 401 px further right, out from under it.
+  - **Store version** is a hash of the seed, so a re-export or a content change automatically replaces old browser data (`reset()` exists for Phase 4's "Reset demo data").
+  - **Hand-written content:** only P5, copied from the design. The design has no other patch text. More can be added to `src/data/patches.content.json`. All other patches get generated placeholder details (deterministic per id), with "No memories yet." and similar.
+  - **Visual only for now:** "Add a patch" and "Search" (bar), and in the panel "Start following", "Add an artifact", "Add a memory", "Add a message". All are `aria-disabled` with a "Not in this prototype yet" tooltip. Phase 4 wires up the add actions.
+  - Patch colour comes from `--patch-color` (set per patch kind), so Phase 4's coloured patches need only a CSS decision (open question 5).
+  - `tokens.css` is imported by `MapView` for now; the map styles use `--figma-*` values directly. Phase 2 imports it globally, and the import becomes redundant but harmless.
+  - The 1 px dark line at the right map edge comes from the Figma frame size (section 13).
+  - Checked by screenshot at 1920 against the Figma "map" frame (P5 selected) and with a patch in sector F. Not checked at 1366 or in Firefox yet (Phase 5).
 
 ### Phase 4. Map editing
 In this order; stop at any cut line:
@@ -297,7 +318,7 @@ hogweed-paths/
 |---|---|
 | Figma REST limits on the Starter plan | Few batched calls, outputs committed. Fallback: manual export using a checklist. |
 | Map SVG is messy (unnamed layers, patches hard to tell apart) | R1 classifies layers by shape and size, not only by name. Fallback: you rename or group the patch layers in Figma (e.g. a "patches" group). |
-| Pan/zoom is slow with about 2,700 SVG nodes | R2 tests this. Fallback: PNG base layer. |
+| Pan/zoom is slow with about 2,700 SVG nodes | ✅ Settled by R2: the base layer is about 450 elements, and pan and zoom were smooth in Chrome, Edge and Firefox. Fallback: CSS-transform wrapper with `will-change` during gestures (not a PNG). |
 | Free heading font looks noticeably different from Constrictor (Constrictor XWide is very wide) | Tune letter spacing per style. It's acceptable for a prototype, and swapping in Constrictor later is one change. |
 | Trial Constrictor is missing characters when it's swapped in (trial files often drop digits or punctuation, e.g. "AN 563", "MOTHER'S") | Check at swap time. The CSS font stack falls back per character, and the full licence fixes it. |
 | Design changes after a page is built | Re-export with one command. Text in content files. Build the most stable pages first. Patch content keyed by stable ids. A big redesign of one page means redoing that page only. |
@@ -328,9 +349,9 @@ Step 0       Step 1        Step 2 (parallel)        Step 3 (parallel)           
 | 0 | **You** | ✅ Figma token: stored in `C:\Work\Hogweed\.env.local`, verified. ✅ GitHub repo created (private for now). ✅ Node.js and `gh` installed. Run `gh auth login` once (section 12). ✅ Frame list settled by R1. | — | — |
 | 1 | **A** | **Phase 0**: scaffold, deploy pipeline, "Hello" page live. Short, about an hour. | Repo | Nothing. Every later session builds on this scaffold, so it goes first and alone. |
 | 2 | **B** | ✅ **R1**: Figma export script, map layer classification, `base.svg`, `patches.geometry.json`, icons, `tokens.css`, frame list settled. | Phase 0 merged, token in `.env.local` | C |
-| 2 | **C** | **Phase 1**: fonts, `theme.css`, header, footer, nav tiles, routes. | Phase 0 merged | B |
+| 2 | **C** | ✅ **Phase 1**: fonts, `theme.css`, header, footer, nav tiles, routes. | Phase 0 merged | B |
 | 3 | **D** | ✅ **Phase 2**: static pages. Ask first which pages are stable. | Phase 1 merged, R1 merged (illustration SVGs, tokens) | E |
-| 3 | **E** | **R2** (first hour), then **Phase 3**: map view. | Phase 1 merged (header), R1 merged (`base.svg`, patch data) | D |
+| 3 | **E** | ✅ **R2** (first hour), then ✅ **Phase 3**: map view. | Phase 1 merged (header), R1 merged (`base.svg`, patch data) | D |
 | 4 | **F** | **Phase 4**: map editing. | Phase 3 merged | D, if Phase 2 isn't finished yet |
 | 5 | **G** | **Phase 5**: polish, cross-browser, README. | Everything merged | — |
 | any | — | **Re-export from Figma** when the design changes: `npm run figma:export`, review the change summary, commit. | R1 merged | Anything; then rebase the open branches |
@@ -364,3 +385,33 @@ Checked again on 2026-12-12: ✅ Git 2.56.1 (user `altitude1111`), ✅ Node.js 2
 | Browsers | For testing | Chrome or Edge, and Firefox. |
 
 After installing, **restart VS Code** so that its terminals and Claude Code pick up the new tools.
+
+---
+
+## 13. Figma quirks
+
+Things in the Figma file that are wrong, unfinished or surprising, and how the site handles them. The designer can fix the ones marked in the last column; after a fix, rerun `npm run figma:export` and check the "Site" column, because some workarounds then need undoing.
+
+| Where | Quirk | Site | Fix in Figma |
+|---|---|---|---|
+| All page headers | "Ruropolis **S18**, Zone M34"; C21 is correct. | Says C21 (`src/content/header.ts`). | Change to C21. |
+| Home header | "The **M**emory from Solar Day 21:"; every other page has a lowercase "memory". | Lowercase everywhere (one shared header). | Make them match. |
+| Home | Frame is 20,616 px tall, but the content ends at about 18,230: roughly 2,400 px of empty canvas. No footer in the frame. | Ends after the closing title, then the shared footer. | Trim the frame; add a footer if wanted. |
+| Home | Hidden layers: a motif group (`214:14282`) and two "hogweed paths" titles in other trial fonts (Trois Mille, Visper). The atlas frame has the same two hidden titles. | Ignored. | Delete if no longer needed. |
+| Home text | The body text is split by hand into two text boxes. The first box ends in a stray "hjhk", covered by a background-coloured rectangle. | One text in two CSS columns, so the column break can fall a line differently. "hjhk" dropped. | Delete "hjhk". |
+| Home, Mother's Tales | The first line of the large green text is indented with runs of spaces. | CSS indent. | — |
+| Home, sign captions | "Followup Needed (**BL**)" repeats the abbreviation of "Biodiversity Lost (BL)". "Follow-up Location (**OL**)" may also be a typo. "Followup" and "Follow-up" are spelled differently. | Copied as written. | Check the abbreviations and spelling. |
+| Home, signs | Only human signs are drawn; no hogweed signs, and no selected state for the two sign tabs. | "Hogweed signs" shows "Signs in development"; the selected style is provisional (Phase 2 notes). | Draw both when ready. |
+| Home, artifacts grid | Layer order differs from the visual order in the first row, so the export names `home-grid-01` the third cell. | `src/content/home.ts` lists the cells in visual order. | Reorder the layers (then update that list). |
+| Home, artifacts grid | Labels read "ar.no 1, 2, 3, 4, **6, 7, 7**, 8, …": 5 is missing and 7 appears twice. Labels 13–16 are outlined shapes, not text. | Numbered 1–16. | Fix the labels; keep them as text. |
+| Mother's Tales | The page title is "Hogweed Atlas", not "Mother's Tales". | Same as the design; the browser tab says "Mother's Tales". | Confirm this is intended. |
+| Mother's Tales, Artifacts | A copy of the loop illustration sits far below the frame (y ≈ 5,700), outside the visible area. | Ignored. | Delete. |
+| Atlas | The tile label "Mother's Tales" is two text layers ("mother s tales" plus a separate comma used as the apostrophe). | One label with a real apostrophe. | Use one text layer with ’. |
+| The whole map | The frame is **5,761** px wide (3 × 1920 = 5,760), so the map shows a 1 px dark line at its right edge when panned fully right. | Visible. Could also be trimmed in the export. | Set the width to 5,760. |
+| The whole map | Three "down" tiles below y = 1920 (clipped, never seen) and a second "right up" tile hidden under the first. | Skipped by the export. | Delete. |
+| The whole map | Layer names can't be trusted: "hogweed S" is used for active patches and also for the umbel and half-disc symbols. | The export classifies patches by shape. | Name patch layers `P<n>` (also pins their ids) or put them in a "patches" group. |
+| The whole map | Each tile has its own baked-in info box ("Zone M34 – A, Zoom 2X", compass). | Removed from `base.svg`; rebuilt as UI. | — |
+| Map page | Place labels (`p5`, `oak trees alley`, `spc-a1…`, `CLF–A1…`) exist only in the map page design, sector A, not in the whole map. | Exported from the map page; only sector A has labels. | Add labels to the whole map if other sectors need them. |
+| Map, add patch | The 4 patch colours exist only as palette swatches; no coloured patch is drawn on the map. | Open question 5 (section 4). | Draw one. |
+| Legend | A second copy of the legend (`214:18474`). | Ignored. | Delete one. |
+| File | The original share link (`node-id=214-15182`) points to a node that no longer exists. | — | Share a new link if needed. |

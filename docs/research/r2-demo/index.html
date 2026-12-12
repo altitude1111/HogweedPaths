@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>R2 map performance demo</title>
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <!--
+      Throwaway page for research spike R2 (see ../R2-map-performance.md).
+      Dev server only: npm run dev, then open /HogweedPaths/docs/research/r2-demo/
+      Query: ?mode=inline|image|raster|css|css-layer &patches=181 &scale=2 (raster only)
+    -->
+    <header class="bar">
+      <strong>R2</strong>
+      <nav id="modes"></nav>
+      <span id="fps" class="fps">– fps</span>
+      <button id="bench" type="button">Run benchmark</button>
+      <span id="status"></span>
+    </header>
+    <div id="viewport" class="viewport">
+      <aside class="panel">
+        <p class="panel-title">Patch <span id="selected">–</span></p>
+        <p>
+          A stand-in for the 401 px side panel. It sits over the map, as in the design, so the
+          browser has to composite the map under it.
+        </p>
+      </aside>
+      <div class="info">zoom <span id="zoom">–</span></div>
+    </div>
+    <pre id="results"></pre>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

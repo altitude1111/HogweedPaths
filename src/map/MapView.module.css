@@ -1,0 +1,151 @@
+/* The map viewport: full width, 960 design px tall (one sector at 2X). */
+.viewport {
+  position: relative;
+  height: calc(960 * var(--u));
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.svg:active {
+  cursor: grabbing;
+}
+
+/* ---- Patches ---- */
+
+.patch {
+  cursor: pointer;
+  outline: none;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.ring {
+  fill: transparent;
+  stroke: var(--patch-color);
+  stroke-width: 2;
+  transition: fill 120ms ease;
+}
+
+.dot {
+  fill: var(--patch-color);
+}
+
+/* Cleaned patches are solid dots: a thin ring around them shows hover and selection. */
+.halo {
+  fill: none;
+  stroke: var(--color-fg);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.patch:hover .ring,
+.patch:focus-visible .ring {
+  fill: rgb(202 206 210 / 0.55);
+}
+
+.patch:hover .halo,
+.patch:focus-visible .halo {
+  opacity: 0.6;
+}
+
+.selected .ring,
+.selected:hover .ring {
+  fill: var(--figma-color-selected);
+}
+
+.selected .halo,
+.selected:hover .halo {
+  opacity: 1;
+}
+
+/* ---- Place labels ---- */
+
+.labels rect {
+  fill: var(--color-bg);
+}
+
+.labels text {
+  fill: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: var(--figma-text-map-label-size);
+  font-weight: var(--figma-text-map-label-weight);
+  letter-spacing: var(--figma-text-map-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+/* ---- Info box (bottom left, 320 × 120 in the design) ---- */
+
+.infoBox {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.info {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  width: 320px;
+  height: 120px;
+  padding: 0 24px 0 34px;
+  border: 1px solid var(--color-line);
+  border-bottom: 0;
+  border-left: 0;
+  background: var(--color-bg);
+  font-size: var(--figma-text-map-info-size);
+  font-weight: var(--figma-text-map-info-weight);
+  line-height: var(--figma-text-map-info-line-height);
+  letter-spacing: 0;
+}
+
+.compass {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  fill: none;
+  stroke: var(--color-fg);
+  stroke-width: 1.5;
+}
+
+.zoomButtons {
+  display: flex;
+  flex-direction: column;
+}
+
+.zoomButtons button {
+  width: 40px;
+  height: 40px;
+  margin-top: -1px;
+  border: 1px solid var(--color-line);
+  border-left: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoomButtons button:hover {
+  background: var(--figma-color-selected);
+}
+
+.zoomButtons button:last-child {
+  border-bottom: 0;
+}

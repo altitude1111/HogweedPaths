@@ -1,0 +1,36 @@
+/* "Add a patch" / "Search" bar: two 960 px cells, 90 px tall, between green grid lines. */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--color-grid);
+  border-bottom: 2px solid var(--color-grid);
+}
+
+.action {
+  display: grid;
+  place-items: center;
+  height: calc(90 * var(--u));
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-fg);
+  font-family: var(--font-display);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-stretch: var(--font-display-stretch);
+  font-size: calc(40 * var(--u));
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: not-allowed;
+}
+
+.action + .action {
+  border-left: 2px solid var(--color-grid);
+}
+
+.actionText {
+  display: inline-block;
+  margin-right: -0.3em; /* letter spacing follows the last letter too */
+  transform: skewX(var(--font-display-skew));
+}
