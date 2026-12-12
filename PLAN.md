@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0, Phase 1 and R1 done (2026-12-12). Next: Phase 2 and Phase 3 (with R2), in parallel.
+Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1 and R2 done (2026-12-12). Next: Phase 2 and Phase 3, in parallel.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -132,6 +132,13 @@ Each spike produces a short write-up in `docs/research/` and, where relevant, co
 - Check that panning and zooming stay smooth in Chrome, Firefox and Safari. If not, the fallback is a pre-rendered PNG at 2× for the base layer.
 - **Done when:** a recommendation exists, plus a throwaway demo page.
 - Done at the start of the Phase 3 session, not as a separate session (see section 11).
+- ✅ **Done 2026-12-12.** Write-up: `docs/research/R2-map-performance.md`; demo: `docs/research/r2-demo/` (dev server only). Notes:
+  - **Use `<image href="map/base.svg">` inside the one map `<svg>`**, with the patch layer next to it in a `<g>` that d3-zoom transforms. The map is small (44 KB, about 450 elements), and every approach was smooth. `<image>` beat inline SVG in every browser, keeps one coordinate system, and stays sharp at 8X.
+  - **No PNG fallback.** It was no faster, loaded slowly and was blurry past 4X.
+  - **Phase 3 rule:** set the zoom transform on the `<g>` through a ref in the d3-zoom handler, never through React state, so the patches don't re-render every frame.
+  - If a demo machine stutters: an HTML wrapper with a CSS transform and `will-change` during gestures (demo mode `css-layer`) was the fastest everywhere; it is a change inside the map component only.
+  - Edge costs more per frame than Chrome for vector content, but was still smooth at the display rate. Safari on a Mac is untested (WebKit on Windows was fine). Chrome and Edge block remote debugging on this machine (admin policy), so the benchmark page runs itself and posts its results to a local collector.
+  - Dependencies added for Phase 3: `d3-zoom`, `d3-selection`, `d3-transition`, `d3-interpolate`.
 
 Fonts no longer need research: you named them. R1 only confirms which text uses which font.
 
@@ -287,7 +294,7 @@ hogweed-paths/
 |---|---|
 | Figma REST limits on the Starter plan | Few batched calls, outputs committed. Fallback: manual export using a checklist. |
 | Map SVG is messy (unnamed layers, patches hard to tell apart) | R1 classifies layers by shape and size, not only by name. Fallback: you rename or group the patch layers in Figma (e.g. a "patches" group). |
-| Pan/zoom is slow with about 2,700 SVG nodes | R2 tests this. Fallback: PNG base layer. |
+| Pan/zoom is slow with about 2,700 SVG nodes | ✅ Settled by R2: the base layer is about 450 elements, and pan and zoom were smooth in Chrome, Edge and Firefox. Fallback: CSS-transform wrapper with `will-change` during gestures (not a PNG). |
 | Free heading font looks noticeably different from Constrictor (Constrictor XWide is very wide) | Tune letter spacing per style. It's acceptable for a prototype, and swapping in Constrictor later is one change. |
 | Trial Constrictor is missing characters when it's swapped in (trial files often drop digits or punctuation, e.g. "AN 563", "MOTHER'S") | Check at swap time. The CSS font stack falls back per character, and the full licence fixes it. |
 | Design changes after a page is built | Re-export with one command. Text in content files. Build the most stable pages first. Patch content keyed by stable ids. A big redesign of one page means redoing that page only. |

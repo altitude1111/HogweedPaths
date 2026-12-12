@@ -1,0 +1,127 @@
+html {
+  background: #bdc2c7;
+  color: #fff;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+}
+
+.bar a {
+  margin-right: 8px;
+  color: #fff;
+}
+
+.bar a[aria-current] {
+  color: #47b274;
+  font-weight: 700;
+}
+
+.fps {
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewport {
+  position: relative;
+  width: 1920px;
+  height: 960px;
+  overflow: hidden;
+  background: #000;
+  cursor: grab;
+  touch-action: none;
+}
+
+.viewport > svg,
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.world {
+  transform-origin: 0 0;
+}
+
+.world > img,
+.world > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.world.layer {
+  will-change: transform;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 401px;
+  padding: 24px;
+  background: #bdc2c7;
+  border-left: 1px solid #fff;
+}
+
+.panel-title {
+  font-size: 24px;
+}
+
+.info {
+  position: absolute;
+  z-index: 1;
+  bottom: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  border: 1px solid #fff;
+  background: #bdc2c7;
+  font-variant-numeric: tabular-nums;
+}
+
+.patch {
+  cursor: pointer;
+}
+
+.patch .ring {
+  fill: #bdc2c7;
+  fill-opacity: 0;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.patch:hover .ring,
+.patch.selected .ring {
+  fill: #caced2;
+  fill-opacity: 1;
+}
+
+.patch .dot {
+  fill: #fff;
+}
+
+.label {
+  fill: #fff;
+  font:
+    16px system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+
+#results {
+  padding: 16px;
+  white-space: pre-wrap;
+}
