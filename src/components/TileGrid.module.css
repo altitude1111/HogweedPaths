@@ -1,23 +1,32 @@
 /*
- * Green grid lines, 2 px as in the Figma frames, drawn above the stadium outlines:
- * each cell draws 1 px on all its sides (two neighbours make 2 px), the grid adds 1 px outside.
+ * Green grid lines, 2 px as in the Figma frames: each cell draws 1 px on all its sides (two
+ * neighbours make 2 px), the grid adds 1 px outside. So every line is centred on a cell edge,
+ * 1 px either side of it.
+ *
+ * The white stadium outlines (NavTile and others) put their straight edges in exactly that band,
+ * and the lines are drawn above them (z-index), so the straight edges hide under the green
+ * completely, as in the design. The lines are pseudo-elements, not borders, because a border of
+ * the grid would paint below its positioned cells.
  */
 .grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(var(--tile-columns), minmax(0, 1fr));
+  padding: var(--line-grid);
+}
+
+.grid::after,
+.grid > *::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
   border: var(--line-grid) solid var(--color-grid);
+  pointer-events: none;
 }
 
 .grid > * {
   position: relative;
-}
-
-.grid > *::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: var(--line-grid) solid var(--color-grid);
-  pointer-events: none;
 }
 
 /* Two grids in a row share one 2 px line instead of drawing 4 px. */

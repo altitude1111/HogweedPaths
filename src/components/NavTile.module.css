@@ -23,7 +23,7 @@ button.tile {
 .tile::before {
   content: '';
   position: absolute;
-  inset: -0.5px; /* straight edges hide under the grid lines */
+  inset: calc(-1 * var(--line-grid)); /* straight edges sit exactly under the grid lines */
   border: var(--line-art) solid var(--color-line);
   border-radius: var(--tile-radius);
   transition: background-color 150ms ease;

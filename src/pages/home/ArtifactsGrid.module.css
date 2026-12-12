@@ -19,7 +19,8 @@
 .stadium::before {
   content: '';
   position: absolute;
-  inset: -0.5px;
+  /* Top and sides under the grid lines, bottom under the label line (see .label). */
+  inset: calc(-1 * var(--line-grid)) calc(-1 * var(--line-grid)) calc(-2 * var(--line-grid));
   border: var(--line-art) solid var(--color-line);
   border-radius: var(--tile-radius);
   transition: background-color 150ms ease;
@@ -34,6 +35,8 @@
 }
 
 .label {
+  position: relative;
+  z-index: 1; /* the line above the stadium outline, like the grid lines */
   display: grid;
   place-items: center;
   border-top: calc(2 * var(--line-grid)) solid var(--color-grid);
