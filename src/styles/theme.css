@@ -1,17 +1,19 @@
 /*
  * Semantic design values, written by hand.
  *
- * Colours and sizes are read from the Figma screenshots for now (Phase 1).
- * Once R1 has merged, the colour values here point at the generated tokens.css instead.
+ * Colours point at the generated tokens.css (imported before this file), so a colour change
+ * in Figma flows through on the next `npm run figma:export`.
+ * Sizes stay here: they scale with --u and are tuned for the substitute display font.
  * Components use only these semantic names, never raw values.
  */
 
 :root {
   /* Colour */
-  --color-bg: #bdc2c7;
-  --color-fg: #ffffff;
-  --color-accent: #47b274; /* green: links, values, grid lines */
-  --color-line: var(--color-fg); /* stadium outlines, line art */
+  --color-bg: var(--figma-color-bg);
+  --color-fg: #ffffff; /* text: Figma has no single text-colour node to read it from */
+  --color-accent: var(--figma-color-accent); /* green: links, values, grid lines */
+  --color-accent-dark: var(--figma-color-accent-dark);
+  --color-line: var(--figma-color-line); /* stadium outlines, line art */
   --color-grid: var(--color-accent);
   --color-tile-hover: rgb(255 255 255 / 0.12);
 

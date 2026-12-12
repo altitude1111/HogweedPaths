@@ -6,7 +6,7 @@
 export const headerStrip = {
   zone: {
     label: 'Selected zone:',
-    value: 'Ruropolis S18, Zone M34',
+    value: 'Ruropolis C21, Zone M34', // the Figma headers still say S18; C21 is correct
     link: { text: 'Open the path map', to: '/map' },
   },
   memory: {
