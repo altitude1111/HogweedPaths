@@ -23,3 +23,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Raw Figma API responses (scripts/figma-export.ts); can be large
+.figma-cache/

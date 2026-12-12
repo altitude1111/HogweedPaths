@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "figma:export": "node scripts/figma-export.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -25,8 +26,10 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "@xmldom/xmldom": "^0.9.12",
     "oxlint": "^1.94.0",
     "prettier": "^3.10.2",
+    "svgo": "^4.1.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

@@ -1,0 +1,784 @@
+[
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 40,
+    "letterSpacingPx": 12,
+    "lineHeightPx": 48,
+    "textCase": "UPPER",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 38,
+    "samples": [
+      {
+        "id": "214:20338",
+        "text": "ar.no 6"
+      },
+      {
+        "id": "214:20339",
+        "text": "ar.no 7"
+      },
+      {
+        "id": "214:20340",
+        "text": "ar.no 7"
+      },
+      {
+        "id": "214:20341",
+        "text": "ar.no 8"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 12,
+    "letterSpacingPx": 0.96,
+    "lineHeightPx": 14.52,
+    "textCase": "UPPER",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 38,
+    "samples": [
+      {
+        "id": "214:20284",
+        "text": "p5"
+      },
+      {
+        "id": "214:20286",
+        "text": "p5"
+      },
+      {
+        "id": "214:20288",
+        "text": "p5"
+      },
+      {
+        "id": "214:20290",
+        "text": "p5"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 21.78,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 28,
+    "samples": [
+      {
+        "id": "214:14262",
+        "text": "Selected zone:"
+      },
+      {
+        "id": "214:14264",
+        "text": "Zone growth:"
+      },
+      {
+        "id": "214:14266",
+        "text": "The Memory from Solar Day 21:"
+      },
+      {
+        "id": "124:31141",
+        "text": "Selected zone:"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 21.78,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 18,
+    "samples": [
+      {
+        "id": "214:14256",
+        "text": "We used to count the taller stems on our way to th"
+      },
+      {
+        "id": "214:14263",
+        "text": "Ruropolis S18, Zone M34 Open the path map →"
+      },
+      {
+        "id": "124:31140",
+        "text": "We used to count the taller stems on our way to th"
+      },
+      {
+        "id": "124:31142",
+        "text": "Ruropolis S18, Zone M34 Open the path map →"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 500,
+    "italic": false,
+    "fontSize": 12,
+    "letterSpacingPx": 0.36,
+    "lineHeightPx": 14.52,
+    "textCase": "UPPER",
+    "align": "RIGHT",
+    "color": "#ffffff",
+    "count": 16,
+    "samples": [
+      {
+        "id": "128:31373",
+        "text": "design of social innovation. cyprus"
+      },
+      {
+        "id": "128:31374",
+        "text": "series of speculative projects about feral species"
+      },
+      {
+        "id": "132:33799",
+        "text": "design of social innovation. cyprus"
+      },
+      {
+        "id": "132:33800",
+        "text": "series of speculative projects about feral species"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 60,
+    "letterSpacingPx": 18,
+    "lineHeightPx": 72,
+    "textCase": "UPPER",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 15,
+    "samples": [
+      {
+        "id": "214:15287",
+        "text": "hogweed signs"
+      },
+      {
+        "id": "214:15315",
+        "text": "humans signs"
+      },
+      {
+        "id": "214:14610",
+        "text": "artifacts"
+      },
+      {
+        "id": "214:14611",
+        "text": "map of paths"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 24,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 31.2,
+    "textCase": "ORIGINAL",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 14,
+    "samples": [
+      {
+        "id": "214:15345",
+        "text": "Supply Production Centre (SPC)"
+      },
+      {
+        "id": "214:15342",
+        "text": "Community Living Facilities (CLF)"
+      },
+      {
+        "id": "214:19038",
+        "text": "Community Living Facilities (CLF)"
+      },
+      {
+        "id": "214:15282",
+        "text": "Hogweed Patch (P)"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 500,
+    "italic": false,
+    "fontSize": 14,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 16.94,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 14,
+    "samples": [
+      {
+        "id": "96:6625",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – D Zoom 2X"
+      },
+      {
+        "id": "95:4467",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – B Zoom 2X"
+      },
+      {
+        "id": "96:6345",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – E Zoom 2X"
+      },
+      {
+        "id": "96:5951",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – C Zoom 2X"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 19.8,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 9,
+    "samples": [
+      {
+        "id": "214:14265",
+        "text": "↑ 567 m² correspond to the expected seasonal range"
+      },
+      {
+        "id": "124:31144",
+        "text": "↑ 567 m² correspond to the expected seasonal range"
+      },
+      {
+        "id": "132:33676",
+        "text": "↑ 567 m² correspond to the expected seasonal range"
+      },
+      {
+        "id": "111:10307",
+        "text": "↑ 567 m² correspond to the expected seasonal range"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 21.78,
+    "textCase": "ORIGINAL",
+    "align": "RIGHT",
+    "color": "#ffffff",
+    "count": 9,
+    "samples": [
+      {
+        "id": "214:14270",
+        "text": "Since the last recorded visit"
+      },
+      {
+        "id": "124:31147",
+        "text": "Since the last recorded visit"
+      },
+      {
+        "id": "132:33679",
+        "text": "Since the last recorded visit"
+      },
+      {
+        "id": "111:10310",
+        "text": "Since the last recorded visit"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 40,
+    "letterSpacingPx": 1.2,
+    "lineHeightPx": 48.4,
+    "textCase": "UPPER",
+    "align": "RIGHT",
+    "color": "#47b274",
+    "count": 8,
+    "samples": [
+      {
+        "id": "124:31146",
+        "text": "887:56"
+      },
+      {
+        "id": "132:33678",
+        "text": "887:56"
+      },
+      {
+        "id": "111:10309",
+        "text": "887:56"
+      },
+      {
+        "id": "120:24335",
+        "text": "887:56"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 500,
+    "italic": false,
+    "fontSize": 12,
+    "letterSpacingPx": 0.36,
+    "lineHeightPx": 14.52,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 8,
+    "samples": [
+      {
+        "id": "128:31372",
+        "text": "©hogweed paths"
+      },
+      {
+        "id": "132:33798",
+        "text": "©hogweed paths"
+      },
+      {
+        "id": "128:31358",
+        "text": "©hogweed paths"
+      },
+      {
+        "id": "128:31380",
+        "text": "©hogweed paths"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 12,
+    "letterSpacingPx": 0.6,
+    "lineHeightPx": 14.52,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 6,
+    "samples": [
+      {
+        "id": "124:27700",
+        "text": "DATE OF THE PATCH CREATION: 21th solar day of cicl"
+      },
+      {
+        "id": "124:27705",
+        "text": "General"
+      },
+      {
+        "id": "124:27720",
+        "text": "messages"
+      },
+      {
+        "id": "124:27723",
+        "text": "artifacts"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 16,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 19.2,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 6,
+    "samples": [
+      {
+        "id": "124:27703",
+        "text": "Specie: Heracleum sphondylium Estimated age at fir"
+      },
+      {
+        "id": "124:27712",
+        "text": "@M34 – A I noticed a patch near LCC–A1 today, just"
+      },
+      {
+        "id": "124:27714",
+        "text": "@Zina Thanks. Come by LCC–A1 on your way back. It "
+      },
+      {
+        "id": "124:27716",
+        "text": "From Zina"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 51.8,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 4,
+    "samples": [
+      {
+        "id": "214:14259",
+        "text": "hogweed paths"
+      },
+      {
+        "id": "214:20292",
+        "text": "hogweed paths"
+      },
+      {
+        "id": "124:31092",
+        "text": "hogweed atlas"
+      },
+      {
+        "id": "132:33671",
+        "text": "hogweed atlas"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 20,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 24.2,
+    "textCase": "ORIGINAL",
+    "align": "JUSTIFIED",
+    "color": "#ffffff",
+    "count": 4,
+    "samples": [
+      {
+        "id": "214:14277",
+        "text": "[3]Sometimes we can hear their voices, hear how th"
+      },
+      {
+        "id": "214:14278",
+        "text": "upset the balance, and we cleaned the patch. And w"
+      },
+      {
+        "id": "132:33794",
+        "text": "E1. Introduction"
+      },
+      {
+        "id": "132:33796",
+        "text": "Heracleum sosnowskyi is native to the Eastern and "
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 16,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 19.2,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#47b274",
+    "count": 4,
+    "samples": [
+      {
+        "id": "124:27715",
+        "text": "Add a message"
+      },
+      {
+        "id": "124:27733",
+        "text": "Add an artifact"
+      },
+      {
+        "id": "124:27738",
+        "text": "Add a memory"
+      },
+      {
+        "id": "124:27744",
+        "text": "Start following"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 12,
+    "letterSpacingPx": 0.6,
+    "lineHeightPx": 14.52,
+    "textCase": "UPPER",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 3,
+    "samples": [
+      {
+        "id": "124:27726",
+        "text": "image 2 • 302nn"
+      },
+      {
+        "id": "124:27729",
+        "text": "recording • 0:42"
+      },
+      {
+        "id": "124:27732",
+        "text": "image 1 • 374nn"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 132.08,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 2,
+    "samples": [
+      {
+        "id": "214:18981",
+        "text": "artifacts"
+      },
+      {
+        "id": "132:34714",
+        "text": "artifacts"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 75.11,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 2,
+    "samples": [
+      {
+        "id": "111:10303",
+        "text": "map of paths"
+      },
+      {
+        "id": "124:29984",
+        "text": "map of paths"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 700,
+    "italic": false,
+    "fontSize": 16,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 19.2,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 2,
+    "samples": [
+      {
+        "id": "124:27711",
+        "text": "From Tonia"
+      },
+      {
+        "id": "124:27713",
+        "text": "From Tonia"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 40,
+    "letterSpacingPx": 1.2,
+    "lineHeightPx": 48.4,
+    "textCase": "UPPER",
+    "align": "RIGHT",
+    "color": "#3d9964",
+    "count": 1,
+    "samples": [
+      {
+        "id": "214:14269",
+        "text": "887:56"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 44,
+    "letterSpacingPx": -0.44,
+    "lineHeightPx": 44,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#3d9964",
+    "count": 1,
+    "samples": [
+      {
+        "id": "214:14276",
+        "text": "[1]Every circle reminds us of a hogweed patch we c"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 14,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 16.94,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 1,
+    "samples": [
+      {
+        "id": "214:14279",
+        "text": "From Mothers' stories One of us wrote the four rea"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 24,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 29.04,
+    "textCase": "ORIGINAL",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 1,
+    "samples": [
+      {
+        "id": "214:19008",
+        "text": "Hogweed Path (HP)"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 55,
+    "letterSpacingPx": -0.55,
+    "lineHeightPx": 55,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#47b274",
+    "count": 1,
+    "samples": [
+      {
+        "id": "132:33795",
+        "text": "The native range of H. sosnowskyi is in the Caucas"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 20,
+    "letterSpacingPx": 1,
+    "lineHeightPx": 24.2,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 1,
+    "samples": [
+      {
+        "id": "124:27701",
+        "text": "Patch p5"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 500,
+    "italic": false,
+    "fontSize": 16,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 19.2,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 1,
+    "samples": [
+      {
+        "id": "124:27742",
+        "text": "Followed by 4 participants: Tonia Zoia Clavdia Zin"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 156.69,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 1,
+    "samples": [
+      {
+        "id": "132:34966",
+        "text": "cleaning"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 186.47,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 1,
+    "samples": [
+      {
+        "id": "132:35282",
+        "text": "answers"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 88.06,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 1,
+    "samples": [
+      {
+        "id": "132:35287",
+        "text": "zone status"
+      }
+    ]
+  }
+]
