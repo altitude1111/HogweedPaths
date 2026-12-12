@@ -1,0 +1,336 @@
+# Hogweed Paths: prototype website plan
+
+Status: draft v1, 2026-12-12. Phase 0 done (2026-12-12). Next: R1 and Phase 1, in parallel.
+Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
+
+> **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
+
+---
+
+## 1. Goal and scope
+
+Build a public, desktop-only prototype of the **Hogweed Paths** website from the Figma designs. It is for demonstrations to a small group, not for production use.
+
+**In scope**
+- All page designs from Figma as navigable pages, with shared header and footer.
+- An interactive **Map of Paths**: pan, zoom, click a patch (circle) to open its details panel.
+- Map editing: place new patches, edit patch details, add memories and messages.
+- Free hosting at a default URL, deployed automatically from GitHub.
+
+**Out of scope (for now)**
+- Mobile and tablet layouts. Desktop only, designed at 1920 px wide; it must still look correct at 1366–1920 px.
+- User accounts, real-time collaboration, moderation.
+- File uploads (artifact images and recordings). "Add an artifact" stays visual only.
+- Working "Search". The button is visual only (see stretch goals).
+- Any button that has no clear destination stays visual only.
+
+---
+
+## 2. What is in the Figma file
+
+This list comes from the Figma API (layer names and sizes). **Please confirm or correct it**: the API shows some frames the owner may not see, and the original link (`node-id=214-15182`) points to a node the API reports as missing. Phase R1 checks this again with the REST API.
+
+### Pages (1920 px wide)
+
+| Figma frame | Node id | Size | Becomes | Notes |
+|---|---|---|---|---|
+| home | `214:14255` | 1920×11413 | `/` Home | Top: 3 large circle motifs, intro text, 6 nav tiles. Then a long column of large map symbols and a circle/X pattern at the bottom. |
+| atlas | `124:31067` | 1920×1866 | `/atlas` | 3 large tiles: Mother's Tales, Leaves Stems and Flowers, Book of Circles |
+| mother's tales | `132:33650` | 1920×2946 | `/atlas/mothers-tales` | Intro text (H. sosnowskyi), loop illustration, 6 tiles: Geographical Distribution, Morphology, Biology and Ecology, Pathways for Movement, Impacts, Control |
+| map | `59:5778` | 1920×1503 | `/map` (patch selected) | Side panel: patch details, participants, artifacts |
+| map | `121:24389` | 1920×1503 | `/map` (panel scrolled) | Same panel scrolled down: memories and messages, "Add a memory", "Add a message" |
+| add a patch | `120:21220` | 1920×1504 | `/map` in "add patch" mode | Side panel becomes a palette: 3 sizes (1X <10M, 4X <100M, 8X <500M) and 4 colours = 4 patch types |
+| artifacts | `132:34713` | 1920×1910 | `/artifacts` | 4×4 grid of tiles "AN 1", "AN 563", … |
+| cleaning | `132:34965` | 1920×914 | `/cleaning` | "Page in development" |
+| answers | `132:35153` | 1920×914 | `/answers` | "Page in development" |
+| zone status | `132:35286` | 1920×914 | `/zone-status` | "Page in development" |
+
+### Other frames
+
+| Figma frame | Node id | Size | Use |
+|---|---|---|---|
+| the whole map | `96:6965` | 5761×1920 | The map artwork. Made of 6 tiles of 1920×960 (3 columns × 2 rows), about 2,700 layers, around 200 patch-like symbols. |
+| legend | `111:13443` (copy at `214:13540`) | 927×955 | Symbol legend; also the source for icon SVGs |
+
+### Frames found by the API that may not be pages (please confirm)
+
+| Figma frame | Node id | Size | Assumption |
+|---|---|---|---|
+| home | `166:1316` | 1920×3392 | Older home variant (hogweed umbel illustration). Ignored. |
+| home | `212:4468` | 1920×4660 | Older home variant (circle grid). Ignored. |
+| 1 … 10 | `8:2`, `10:2`, `22:49`, … | 1920×1080 each | Content looks like presentation slides ("Hogweed Paths", "Project Overview"). Ignored unless you say otherwise. |
+| A4 - 92 | `165:920` | 4887×6915 | Poster. Ignored. |
+| Loose text blocks | e.g. "[2] Morphology.", "[3] Biology and Ecology." | — | Possible content for the Atlas sub-pages. Used as placeholder text if useful. |
+
+### Shared UI seen on every page
+- **Header:** huge spaced italic-serif page title; an info strip with "Selected zone" (link to the map), "The memory from Solar Day 21" (link "See the memory"), "Zone growth", and a green counter "887:56 — since the last recorded visit".
+- **Nav tiles:** rounded "stadium" shapes with italic serif labels, green 1 px grid lines.
+- **Footer:** "©Hogweed Paths · Series of speculative projects about feral species · Design of Social Innovation, Cyprus".
+- **Palette:** grey background (about `#BCC1C4`), white line art, green accent (about `#2DA155`). Exact values come from the Figma export.
+
+---
+
+## 3. Decisions already made
+
+| Topic | Decision | Why |
+|---|---|---|
+| **Hosting** | **GitHub Pages** from a **public** repo, deployed by a GitHub Actions workflow on every push to `main`. Default URL `https://<user>.github.io/<repo>/`. | Free, no extra accounts, the code already lives on GitHub. The site is static, so nothing else is needed. Public repo confirmed. |
+| **Fonts** | Body: **Inter** (free, open licence), self-hosted as WOFF2. Headings: the design uses **Constrictor TRIAL XWide Light**. **Start with a similar free font** and switch to Constrictor once the licence is settled. All heading styles use one CSS variable, `--font-display`, so the switch means changing one `@font-face` rule and that variable. The trial file stays out of the repo until then (`.gitignore`). R1 confirms from the Figma text styles which font, weight, size and letter spacing each text uses. | Avoids the licence question for now and makes the later switch trivial. |
+| **Clickable patches** | Ring with a dot (hogweed patch) and solid dot (cleaned patch, needs a follow-up). All other symbols are static artwork. | Confirmed. |
+| **Patch type** | Each patch has a **type**, shown as its colour: white, beige, mint or lavender. Existing patches are all white. "Add a patch" lets you pick a size and a type. | Confirmed. |
+| **Header info strip** | Static text, the same on every page. Links go to the map and to a seeded patch. | Confirmed. |
+| **Saving data** | **Per browser (localStorage)**. Patches, memories and messages are seeded from JSON in the repo. Visitors' edits are saved in their own browser. A hidden "Reset demo data" action restores the seed. | You said "whatever's easier". This needs no backend and costs nothing. |
+| Upgrade path | All reads and writes go through one small storage module. If shared editing is needed later, swap it for a hosted database (e.g. Supabase free tier) without touching the UI. | Keeps the later option cheap. |
+| **Stack** | **Vite + React + TypeScript**. | The map and its side panel are the hardest part and need component state. React is the most common, best-documented option for this. Vite gives a fast dev server and a static build. |
+| Routing | React Router with **`HashRouter`** (URLs like `/#/map`). | GitHub Pages has no server-side fallback for single-page apps. Hash URLs always work. |
+| State | **Zustand** with its `persist` middleware (localStorage). | Small, a few lines to set up, built-in persistence. |
+| Styling | Plain CSS with CSS Modules, plus a `tokens.css` of colours, fonts and spacing taken from Figma. | No framework to learn. The design is custom and not component-library shaped. |
+| **Map rendering** | One `<svg>` in a 5761×1920 coordinate system. **Base layer** (grid, zones, forests, rivers, centres, labels) = static SVG exported from Figma. **Patch layer** = React-rendered SVG elements generated from `patches.json`, so they can be clicked, added and edited. | You expected this. The map is small enough that we don't need tiles: render everything and transform it. |
+| Pan / zoom | **d3-zoom** on the SVG: drag to pan, wheel and +/- buttons to zoom, limits that stop the map leaving the viewport. Named zoom steps (e.g. 1X = whole map, 2X = design view, 4X = close-up) shown in the info box at the bottom left. | Proven library. It handles wheel, drag, extents and animated "fly to patch". |
+| Getting the design assets | A **Figma REST API export script** using a personal access token. The script runs rarely and its output (SVG, JSON, tokens) is **committed to the repo**. | The Figma MCP Starter-plan limit was hit while reviewing this file. Committing the exports means later sessions don't need Figma at all. |
+| Devices | Desktop only. Layout built for 1920, scaled or fluid down to about 1366. | Your answer. |
+| Visibility | `<meta name="robots" content="noindex">` and no analytics. | Public, but only for a small audience. |
+| Tests | Unit tests (Vitest) for the store and the patch-data logic only. Plus a manual demo checklist (section 8). | It's a prototype, so keep testing light. |
+| **Design still changing** | (1) `npm run figma:export` re-exports everything in one command and prints a diff summary (frames added, removed or changed; patch count). (2) Exported files (`base.svg`, `patches.geometry.json`, `tokens.css`, icons) are generated, never edited by hand. (3) Hand-written patch content lives in a separate `patches.content.json` keyed by patch id and is merged at build time, so a re-export doesn't wipe it. (4) Frames are looked up by **node id** in `scripts/figma-frames.json` (one list to update if frames get replaced). (5) Text that will change goes in `src/content/*.ts`, not inside components. | A re-export should take minutes, not a rewrite. |
+
+---
+
+## 4. Open questions for you
+
+Answered so far: fonts, public repo, clickable patches, patch types, header strip (see section 3).
+
+1. **Frame list** in section 2: please confirm which frames are pages, especially the older "home" frames and frames 1–10. R1 also checks this with the REST API, which lists every page and frame in the file.
+2. **Constrictor licence (not blocking):** the site starts with a similar free heading font. Whenever the licence is settled (a web licence, or a trial licence that allows public web use), switching takes one small change. Until then the trial file is gitignored.
+3. **Home page symbol column**: are the large symbols on the 11k home page a static illustration, or should they animate on scroll? Default: static.
+
+---
+
+## 5. Research spikes (separate sessions)
+
+Each spike produces a short write-up in `docs/research/` and, where relevant, committed files.
+
+### R1. Figma export and map structure (do first, needs the token)
+- Check the current Figma REST API rate limits for your plan and seat, and plan a small number of calls.
+- Get the page tree (`GET /v1/files/:key?depth=2`) and settle the frame list in section 2.
+- Get the node JSON for the map, the legend and all page frames (`GET /v1/files/:key/nodes?ids=…`). Store it under `design/figma/`.
+- Classify map layers: which nodes are patches (by name, e.g. `hogweed S`, `hogweed M`, ellipse groups), which are labels, and which are the repeated "Ruropolis C21, Zone M34 / Zoom 2X" info boxes baked into each tile. Those boxes should become UI, not artwork.
+- Export the map as SVG with `svg_include_node_id=true`. Strip the patch nodes and info boxes in a post-process step → `public/map/base.svg`. Turn the stripped patches into `src/data/patches.geometry.json` (id, x, y, size class, kind, label).
+- Give patches **stable ids** that survive a re-export (prefer the Figma node id or the layer name over list position). Otherwise `patches.content.json` loses its links whenever the map is edited. If Figma layers can't provide this, propose a naming rule for you to apply in Figma (e.g. name patch layers `P5`).
+- Export the legend symbols and decorative illustrations (umbels, loops, zig-zags, stadium tiles) as SVG icons.
+- Pull colours, font names and text styles into `src/styles/tokens.css`.
+- **Done when:** `npm run figma:export` runs again without errors and prints a change summary, and its outputs are committed and reviewed against the screenshots.
+
+### R2. Map performance check (short)
+- Test `base.svg` rendered as an `<image>` (fast, not interactive) against inline SVG, with d3-zoom, about 200 patches and the 1920 layout.
+- Check that panning and zooming stay smooth in Chrome, Firefox and Safari. If not, the fallback is a pre-rendered PNG at 2× for the base layer.
+- **Done when:** a recommendation exists, plus a throwaway demo page.
+- Done at the start of the Phase 3 session, not as a separate session (see section 11).
+
+Fonts no longer need research: you named them. R1 only confirms which text uses which font.
+
+---
+
+## 6. Build phases
+
+Each phase is one working session or a few. Each ends with a deploy you can open. **Cut lines** mark what to drop if time is short.
+
+### Phase 0. Repo, local dev and pipeline
+- GitHub repo: **https://github.com/altitude1111/HogweedPaths**. It stays **private** until the first version is ready, then it is made public and GitHub Pages is switched on. Future site URL: `https://altitude1111.github.io/HogweedPaths/`.
+- Local repo root: `C:\Work\Hogweed`. It already contains `PLAN.md`, `fonts/`, `.gitignore`, `.env.example` and `.env.local` (the token, gitignored). Run `git init`, add the remote, and use `main` as the default branch.
+- Machine prerequisites: Node.js LTS (required) and GitHub CLI `gh` (optional). See section 12.
+- Scaffold Vite + React + TS, ESLint, Prettier, Vitest. Keep the existing `.gitignore` entries. Before the first commit, run `git status` to confirm that `.env.local` and the trial font are not staged.
+- Local testing, the main way to test until the repo goes public:
+  - `npm run dev` runs the dev server at `http://localhost:5173/HogweedPaths/` with live reload.
+  - `npm run build` then `npm run preview` serves the exact production build locally, as GitHub Pages will.
+- Set Vite `base` to `/HogweedPaths/` so local preview and Pages use the same paths.
+- Add the GitHub Actions workflow now (build → `actions/upload-pages-artifact` → `actions/deploy-pages`), but trigger it only manually (`workflow_dispatch`) until the repo is public. Pages on a free account doesn't work for private repos. A separate CI job (lint + test + build on every push) runs from day one.
+- **Never commit the token.** Token scope: read-only file content.
+- **Done when:** `npm run dev` shows a "Hello" page locally, and CI passes on GitHub. The Pages deploy is switched on in Phase 5.
+- ✅ **Done 2026-12-12.** Notes:
+  - Linting uses **oxlint** (the current Vite template default) instead of ESLint. Same role, no config to maintain. Prettier and Vitest as planned.
+  - Scripts: `dev`, `build`, `preview`, `lint`, `format`, `format:check`, `test`, `test:watch`. CI (`.github/workflows/ci.yml`) runs lint, format check, tests and build on every push and pull request.
+  - `.github/workflows/deploy.yml` is manual-only (`workflow_dispatch`). Phase 5 adds the push trigger.
+  - The whole `fonts/` folder is gitignored (raw source fonts, 15 MB). Phase 1 commits WOFF2 files to `public/fonts/` instead.
+  - `src/site.test.ts` is a placeholder test so the test job has something to run.
+
+### Phase 1. Design tokens and layout shell
+- Fonts: Inter as self-hosted WOFF2 (from `C:\Work\Hogweed\fonts` or the `@fontsource` package). For headings, compare 3–4 free fonts (Google Fonts, open licences) against the Figma title screenshots and against Constrictor rendered locally from the trial file. Check the very wide letterforms, light weight, caps and digits ("AN 563", "887:56"). Pick the closest. Use it only through `--font-display`, with letter spacing and size set per style, so Constrictor can drop in later.
+- `src/styles/theme.css` (written by hand): semantic names such as `--color-bg` and `--color-accent`, with values read from the screenshots for now. Once R1 has merged, these point at the generated `tokens.css`. Keeping the two files apart is what lets Phase 1 run alongside R1.
+- Components: `PageHeader` (spaced title + info strip), `Footer`, `NavTile` (stadium shape, hover state), `TileGrid`, `InDevelopment` page template.
+- Routes for every page, all reachable from the home tiles.
+- **Done when:** every route renders header and footer and navigation works.
+
+### Phase 2. Static pages
+Build the pages you mark as most stable first. Before this phase, ask which frames are still changing.
+- **Home** (11k frame): circle motifs, intro text in the two-column layout, 6 nav tiles, symbol column, bottom pattern. All artwork as exported SVG.
+- **Atlas**, **Mother's Tales** (intro text, loop illustration, 6 tiles; tiles go to "in development" pages or simple text pages using the loose Figma text).
+- **Artifacts** grid (16 tiles; clicking does nothing or opens "in development").
+- **Cleaning**, **Answers**, **Zone status** use the "page in development" template.
+- Cut line: the 6 Atlas sub-tiles and 16 artifact tiles are visual only.
+- **Done when:** side-by-side comparison with Figma screenshots at 1920 px looks right.
+
+### Phase 3. Map, view only
+- `/map` layout: header, "Add a patch" / "Search" bar, map viewport on the left, side panel on the right, info box at the bottom left (zone, patch, zoom level, compass).
+- Base layer + patch layer in one SVG. d3-zoom pan and zoom with limits, zoom buttons, named zoom steps.
+- Patch hover and selected states. Clicking a patch opens the side panel (General, Participants, Artifacts, Memories, Messages) with seed data. The URL holds the selection (`/#/map?patch=P5`). The header link "See the memory" opens a seeded patch.
+- Seed data: generated placeholders for all patches, plus 3–5 hand-written patches copied from the design (P5 with Tonia, Zoia, Clavdia, Zina).
+- **Done when:** you can pan, zoom, click any patch and read its details.
+
+### Phase 4. Map editing
+In this order; stop at any cut line:
+1. **Place new patch:** "Add a patch" switches the panel to the palette (size + colour). Clicking on the map places a patch (with a ghost preview under the cursor), creates an id and opens it in the panel. Esc cancels. Saved to localStorage.
+2. **Edit patch details:** an "Edit" toggle in the panel turns the General fields into inputs (species, estimated age, cover, contamination degree, status). Save or cancel.
+3. **Memories and messages:** "Add a memory" / "Add a message" open small inline forms (author name, text). New items appear at once and persist.
+4. *Cut line.* Move or delete a patch (drag in edit mode, delete with confirm).
+5. *Cut line.* Export / import map data as a JSON file, so a demo state can be passed on or put back.
+- "Reset demo data": hidden link in the footer or `?reset=1`.
+- **Done when:** the demo checklist (section 8) passes and edits survive a reload.
+
+### Phase 5. Polish, demo prep and go public
+- Cross-browser check (Chrome, Edge, Firefox) at 1366, 1536 and 1920 widths. Safari only if a Mac is available; it isn't available on Windows.
+- **Go public:** make the repo public, switch Pages on (Settings → Pages → Source: GitHub Actions), turn on automatic deploys on push to `main`, check the live URL.
+- Visual-only buttons look normal but do nothing; give them `aria-disabled` and a subtle "not in prototype" tooltip.
+- README: how to run, deploy, re-export from Figma, reset data.
+- **Stretch:** Search filters patches by id or label and flies to the match. A "following" toggle under Participants.
+
+---
+
+## 7. Data model (first version)
+
+```ts
+type PatchSize = "1x" | "4x" | "8x";            // <10 m², <100 m², <500 m²
+type PatchKind = "white" | "beige" | "mint" | "lavender"; // patch type, shown as colour; seed patches are all "white"
+
+interface Patch {
+  id: string;            // "P5", or generated for new patches
+  x: number; y: number;  // map coordinates (0..5761, 0..1920)
+  size: PatchSize;
+  kind: PatchKind;
+  status: "active" | "cleaned";  // ring vs solid dot
+  label?: string;
+  zone: string;          // e.g. "Ruropolis C21, Zone M34"
+  createdAt: string;     // display text, e.g. "21th Solar Day of Cicle 13895"
+  general: { species: string; estimatedAge: string; cover: string;
+             contamination: string; status: string };
+  participants: string[];
+  artifacts: { id: string; type: "image" | "recording"; label: string }[]; // display only
+  memories: { id: string; title: string; author: string; text: string }[];
+  messages: { id: string; author: string; mention?: string; text: string }[];
+  source: "seed" | "user";
+}
+```
+
+Seed patches = `patches.geometry.json` (position, size, kind) merged with `patches.content.json` (everything else). Patches with no content entry get generated placeholder text. The store holds `{ version, patches }`. The persisted key is `hogweed-paths:v1`. When the seed changes, bump the version so old local data is replaced.
+
+---
+
+## 8. Demo checklist (acceptance)
+
+- [ ] The site opens locally (`npm run preview`) and, after going public, at the Pages URL. Every home tile leads to a page, and each page leads back.
+- [ ] Map: drag to pan, wheel and buttons to zoom, the map can't be lost off-screen, and the info box shows the zoom level.
+- [ ] Clicking a patch shows its details. Clicking empty map space closes the panel.
+- [ ] Add a patch (each size and colour), reload, the patch is still there.
+- [ ] Edit a patch's details, add a memory and a message, reload, all still there.
+- [ ] Reset demo data restores the original map.
+- [ ] Looks right at 1366 and 1920 widths in Chrome and Safari.
+
+---
+
+## 9. Planned repo layout
+
+```
+hogweed-paths/
+├─ .github/workflows/deploy.yml
+├─ design/figma/            # raw node JSON from the export (committed)
+├─ docs/research/           # R1–R2 write-ups
+├─ public/fonts/            # WOFF2 (Inter; Constrictor only if the licence allows)
+├─ public/map/base.svg      # map base layer
+├─ scripts/figma-export.ts  # REST export + post-processing
+├─ src/
+│  ├─ assets/svg/           # icons, illustrations
+│  ├─ components/           # PageHeader, Footer, NavTile, …
+│  ├─ map/                  # MapView, PatchLayer, SidePanel, AddPatchPalette, zoom
+│  ├─ pages/                # Home, Atlas, MothersTales, Map, Artifacts, InDevelopment
+│  ├─ data/patches.geometry.json  # generated from Figma, never hand-edited
+│  ├─ data/patches.content.json   # hand-written patch details, keyed by id
+│  ├─ content/              # page text, kept out of components
+│  ├─ store/                # zustand store + storage adapter
+│  └─ styles/               # tokens.css (generated), theme.css (hand-written)
+└─ README.md
+```
+
+---
+
+## 10. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Figma REST limits on the Starter plan | Few batched calls, outputs committed. Fallback: manual export using a checklist. |
+| Map SVG is messy (unnamed layers, patches hard to tell apart) | R1 classifies layers by shape and size, not only by name. Fallback: you rename or group the patch layers in Figma (e.g. a "patches" group). |
+| Pan/zoom is slow with about 2,700 SVG nodes | R2 tests this. Fallback: PNG base layer. |
+| Free heading font looks noticeably different from Constrictor (Constrictor XWide is very wide) | Tune letter spacing per style. It's acceptable for a prototype, and swapping in Constrictor later is one change. |
+| Trial Constrictor is missing characters when it's swapped in (trial files often drop digits or punctuation, e.g. "AN 563", "MOTHER'S") | Check at swap time. The CSS font stack falls back per character, and the full licence fixes it. |
+| Design changes after a page is built | Re-export with one command. Text in content files. Build the most stable pages first. Patch content keyed by stable ids. A big redesign of one page means redoing that page only. |
+| Map redesigned after users added patches | Bump the store version so old browser data is replaced. Fine for a demo. |
+| localStorage edits are per browser, which may confuse a group demo | Run the demo from one machine, or use JSON export/import. Move to the hosted database if this becomes a real need. |
+
+---
+
+## 11. Order of work
+
+### At a glance
+
+```
+Step 0       Step 1        Step 2 (parallel)        Step 3 (parallel)             Step 4               Step 5
+───────      ───────       ─────────────────        ─────────────────             ───────              ───────
+ You    ──►  Phase 0  ──┬─► R1 Figma export ───┬──► Session E: R2 + Phase 3 ──► Phase 4 editing ──┐
+ setup       repo +     │                      │     (map, view only)                              ├──► Phase 5
+             deploy     └─► Phase 1 shell  ────┴──► Session D: Phase 2 ───────────────────────────┘    polish
+                                                     (static pages)
+```
+
+**Critical path** (decides when the demo is ready): Phase 0 → R1 → R2 + Phase 3 → Phase 4 → Phase 5. A delay in Phase 1 or Phase 2 doesn't hold up the map, as long as Phase 1 merges before Phase 3 needs the page header.
+
+### Steps
+
+| Step | Session | Work | Needs before it can start | Runs alongside |
+|---|---|---|---|---|
+| 0 | **You** | ✅ Figma token: stored in `C:\Work\Hogweed\.env.local`, verified. ✅ GitHub repo created (private for now). ✅ Node.js and `gh` installed. Run `gh auth login` once (section 12). Confirm the frame list (section 4). | — | — |
+| 1 | **A** | **Phase 0**: scaffold, deploy pipeline, "Hello" page live. Short, about an hour. | Repo | Nothing. Every later session builds on this scaffold, so it goes first and alone. |
+| 2 | **B** | **R1**: Figma export script, map layer classification, `base.svg`, `patches.geometry.json`, icons, `tokens.css`, frame list settled. | Phase 0 merged, token in `.env.local` | C |
+| 2 | **C** | **Phase 1**: fonts, `theme.css`, header, footer, nav tiles, routes. | Phase 0 merged | B |
+| 3 | **D** | **Phase 2**: static pages. Ask first which pages are stable. | Phase 1 merged, R1 merged (illustration SVGs, tokens) | E |
+| 3 | **E** | **R2** (first hour), then **Phase 3**: map view. | Phase 1 merged (header), R1 merged (`base.svg`, patch data) | D |
+| 4 | **F** | **Phase 4**: map editing. | Phase 3 merged | D, if Phase 2 isn't finished yet |
+| 5 | **G** | **Phase 5**: polish, cross-browser, README. | Everything merged | — |
+| any | — | **Re-export from Figma** when the design changes: `npm run figma:export`, review the change summary, commit. | R1 merged | Anything; then rebase the open branches |
+
+### How parallel sessions avoid getting in each other's way
+
+- Each session works on its **own branch** (a separate git worktree if two run on the same machine) and opens a pull request into `main`. Merge in step order.
+- The parallel pairs touch different folders:
+  - **B (R1):** `scripts/`, `design/`, `src/data/`, `src/assets/`, `src/styles/tokens.css`
+  - **C (Phase 1):** `src/components/`, `src/pages/` (empty shells), `src/styles/theme.css`, routing
+  - **D (Phase 2):** `src/pages/`, `src/content/`
+  - **E (Phase 3):** `src/map/`, `src/store/`, `src/pages/Map*`
+- Shared files that both sides of a pair may touch (`package.json`, `App.tsx`, route list): keep changes small. Whoever merges second rebases.
+- Each session starts by reading this file. It ends by ticking what it finished and updating the status line at the top.
+
+### If you'd rather run one session at a time
+
+Same order with no parallel work: Phase 0 → R1 → Phase 1 → Phase 3 (with R2) → Phase 4 → Phase 2 → Phase 5. The map comes before the static pages because it is the riskiest part. Building it early also gives the design the most time to settle before the static pages are built.
+
+---
+
+## 12. Machine setup (Windows)
+
+Checked again on 2026-12-12: ✅ Git 2.56.1 (user `altitude1111`), ✅ Node.js 26.15.0, ✅ npm 11.21.3, ✅ GitHub CLI 2.107.0 (not logged in yet: run `gh auth login`).
+
+| Tool | Required? | How |
+|---|---|---|
+| **Node.js LTS** (includes npm) | **Yes** | https://nodejs.org → "LTS" → Windows Installer (.msi), default options. Check with `node -v` and `npm -v`. |
+| GitHub CLI `gh` | Optional (makes pull requests and repo settings scriptable) | https://cli.github.com → Windows installer. Then run `gh auth login` once (GitHub.com, HTTPS, log in with browser). |
+| Git login | Yes, on the first push | Git for Windows includes Git Credential Manager. The first `git push` opens a browser login. If `gh auth login` has been run, that covers it too. |
+| Browsers | For testing | Chrome or Edge, and Firefox. |
+
+After installing, **restart VS Code** so that its terminals and Claude Code pick up the new tools.

@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+*.local
+
+# Raw source fonts stay local; only WOFF2 files in public/fonts/ are committed.
+fonts/
+# Trial fonts: licence not cleared for public use (see PLAN.md, open question 2)
+public/fonts/*TRIAL*
+
+# Build output and dependencies
+node_modules/
+dist/
+dist-ssr/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
