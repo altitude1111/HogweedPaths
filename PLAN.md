@@ -152,6 +152,8 @@ Each phase is one working session or a few. Each ends with a deploy you can open
   - `.github/workflows/deploy.yml` is manual-only (`workflow_dispatch`). Phase 5 adds the push trigger.
   - The whole `fonts/` folder is gitignored (raw source fonts, 15 MB). Phase 1 commits WOFF2 files to `public/fonts/` instead.
   - `src/site.test.ts` is a placeholder test so the test job has something to run.
+  - The GitHub repo uses **SHA-256** object IDs (GitHub created it that way). Cloning and worktrees work normally. A fresh `git init` must use `--object-format=sha256`, or the push fails with "the receiving end does not support this repository's hash algorithm".
+  - `.gitattributes` keeps LF line endings on Windows, so Prettier's check passes locally and in CI.
 
 ### Phase 1. Design tokens and layout shell
 - Fonts: Inter as self-hosted WOFF2 (from `C:\Work\Hogweed\fonts` or the `@fontsource` package). For headings, compare 3–4 free fonts (Google Fonts, open licences) against the Figma title screenshots and against Constrictor rendered locally from the trial file. Check the very wide letterforms, light weight, caps and digits ("AN 563", "887:56"). Pick the closest. Use it only through `--font-display`, with letter spacing and size set per style, so Constrictor can drop in later.
