@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1, Phase 2, R2 and Phase 3 done (2026-12-12). Next: Phase 4. Things in the Figma file that need fixing or working around: section 13.
+Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1, Phase 2, R2, Phase 3 and Phase 4 done (2026-12-12). Next: Phase 5. Things in the Figma file that need fixing or working around: section 13.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -101,7 +101,7 @@ Answered so far: fonts, public repo, clickable patches, patch types, header stri
 
 1. ~~Frame list~~: settled by R1 (the designer moved the unused frames to an "arch" page).
 4. ~~"Ruropolis S18" vs "C21"~~: **C21 is correct** (answered 2026-12-12). The designer will fix the page headers in Figma; until then, write "Ruropolis C21, Zone M34" in the header text even though the screenshots show S18.
-5. **Coloured patches:** the add-patch palette defines 4 patch colours, but no coloured patch is drawn on the map yet. How should one look (coloured dot, ring or fill)? Needed in Phase 4.
+5. **Coloured patches (not blocking):** the add-patch palette defines 4 patch colours, but no coloured patch is drawn on the map yet. **Phase 4 default:** ring and dot in the patch colour (`--patch-color`). The colours are very pale, so beige, mint and lavender patches look almost white on the map, as the palette swatches do. Changing the look is CSS only (`.ring` / `.dot` in `src/map/MapView.module.css`).
 2. **Constrictor licence (not blocking):** the site starts with a similar free heading font. Whenever the licence is settled (a web licence, or a trial licence that allows public web use), switching takes one small change. Until then the trial file is gitignored.
 3. **Home page symbol column**: are the large symbols on the 11k home page a static illustration, or should they animate on scroll? Default: static.
 
@@ -236,6 +236,19 @@ In this order; stop at any cut line:
 5. *Cut line.* Export / import map data as a JSON file, so a demo state can be passed on or put back.
 - "Reset demo data": hidden link in the footer or `?reset=1`.
 - **Done when:** the demo checklist (section 8) passes and edits survive a reload.
+- ✅ **Done 2026-12-12** (branch `phase-4-map-editing`), including both cut-line items. Notes:
+  - **Code:**
+    - `src/map/edit.ts`: editing as pure functions (new patch, move, edit, notes, export/import checks), unit-tested in `edit.test.ts`.
+    - The store (`src/store/patches.ts`, tested in `patches.test.ts`) has one action per edit.
+    - New components: `AddPatchPalette` (palette), `PatchForms` (edit form, memory and message forms), `components/DemoData` (footer controls), `components/ResetFromUrl`.
+    - All new text is in `src/content/map.ts`.
+  - **Add a patch:** the button toggles the palette (240 px, as in Figma; it scrolls on short screens). Sizes 1X/4X/8X are drawn 40/80/160 map units; the 4 types are the Figma swatches. A ghost of the chosen patch follows the pointer; a click places it, a drag still pans. The new patch gets the next free id (`P182`…), its sector, today's day of the year as the Solar Day ("346th Solar Day of Cicle 13895"), starter details, and opens in the panel. Esc or the button again leaves the mode.
+  - **Edit:** "Edit" next to the General label turns the 5 fields into inputs (Save / Cancel; Esc cancels). In edit mode the patch can be **dragged** on the map. The move is saved at once, not by Save. A drag on the patch doesn't pan the map. "Delete this patch" asks inline first.
+  - **Memories and messages:** inline forms. A memory has an optional title (default "The Memory from Solar Day N"), a name and text. A message has a name, an optional "To" (shown as `@mention`) and text. The last name used is filled in next time.
+  - **Demo data:** "Demo data: Export · Import · Reset" sits in the footer, in the middle. It is **invisible until the footer is hovered** (or tabbed to), so pages still match Figma. Export saves a JSON file; Import checks the file, asks, then replaces the map; Reset asks, then restores the seed. `?reset=1` resets with no question, in the hash (`/#/map?reset=1`) or before it (`/HogweedPaths/?reset=1`).
+  - **Provisional styles, not in the design:** the selected size and type in the palette (green, like the signs switch); the pressed "Add a patch" cell uses the lighter fill from the Figma "add a patch" frame; the forms are plain (white underlined fields, green and white text buttons). See section 13.
+  - Still visual only: "Search", "Start following", "Add an artifact".
+  - Checked by a scripted run in Firefox at 1920×1080 and 1366×768: the whole demo checklist except Safari, plus reload, import/export, both resets and Esc handling. No console errors. Chrome and Edge refuse automation on this machine. They are checked by hand in Phase 5.
 
 ### Phase 5. Polish, demo prep and go public
 - Cross-browser check (Chrome, Edge, Firefox) at 1366, 1536 and 1920 widths. Safari only if a Mac is available; it isn't available on Windows.
@@ -280,9 +293,9 @@ Seed patches = `patches.geometry.json` (position, size, kind) merged with `patch
 - [ ] The site opens locally (`npm run preview`) and, after going public, at the Pages URL. Every home tile leads to a page, and each page leads back.
 - [ ] Map: drag to pan, wheel and buttons to zoom, the map can't be lost off-screen, and the info box shows the zoom level.
 - [ ] Clicking a patch shows its details. Clicking empty map space closes the panel.
-- [ ] Add a patch (each size and colour), reload, the patch is still there.
-- [ ] Edit a patch's details, add a memory and a message, reload, all still there.
-- [ ] Reset demo data restores the original map.
+- [x] Add a patch (each size and colour), reload, the patch is still there. *(Phase 4, Firefox)*
+- [x] Edit a patch's details, add a memory and a message, reload, all still there. *(Phase 4, Firefox)*
+- [x] Reset demo data restores the original map. *(Phase 4, Firefox)*
 - [ ] Looks right at 1366 and 1920 widths in Chrome and Safari.
 
 ---
@@ -352,7 +365,7 @@ Step 0       Step 1        Step 2 (parallel)        Step 3 (parallel)           
 | 2 | **C** | ✅ **Phase 1**: fonts, `theme.css`, header, footer, nav tiles, routes. | Phase 0 merged | B |
 | 3 | **D** | ✅ **Phase 2**: static pages. Ask first which pages are stable. | Phase 1 merged, R1 merged (illustration SVGs, tokens) | E |
 | 3 | **E** | ✅ **R2** (first hour), then ✅ **Phase 3**: map view. | Phase 1 merged (header), R1 merged (`base.svg`, patch data) | D |
-| 4 | **F** | **Phase 4**: map editing. | Phase 3 merged | D, if Phase 2 isn't finished yet |
+| 4 | **F** | ✅ **Phase 4**: map editing. | Phase 3 merged | D, if Phase 2 isn't finished yet |
 | 5 | **G** | **Phase 5**: polish, cross-browser, README. | Everything merged | — |
 | any | — | **Re-export from Figma** when the design changes: `npm run figma:export`, review the change summary, commit. | R1 merged | Anything; then rebase the open branches |
 
@@ -412,6 +425,9 @@ Things in the Figma file that are wrong, unfinished or surprising, and how the s
 | The whole map | Layer names can't be trusted: "hogweed S" is used for active patches and also for the umbel and half-disc symbols. | The export classifies patches by shape. | Name patch layers `P<n>` (also pins their ids) or put them in a "patches" group. |
 | The whole map | Each tile has its own baked-in info box ("Zone M34 – A, Zoom 2X", compass). | Removed from `base.svg`; rebuilt as UI. | — |
 | Map page | Place labels (`p5`, `oak trees alley`, `spc-a1…`, `CLF–A1…`) exist only in the map page design, sector A, not in the whole map. | Exported from the map page; only sector A has labels. | Add labels to the whole map if other sectors need them. |
-| Map, add patch | The 4 patch colours exist only as palette swatches; no coloured patch is drawn on the map. | Open question 5 (section 4). | Draw one. |
+| Map, add patch | The 4 patch colours exist only as palette swatches; no coloured patch is drawn on the map. | Ring and dot in the colour (open question 5). | Draw one. |
+| Map, add patch | No selected state for the sizes and swatches in the palette. | Provisional green outline and label (`src/map/AddPatchPalette.module.css`). | Draw one. |
+| Map, add patch | The 4th swatch is 110 px below the 3rd; the others are 100 px apart. | All 100 px apart. | Align them. |
+| Map panel | No design for edit mode, the memory and message forms, or deleting a patch. | Plain provisional forms (`src/map/SidePanel.module.css`, "Forms"). | Design them if they will be shown. |
 | Legend | A second copy of the legend (`214:18474`). | Ignored. | Delete one. |
 | File | The original share link (`node-id=214-15182`) points to a node that no longer exists. | — | Share a new link if needed. |

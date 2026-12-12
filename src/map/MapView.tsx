@@ -10,14 +10,17 @@ import {
   useState,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent,
   type ReactNode,
 } from 'react'
 import '../styles/tokens.css'
+import { clampToMap, PATCH_DIAMETER } from './edit.ts'
 import { InfoBox } from './InfoBox.tsx'
 import { MapLabels } from './MapLabels.tsx'
-import { PatchLayer } from './PatchLayer.tsx'
+import { patchColor } from './patchColor.ts'
+import { PatchLayer, PatchMark } from './PatchLayer.tsx'
 import { mapGeometry } from './seed.ts'
-import type { Patch } from './types.ts'
+import type { Patch, PatchKind, PatchSize } from './types.ts'
 import {
   areaAt,
   centreOn,
@@ -46,7 +49,18 @@ interface Props {
   children?: ReactNode
   /** Sizes the viewport: the map fills whatever height the page gives it. */
   className?: string
+  /** "Add a patch" mode: a ghost of this patch follows the pointer, and a click places it. */
+  placing?: { size: PatchSize; kind: PatchKind } | null
+  /** Called with the map point clicked in "add a patch" mode. */
+  onPlace?: (x: number, y: number) => void
+  /** The patch that can be dragged (the selected one, in edit mode). */
+  movableId?: string | null
+  /** Called when a drag of the movable patch ends, with its new centre. */
+  onMove?: (id: string, x: number, y: number) => void
 }
+
+/** Screen pixels a press must travel before it counts as a drag rather than a click. */
+const DRAG_DISTANCE = 4
 
 const asTransform = (v: View) => zoomIdentity.translate(v.x, v.y).scale(v.k)
 
@@ -73,6 +87,10 @@ export function MapView({
   coveredRight = 0,
   children,
   className,
+  placing = null,
+  onPlace,
+  movableId = null,
+  onMove,
 }: Props) {
   const svgRef = useRef<SVGSVGElement>(null)
   const worldRef = useRef<SVGGElement>(null)
@@ -81,10 +99,35 @@ export function MapView({
   const [info, setInfo] = useState({ step: '2X', sector: '' })
 
   // Latest values for d3 callbacks, which are set up once per size.
-  const latest = useRef({ patches, selectedId, coveredRight })
+  const latest = useRef({ patches, selectedId, coveredRight, placing })
   useLayoutEffect(() => {
-    latest.current = { patches, selectedId, coveredRight }
+    latest.current = { patches, selectedId, coveredRight, placing }
   })
+
+  /** Map point under a pointer position (client coordinates). */
+  const mapPoint = useCallback((clientX: number, clientY: number) => {
+    const el = svgRef.current!
+    const r = el.getBoundingClientRect()
+    return toMap(zoomTransform(el), clientX - r.left, clientY - r.top)
+  }, [])
+
+  // The ghost patch of "add a patch" mode, moved through its DOM node like the map itself.
+  const ghostRef = useRef<SVGGElement>(null)
+  const pointer = useRef<[number, number] | null>(null)
+  const drawGhost = useCallback(() => {
+    const g = ghostRef.current
+    const place = latest.current.placing
+    if (!g || !place) return
+    if (!pointer.current) {
+      g.setAttribute('visibility', 'hidden')
+      return
+    }
+    const [mx, my] = mapPoint(...pointer.current)
+    const [x, y] = clampToMap(mx, my, PATCH_DIAMETER[place.size] / 2)
+    g.setAttribute('transform', `translate(${x},${y})`)
+    g.removeAttribute('visibility')
+  }, [mapPoint])
+  useLayoutEffect(drawGhost, [placing, drawGhost])
 
   useLayoutEffect(() => {
     const el = svgRef.current!
@@ -110,9 +153,17 @@ export function MapView({
       [size.w, size.h],
     ])
       .scaleExtent([steps[0].k, steps[steps.length - 1].k])
+      // A press on the movable patch drags the patch, not the map. The wheel still zooms.
+      .filter(
+        (e: MouseEvent) =>
+          (!e.ctrlKey || e.type === 'wheel') &&
+          !e.button &&
+          (e.type === 'wheel' || !(e.target as Element).closest?.('[data-movable]')),
+      )
       .on('zoom', (e: { transform: View }) => {
         const t = e.transform
         worldRef.current!.setAttribute('transform', `translate(${t.x},${t.y}) scale(${t.k})`)
+        drawGhost()
         const visibleW = size.w - latest.current.coveredRight
         const [cx, cy] = toMap(t, visibleW / 2, size.h / 2)
         const step = nearestStep(t.k, steps).label
@@ -143,7 +194,7 @@ export function MapView({
       )
     }
     prevSize.current = size
-  }, [size, steps])
+  }, [size, steps, drawGhost])
 
   // While the panel is open, the map may pan a little further right, out from under it.
   useEffect(() => {
@@ -185,7 +236,81 @@ export function MapView({
   const patchIdOf = (target: EventTarget) =>
     (target as Element).closest('[data-patch-id]')?.getAttribute('data-patch-id') ?? null
 
-  const onClick = (e: MouseEvent) => onSelect(patchIdOf(e.target))
+  // Dragging the movable patch. The patch's <g> is moved through the DOM during the drag;
+  // the store gets the new position once, when the pointer is let go.
+  const drag = useRef<{
+    id: string
+    el: SVGGElement
+    pointerId: number
+    start: [number, number] // client px
+    from: [number, number] // patch centre, map units
+    to: [number, number]
+    r: number
+    moved: boolean
+  } | null>(null)
+  const swallowClick = useRef(false)
+
+  const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
+    if (e.button !== 0) return
+    const el = (e.target as Element).closest<SVGGElement>('[data-movable]')
+    const id = el?.getAttribute('data-patch-id')
+    const p = id ? patches.find((q) => q.id === id) : undefined
+    if (!el || !p) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = {
+      id: p.id,
+      el,
+      pointerId: e.pointerId,
+      start: [e.clientX, e.clientY],
+      from: [p.x, p.y],
+      to: [p.x, p.y],
+      r: p.d / 2,
+      moved: false,
+    }
+  }
+
+  const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
+    pointer.current = [e.clientX, e.clientY]
+    drawGhost()
+    const d = drag.current
+    if (!d || e.pointerId !== d.pointerId) return
+    if (!d.moved && Math.hypot(e.clientX - d.start[0], e.clientY - d.start[1]) < DRAG_DISTANCE)
+      return
+    d.moved = true
+    const [sx, sy] = mapPoint(...d.start)
+    const [mx, my] = mapPoint(e.clientX, e.clientY)
+    d.to = clampToMap(d.from[0] + mx - sx, d.from[1] + my - sy, d.r)
+    d.el.setAttribute('transform', `translate(${d.to[0] - d.from[0]},${d.to[1] - d.from[1]})`)
+  }
+
+  const endDrag = (e: PointerEvent<SVGSVGElement>) => {
+    const d = drag.current
+    if (!d || e.pointerId !== d.pointerId) return
+    drag.current = null
+    d.el.removeAttribute('transform')
+    // The pointer was captured by the <svg>, so the click that follows lands on the <svg> and
+    // would close the panel. Swallow it, whether or not the patch moved.
+    swallowClick.current = true
+    setTimeout(() => (swallowClick.current = false))
+    if (d.moved && e.type === 'pointerup') onMove?.(d.id, d.to[0], d.to[1])
+  }
+
+  const onPointerLeave = () => {
+    pointer.current = null
+    drawGhost()
+  }
+
+  const onClick = (e: MouseEvent) => {
+    if (swallowClick.current) {
+      swallowClick.current = false
+      return
+    }
+    if (placing) {
+      onPlace?.(...mapPoint(e.clientX, e.clientY))
+      return
+    }
+    onSelect(patchIdOf(e.target))
+  }
   const onKeyDown = (e: KeyboardEvent) => {
     const id = patchIdOf(e.target)
     if (id && (e.key === 'Enter' || e.key === ' ')) {
@@ -197,11 +322,32 @@ export function MapView({
   return (
     <div className={className ? `${s.viewport} ${className}` : s.viewport}>
       {/* Keyboard users reach each patch with Tab; the map itself pans with the mouse. */}
-      <svg ref={svgRef} className={s.svg} onClick={onClick} onKeyDown={onKeyDown}>
+      <svg
+        ref={svgRef}
+        className={placing ? `${s.svg} ${s.placing}` : s.svg}
+        onClick={onClick}
+        onKeyDown={onKeyDown}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={onPointerLeave}
+      >
         <g ref={worldRef}>
           <image href={BASE_URL} width={MAP_W} height={MAP_H} />
           <MapLabels labels={mapGeometry.labels} />
-          <PatchLayer patches={patches} selectedId={selectedId} />
+          <PatchLayer patches={patches} selectedId={selectedId} movableId={movableId} />
+          {placing && (
+            <g
+              ref={ghostRef}
+              className={s.ghost}
+              style={patchColor(placing.kind)}
+              visibility="hidden"
+              aria-hidden="true"
+            >
+              <PatchMark x={0} y={0} d={PATCH_DIAMETER[placing.size]} status="active" />
+            </g>
+          )}
         </g>
       </svg>
       <InfoBox

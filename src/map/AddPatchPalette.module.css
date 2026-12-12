@@ -1,0 +1,127 @@
+/*
+ * From the Figma "add a patch" frame: a 240 px column over the right edge of the map, white
+ * line on its left. Sizes 40/80/160 px with a 12 px label under each, 53 px between items;
+ * then 4 colour swatches of 40 px, 60 px apart. Scrolls on short screens (the design shows
+ * a scrollbar).
+ */
+.palette {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+  overflow-y: auto;
+  padding: 40px 0;
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-fg) transparent;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 53px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kinds {
+  gap: 60px;
+  margin-top: 53px;
+}
+
+.size,
+.kind {
+  position: relative; /* holds the hidden radio input */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.icon {
+  display: block;
+  overflow: visible;
+}
+
+.ring {
+  fill: transparent;
+  stroke: var(--color-line);
+  stroke-width: 2;
+  transition: fill 120ms ease;
+}
+
+.dot {
+  fill: var(--color-line);
+}
+
+.sizeLabel {
+  margin-top: 12px;
+  font-size: var(--figma-text-panel-label-size);
+  font-weight: var(--figma-text-panel-label-weight);
+  line-height: var(--figma-text-panel-label-line-height);
+  letter-spacing: var(--figma-text-panel-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.swatch {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--patch-color);
+  transition: box-shadow 120ms ease;
+}
+
+.size:hover .ring {
+  fill: rgb(202 206 210 / 0.55);
+}
+
+.kind:hover .swatch {
+  box-shadow:
+    0 0 0 5px var(--color-bg),
+    0 0 0 6px var(--color-line);
+}
+
+/*
+ * Selected size and type. PROVISIONAL: the design doesn't show a selected state yet; this
+ * follows the signs switch on the home page (green). Change it here once one is drawn.
+ */
+.size:has(:checked) .ring {
+  stroke: var(--color-accent);
+}
+
+.size:has(:checked) .dot {
+  fill: var(--color-accent);
+}
+
+.size:has(:checked) .sizeLabel {
+  color: var(--color-accent);
+}
+
+.kind:has(:checked) .swatch {
+  box-shadow:
+    0 0 0 5px var(--color-bg),
+    0 0 0 7px var(--color-accent);
+}
+
+.size:has(:focus-visible),
+.kind:has(:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 8px;
+}
+
+.hint {
+  width: 160px;
+  margin-top: 53px;
+  font-size: var(--figma-text-panel-label-size);
+  line-height: var(--figma-text-panel-label-line-height);
+  text-align: center;
+}

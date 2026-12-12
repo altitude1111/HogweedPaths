@@ -1,6 +1,6 @@
 import geometry from '../data/patches.geometry.json'
 import contentFile from '../data/patches.content.json'
-import { placeholderNames } from '../content/map.ts'
+import { ordinal, placeholderNames } from '../content/map.ts'
 import type { Patch, PatchContent, PatchKind, PatchSize, PatchStatus } from './types.ts'
 
 /** A patch as exported from Figma (src/data/patches.geometry.json). */
@@ -35,12 +35,6 @@ function random(seedText: string) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
-}
-
-function ordinal(n: number) {
-  const tens = n % 100
-  if (tens >= 11 && tens <= 13) return `${n}th`
-  return `${n}${['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`
 }
 
 const coverRange: Record<PatchSize, [number, number]> = {

@@ -1,7 +1,7 @@
 /* From the Figma "atlas" frame: items at x 30 and 240, credit right-aligned to x 1884. */
 .footer {
   display: grid;
-  grid-template-columns: calc(210 * var(--u)) auto 1fr;
+  grid-template-columns: calc(210 * var(--u)) auto 1fr auto;
   align-items: center;
   min-height: var(--footer-height);
   padding: 0 calc(36 * var(--u)) 0 var(--title-gutter);
@@ -21,4 +21,38 @@
 
 .credit {
   justify-self: end;
+}
+
+/*
+ * Demo data controls (export, import, reset). Not in the design: invisible until the footer
+ * is hovered or one of them has keyboard focus, so the page still matches Figma.
+ */
+.demo {
+  display: flex;
+  gap: 16px;
+  justify-self: center;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.footer:hover .demo,
+.demo:focus-within {
+  opacity: 0.8;
+}
+
+.demo button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.demo button:hover {
+  color: var(--color-accent);
 }

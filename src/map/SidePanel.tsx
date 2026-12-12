@@ -1,21 +1,35 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { mapActions, panelText as t } from '../content/map.ts'
+import { GeneralEditor, MemoryForm, MessageForm } from './PatchForms.tsx'
+import { patchColor } from './patchColor.ts'
 import type { Patch } from './types.ts'
 import s from './SidePanel.module.css'
 
 /** Width of the panel in the design, in px. */
 export const PANEL_WIDTH = 401
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  title,
+  action,
+  children,
+}: {
+  title: string
+  /** A link on the right of the section label ("Edit"). */
+  action?: ReactNode
+  children: ReactNode
+}) {
   return (
     <section className={s.section}>
-      <h3 className={s.label}>{title}</h3>
+      <div className={s.sectionHead}>
+        <h3 className={s.label}>{title}</h3>
+        {action}
+      </div>
       {children}
     </section>
   )
 }
 
-/** A green action link that does nothing yet (Phase 4 or a stretch goal). */
+/** A green action link that does nothing in this prototype ("Start following", "Add an artifact"). */
 function Pending({ children }: { children: ReactNode }) {
   return (
     <button
@@ -29,24 +43,39 @@ function Pending({ children }: { children: ReactNode }) {
   )
 }
 
+function Action({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" className={s.action} onClick={onClick}>
+      {children}
+    </button>
+  )
+}
+
 interface Props {
   patch: Patch
   onClose: () => void
+  /** Edit mode: General fields become inputs and the patch can be dragged on the map. */
+  editing: boolean
+  onEditingChange: (editing: boolean) => void
+  onDelete: () => void
 }
 
-/** Details of the selected patch, over the right edge of the map. Scrolls on its own. */
-export function SidePanel({ patch, onClose }: Props) {
-  const ref = useRef<HTMLElement>(null)
-
-  // Each patch opens at the top of the panel.
-  useEffect(() => {
-    ref.current?.scrollTo(0, 0)
-  }, [patch.id])
+/**
+ * Details of the selected patch, over the right edge of the map. Scrolls on its own.
+ * MapPage keys it by patch id, so each patch opens at the top with no form open.
+ */
+export function SidePanel({ patch, onClose, editing, onEditingChange, onDelete }: Props) {
+  const [form, setForm] = useState<'memory' | 'message' | null>(null)
 
   return (
-    <aside ref={ref} className={s.panel} aria-label={t.heading(patch.id)}>
+    <aside className={s.panel} aria-label={t.heading(patch.id)}>
       <header className={s.header}>
-        <svg className={s.icon} viewBox="0 0 40 40" aria-hidden="true">
+        <svg
+          className={s.icon}
+          viewBox="0 0 40 40"
+          aria-hidden="true"
+          style={patchColor(patch.kind)}
+        >
           {patch.status === 'active' ? (
             <>
               <circle cx="20" cy="20" r="19" className={s.iconRing} />
@@ -64,14 +93,27 @@ export function SidePanel({ patch, onClose }: Props) {
 
       <p className={`${s.label} ${s.date}`}>{t.createdAt(patch.createdAt)}</p>
 
-      <Section title={t.general}>
-        <p className={s.text}>
-          {t.generalRows.map(([key, name]) => (
-            <span key={key} className={s.row}>
-              {name}: {patch.general[key]}
-            </span>
-          ))}
-        </p>
+      <Section
+        title={t.general}
+        action={
+          !editing && (
+            <button type="button" className={s.edit} onClick={() => onEditingChange(true)}>
+              {t.edit}
+            </button>
+          )
+        }
+      >
+        {editing ? (
+          <GeneralEditor patch={patch} onDone={() => onEditingChange(false)} onDelete={onDelete} />
+        ) : (
+          <p className={s.text}>
+            {t.generalRows.map(([key, name]) => (
+              <span key={key} className={s.row}>
+                {name}: {patch.general[key]}
+              </span>
+            ))}
+          </p>
+        )}
       </Section>
 
       <Section title={t.participants}>
@@ -114,7 +156,11 @@ export function SidePanel({ patch, onClose }: Props) {
         ) : (
           <p className={s.text}>{t.noMemories}</p>
         )}
-        <Pending>{t.addMemory}</Pending>
+        {form === 'memory' ? (
+          <MemoryForm patchId={patch.id} onDone={() => setForm(null)} />
+        ) : (
+          <Action onClick={() => setForm('memory')}>{t.addMemory}</Action>
+        )}
       </Section>
 
       <Section title={t.messages}>
@@ -122,7 +168,7 @@ export function SidePanel({ patch, onClose }: Props) {
           patch.messages.map((m) => (
             <article key={m.id} className={s.item}>
               <h4 className={s.author}>{t.from(m.author)}</h4>
-              <p className={s.text}>
+              <p className={`${s.text} ${s.prose}`}>
                 {m.mention && <span className={s.mention}>@{m.mention} </span>}
                 {m.text}
               </p>
@@ -131,7 +177,11 @@ export function SidePanel({ patch, onClose }: Props) {
         ) : (
           <p className={s.text}>{t.noMessages}</p>
         )}
-        <Pending>{t.addMessage}</Pending>
+        {form === 'message' ? (
+          <MessageForm patchId={patch.id} onDone={() => setForm(null)} />
+        ) : (
+          <Action onClick={() => setForm('message')}>{t.addMessage}</Action>
+        )}
       </Section>
     </aside>
   )

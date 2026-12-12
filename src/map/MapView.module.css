@@ -77,6 +77,28 @@
   opacity: 1;
 }
 
+/* ---- Editing ---- */
+
+/* "Add a patch" mode: a click places the patch under the pointer (a drag still pans). */
+.placing,
+.placing .patch {
+  cursor: crosshair;
+}
+
+.ghost {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ghost .ring {
+  fill: rgb(202 206 210 / 0.55);
+}
+
+/* In edit mode the selected patch can be dragged to a new place. */
+.patch[data-movable] {
+  cursor: move;
+}
+
 /* ---- Place labels ---- */
 
 .labels rect {
