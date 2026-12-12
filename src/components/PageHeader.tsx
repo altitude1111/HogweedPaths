@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { headerStrip } from '../content/header.ts'
 import { SpreadTitle } from './SpreadTitle.tsx'
+import { VisitClock } from './VisitClock.tsx'
 import s from './PageHeader.module.css'
 
 export interface BackLink {
@@ -59,7 +60,7 @@ export function PageHeader({ title, back = homeLink }: Props) {
         </section>
 
         <section className={s.counter}>
-          <p className={s.counterValue}>{counter.value}</p>
+          <VisitClock className={s.counterValue} start={counter.start} />
           <p className={s.counterText}>{counter.text}</p>
         </section>
       </div>

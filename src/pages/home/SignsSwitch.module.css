@@ -5,7 +5,7 @@
 .panel::before {
   content: '';
   position: absolute;
-  inset: -0.5px;
+  inset: calc(-1 * var(--line-grid)); /* straight edges sit exactly under the grid lines */
   border: var(--line-art) solid var(--color-line);
   border-radius: var(--tile-radius);
   pointer-events: none;
