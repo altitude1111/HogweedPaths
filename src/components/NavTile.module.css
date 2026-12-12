@@ -1,0 +1,48 @@
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--tile-aspect);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  text-decoration: none;
+}
+
+/* The stadium outline, touching the grid lines of its cell. Its ends are elliptical, not round. */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: -0.5px; /* straight edges hide under the grid lines */
+  border: var(--line-art) solid var(--color-line);
+  border-radius: var(--tile-end-radius) / 50%;
+  transition: background-color 150ms ease;
+}
+
+.link:hover::before {
+  background-color: var(--color-tile-hover);
+}
+
+.link:focus-visible {
+  outline-offset: -8px;
+}
+
+.label {
+  position: relative; /* above the outline */
+  padding: 0 calc(40 * var(--u));
+  font-family: var(--font-display);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-stretch: var(--font-display-stretch);
+  font-size: var(--text-tile);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tile);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.labelText {
+  display: inline-block;
+  /* letter-spacing also follows the last letter; take it back so the label stays centred */
+  margin-right: calc(-1 * var(--tracking-tile));
+  transform: skewX(var(--font-display-skew));
+}

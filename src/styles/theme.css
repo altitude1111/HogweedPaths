@@ -1,0 +1,60 @@
+/*
+ * Semantic design values, written by hand.
+ *
+ * Colours and sizes are read from the Figma screenshots for now (Phase 1).
+ * Once R1 has merged, the colour values here point at the generated tokens.css instead.
+ * Components use only these semantic names, never raw values.
+ */
+
+:root {
+  /* Colour */
+  --color-bg: #bdc2c7;
+  --color-fg: #ffffff;
+  --color-accent: #47b274; /* green: links, values, grid lines */
+  --color-line: var(--color-fg); /* stadium outlines, line art */
+  --color-grid: var(--color-accent);
+  --color-tile-hover: rgb(255 255 255 / 0.12);
+
+  /*
+   * Display (heading) font.
+   * The design uses Constrictor TRIAL XWide Light; until its licence is settled the site uses
+   * Roboto Serif Italic at its widest setting, lightened and slanted a little further.
+   * To switch to Constrictor: add its @font-face in fonts.css and change this block only:
+   *   --font-display: 'Constrictor', ...; --font-display-style: normal;
+   *   --font-display-weight: 300; --font-display-stretch: normal; --font-display-skew: 0deg;
+   */
+  --font-display: 'Roboto Serif Variable', 'Times New Roman', serif;
+  --font-display-style: italic;
+  --font-display-weight: 150;
+  --font-display-stretch: 150%;
+  --font-display-skew: -8deg;
+
+  /* Body font */
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+
+  /*
+   * Fluid unit: 1 design pixel of the 1920 px wide Figma frames.
+   * Large type and page geometry scale with it; body text stays at fixed sizes.
+   */
+  --u: calc(min(100vw, 1920px) / 1920);
+
+  /* Type scale */
+  --text-title: calc(130 * var(--u)); /* page title, spread across the full width */
+  --text-tile: calc(62 * var(--u)); /* nav tile labels */
+  --tracking-tile: 0.22em;
+  --text-counter: 42px;
+  --text-body: 17px;
+  --tracking-body: -0.01em;
+  --leading-body: 22px;
+  --text-small: 12px;
+
+  /* Lines */
+  --line-grid: 1px; /* per side: shared edges add up to 2 px */
+  --line-art: 1.5px;
+
+  /* Page geometry */
+  --page-gutter: calc(40 * var(--u));
+  --title-gutter: calc(30 * var(--u));
+  --tile-aspect: 1918 / 475; /* one full-width row of the atlas page */
+  --tile-end-radius: calc(165 * var(--u)); /* horizontal radius of the stadium ends */
+}

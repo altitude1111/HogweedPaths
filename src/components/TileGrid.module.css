@@ -1,0 +1,21 @@
+/*
+ * Green grid lines, 2 px as in the Figma frames, drawn above the stadium outlines:
+ * each cell draws 1 px on all its sides (two neighbours make 2 px), the grid adds 1 px outside.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--tile-columns), minmax(0, 1fr));
+  border: var(--line-grid) solid var(--color-grid);
+}
+
+.grid > * {
+  position: relative;
+}
+
+.grid > *::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--line-grid) solid var(--color-grid);
+  pointer-events: none;
+}

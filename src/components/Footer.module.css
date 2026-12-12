@@ -1,0 +1,24 @@
+/* From the Figma "atlas" frame: items at x 30 and 240, credit right-aligned to x 1884. */
+.footer {
+  display: grid;
+  grid-template-columns: calc(210 * var(--u)) auto 1fr;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 calc(36 * var(--u)) 0 var(--title-gutter);
+  font-size: var(--text-small);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.home {
+  text-decoration: none;
+}
+
+.home:hover {
+  text-decoration: underline;
+}
+
+.credit {
+  justify-self: end;
+}
