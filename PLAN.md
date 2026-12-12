@@ -179,6 +179,9 @@ Each phase is one working session or a few. Each ends with a deploy you can open
 
 ### Phase 2. Static pages
 Build the pages you mark as most stable first. Before this phase, ask which frames are still changing.
+- **First, two follow-ups from Phase 1 and R1:**
+  1. `src/content/header.ts` says "Ruropolis S18, Zone M34". Change it to **"Ruropolis C21, Zone M34"** (decided 2026-12-12; the Figma headers still show S18 until the designer fixes them).
+  2. Point the colours in `src/styles/theme.css` at the generated `src/styles/tokens.css` (`--color-bg: var(--figma-color-bg)`, `--color-accent: var(--figma-color-accent)` and so on) and import `tokens.css` before `theme.css`, as Phase 1 planned. Keep the semantic names, so components don't change. Font sizes stay as they are: Phase 1 scales them with `--u`.
 - **Home** (11k frame): circle motifs, intro text in the two-column layout, 6 nav tiles, symbol column, bottom pattern. All artwork as exported SVG.
 - **Atlas**, **Mother's Tales** (intro text, loop illustration, 6 tiles; tiles go to "in development" pages or simple text pages using the loose Figma text).
 - **Artifacts** grid (16 tiles; clicking does nothing or opens "in development").
