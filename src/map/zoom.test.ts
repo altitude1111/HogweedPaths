@@ -4,10 +4,20 @@ import { areaAt, centreOn, isInView, nearestStep, stepFrom, toMap, zoomSteps } f
 const steps = zoomSteps(1920, 960, 5761, 1920)
 
 describe('zoom steps', () => {
-  it('maps 2X to the design view and 1X to the whole map', () => {
+  it('maps 2X to the design view and 1X to the furthest view that fills the viewport', () => {
     expect(steps.map((s) => s.label)).toEqual(['1X', '2X', '4X', '8X'])
     expect(steps[1].k).toBe(1)
-    expect(steps[0].k).toBeCloseTo(1920 / 5761)
+    // A 3:1 map in a 2:1 viewport fills it by height: the whole height, part of the width.
+    expect(steps[0].k).toBeCloseTo(960 / 1920)
+  })
+
+  it('fills by width when the map is taller than the viewport', () => {
+    expect(zoomSteps(1920, 960, 3000, 3000)[0].k).toBeCloseTo(1920 / 3000)
+  })
+
+  it('never puts 1X closer than 2X', () => {
+    const tall = zoomSteps(800, 1200, 5761, 1920)
+    expect(tall[0].k).toBeCloseTo(tall[1].k)
   })
 
   it('scales with the viewport width', () => {
@@ -17,7 +27,7 @@ describe('zoom steps', () => {
   it('names the nearest step', () => {
     expect(nearestStep(1.1, steps).label).toBe('2X')
     expect(nearestStep(3.5, steps).label).toBe('8X')
-    expect(nearestStep(0.34, steps).label).toBe('1X')
+    expect(nearestStep(0.55, steps).label).toBe('1X')
   })
 
   it('steps in and out, stopping at the ends', () => {

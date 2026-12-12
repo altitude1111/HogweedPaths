@@ -11,11 +11,16 @@ export interface ZoomStep {
   k: number
 }
 
-/** 1X = whole map, 2X = design view, 4X and 8X = close-ups. */
+/**
+ * 1X = zoomed out as far as the map still fills the viewport (no empty bands, whatever the
+ * viewport and map proportions), 2X = design view, 4X and 8X = close-ups.
+ * 1X is never closer than 2X, e.g. in a tall, narrow window.
+ */
 export function zoomSteps(vw: number, vh: number, mapW: number, mapH: number): ZoomStep[] {
   const design = vw / DESIGN_WIDTH
+  const fill = Math.max(vw / mapW, vh / mapH)
   return [
-    { label: '1X', k: Math.min(vw / mapW, vh / mapH) },
+    { label: '1X', k: Math.min(fill, design) },
     { label: '2X', k: design },
     { label: '4X', k: design * 2 },
     { label: '8X', k: design * 4 },
