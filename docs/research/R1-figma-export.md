@@ -59,7 +59,7 @@ Changes from the plan:
 | row 1 | M34 – A (`left up`)     | M34 – B (`centre up`)     | M34 – C (`right up`)     |
 | row 2 | M34 – D (`left centre`) | M34 – E (`centre centre`) | M34 – F (`right centre`) |
 
-All six belong to "Ruropolis C21, Zone M34". (The page header says "Ruropolis **S18**, Zone M34", a mismatch in the design.) The frame also holds three "down" tiles below y = 1920 (clipped, never seen) and a second "right up" tile hidden under the first; the export skips all four.
+All six belong to "Ruropolis C21, Zone M34". (The page headers say "Ruropolis **S18**", which is wrong: C21 is correct, and the designer will fix the headers in Figma.) The frame also holds three "down" tiles below y = 1920 (clipped, never seen) and a second "right up" tile hidden under the first; the export skips all four.
 
 Each tile: a grey background, a 40 px grid (`grid v` / `grid h`, stroke `#dae0e5`), zone outlines ("plan"), forest and water hatching ("nature" / "water"), symbols, arrows, and an info box (`legend A`, 320×160: zone, sector, "Zoom 2X", compass). The info boxes are removed from `base.svg`: Phase 3 rebuilds them as UI.
 
@@ -121,7 +121,7 @@ Raw API responses live in `.figma-cache/` (gitignored, about 10 MB).
 ## Open points
 
 1. The token owner's seat type is unknown. If the export ever hits a 429 with limit type "low", the token belongs to a View/Collab seat and the monthly cap applies: rerun with `--reuse-file` or `--offline` where possible.
-2. "Ruropolis S18" (page header) vs "Ruropolis C21" (map info boxes): which is right?
+2. ~~"Ruropolis S18" vs "C21"~~: C21 is correct (answered 2026-12-12); the designer will update the headers in Figma.
 3. Home bottom section (4×4 grid, artifacts strip) looks unfinished. Ask before building it in Phase 2.
 4. The patch "kind" colours are only defined by the palette swatches. How a coloured patch looks on the map (coloured dot, ring or fill) isn't drawn anywhere yet; Phase 4 needs a decision.
 5. `npm audit` reports 3 moderate advisories in `css-what` (via SVGO, a dev dependency used only on our own Figma SVGs). Accepted.

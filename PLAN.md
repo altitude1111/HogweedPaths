@@ -62,7 +62,7 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 | Loose text blocks | e.g. "[2] Morphology.", "[3] Biology and Ecology." | — | Possible content for the Atlas sub-pages. Used as placeholder text if useful. |
 
 ### Shared UI seen on every page
-- **Header:** huge spaced italic-serif page title; an info strip with "Selected zone" (link to the map), "The memory from Solar Day 21" (link "See the memory"), "Zone growth", and a green counter "887:56 — since the last recorded visit".
+- **Header:** huge spaced italic-serif page title; an info strip with "Selected zone: Ruropolis C21, Zone M34" (link to the map; older screenshots say S18, which is wrong), "The memory from Solar Day 21" (link "See the memory"), "Zone growth", and a green counter "887:56 — since the last recorded visit".
 - **Nav tiles:** rounded "stadium" shapes with italic serif labels, green 1 px grid lines.
 - **Footer:** "©Hogweed Paths · Series of speculative projects about feral species · Design of Social Innovation, Cyprus".
 - **Palette (from R1):** background `#BDC2C7`, white line art, accent `#47B274`, accent-dark `#3D9964`, map grid `#DAE0E5`, selected patch `#CACED2`. Generated into `src/styles/tokens.css`.
@@ -100,7 +100,7 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 Answered so far: fonts, public repo, clickable patches, patch types, header strip (see section 3).
 
 1. ~~Frame list~~: settled by R1 (the designer moved the unused frames to an "arch" page).
-4. **"Ruropolis S18" vs "C21":** the page header says S18, the map info boxes say C21. Which is right?
+4. ~~"Ruropolis S18" vs "C21"~~: **C21 is correct** (answered 2026-12-12). The designer will fix the page headers in Figma; until then, write "Ruropolis C21, Zone M34" in the header text even though the screenshots show S18.
 5. **Coloured patches:** the add-patch palette defines 4 patch colours, but no coloured patch is drawn on the map yet. How should one look (coloured dot, ring or fill)? Needed in Phase 4.
 2. **Constrictor licence (not blocking):** the site starts with a similar free heading font. Whenever the licence is settled (a web licence, or a trial licence that allows public web use), switching takes one small change. Until then the trial file is gitignored.
 3. **Home page symbol column**: are the large symbols on the 11k home page a static illustration, or should they animate on scroll? Default: static.
