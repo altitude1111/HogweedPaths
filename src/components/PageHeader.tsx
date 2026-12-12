@@ -3,10 +3,17 @@ import { headerStrip } from '../content/header.ts'
 import { SpreadTitle } from './SpreadTitle.tsx'
 import s from './PageHeader.module.css'
 
+export interface BackLink {
+  to: string
+  title: string
+}
+
+const homeLink: BackLink = { to: '/', title: 'Back to the home page' }
+
 interface Props {
   title: string
-  /** Link the title back to the home page (all pages except home itself). */
-  linkHome?: boolean
+  /** Where the title leads: home by default, `null` for no link (the home page itself). */
+  back?: BackLink | null
 }
 
 function ArrowLink({ to, text }: { to: string; text: string }) {
@@ -17,14 +24,14 @@ function ArrowLink({ to, text }: { to: string; text: string }) {
   )
 }
 
-export function PageHeader({ title, linkHome = true }: Props) {
+export function PageHeader({ title, back = homeLink }: Props) {
   const { zone, memory, growth, counter } = headerStrip
 
   return (
     <header className={s.header}>
       <h1 className={s.heading}>
-        {linkHome ? (
-          <Link className={s.homeLink} to="/" title="Back to the home page">
+        {back ? (
+          <Link className={s.homeLink} to={back.to} title={back.title}>
             <SpreadTitle text={title} />
           </Link>
         ) : (

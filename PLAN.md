@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0, Phase 1 and R1 done (2026-12-12). Next: Phase 2 and Phase 3 (with R2), in parallel.
+Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1 and Phase 2 done (2026-12-12). Next: Phase 3 (with R2).
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -188,6 +188,16 @@ Build the pages you mark as most stable first. Before this phase, ask which fram
 - **Cleaning**, **Answers**, **Zone status** use the "page in development" template.
 - Cut line: the 6 Atlas sub-tiles and 16 artifact tiles are visual only.
 - **Done when:** side-by-side comparison with Figma screenshots at 1920 px looks right.
+- ✅ **Done 2026-12-12** (branch `phase-2-static-pages`). All pages were confirmed stable before building. Notes:
+  - **Follow-ups done:** header says "Ruropolis C21, Zone M34"; `theme.css` colours point at `tokens.css` (imported first in `main.tsx`).
+  - **Home:** circle motifs, intro text (two CSS columns: Figma splits the text into two boxes by hand, so the column break differs by a line), 6 nav tiles 3 × 2, the signs switch, the "Artifacts" grid (each cell links to `/artifacts`) and the closing title. The shared footer stays, although the home frame has none.
+  - **Signs switch (decided 2026-12-12):** "Hogweed signs" / "Humans signs" are toggle buttons over one symbol column. Every symbol in Figma is a human sign; hogweed signs aren't designed yet, so that group shows "Signs in development". Humans signs is selected on load. The selected style (green outline and label) is **provisional**, in one block of `NavTile.module.css`, until the designer draws one.
+  - **Mother's Tales:** header title is "Hogweed Atlas" (as in the frame; the tab title says "Mother's Tales"). Its 6 tiles lead to "in development" pages under `/atlas/mothers-tales/…`. Pages inside the atlas link their header title back to their parent page.
+  - **Artifacts:** 4 × 4 tiles, visual only (decided 2026-12-12).
+  - **Illustrations** are inlined from `src/assets/svg/illustrations` by `src/assets/illustrations.ts` (ids get a per-file prefix, because SVGO names them all `a`) and sized in design pixels × `--u`. Page text and the symbol/grid lists live in `src/content/home.ts`, `mothersTales.ts`, `artifacts.ts`. A test checks that every illustration the content names exists, so a re-export that renames one fails CI.
+  - **Corrections to Phase 1**, found in the side-by-side check: the body font is now Inter at **optical size 32** (= "Inter Display", `@fontsource-variable/inter/opsz.css`); with it the large text wraps line for line like Figma. Info strip back to Figma's values (18/22, no tracking, labels and values weight 600, counter 40 px). Stadium corners are **circular, r 150** (`--tile-radius`), not elliptical. Outlines are 2 px.
+  - **Figma quirks** kept out of the build: the home grid's first row is numbered out of order by the export (`home-grid-01` is the third cell; `content/home.ts` lists them in visual order); its labels read "ar.no 7" twice and the last row has none (numbered 1–16 here); a stray "hjhk" under a mask in the home text was dropped.
+  - Checked at 1920 and 1366 px in Chrome. The designer's hand line break in the header memory text applies from 1600 px up only.
 
 ### Phase 3. Map, view only
 - `/map` layout: header, "Add a patch" / "Search" bar, map viewport on the left, side panel on the right, info box at the bottom left (zone, patch, zoom level, compass).
@@ -319,7 +329,7 @@ Step 0       Step 1        Step 2 (parallel)        Step 3 (parallel)           
 | 1 | **A** | **Phase 0**: scaffold, deploy pipeline, "Hello" page live. Short, about an hour. | Repo | Nothing. Every later session builds on this scaffold, so it goes first and alone. |
 | 2 | **B** | ✅ **R1**: Figma export script, map layer classification, `base.svg`, `patches.geometry.json`, icons, `tokens.css`, frame list settled. | Phase 0 merged, token in `.env.local` | C |
 | 2 | **C** | **Phase 1**: fonts, `theme.css`, header, footer, nav tiles, routes. | Phase 0 merged | B |
-| 3 | **D** | **Phase 2**: static pages. Ask first which pages are stable. | Phase 1 merged, R1 merged (illustration SVGs, tokens) | E |
+| 3 | **D** | ✅ **Phase 2**: static pages. Ask first which pages are stable. | Phase 1 merged, R1 merged (illustration SVGs, tokens) | E |
 | 3 | **E** | **R2** (first hour), then **Phase 3**: map view. | Phase 1 merged (header), R1 merged (`base.svg`, patch data) | D |
 | 4 | **F** | **Phase 4**: map editing. | Phase 3 merged | D, if Phase 2 isn't finished yet |
 | 5 | **G** | **Phase 5**: polish, cross-browser, README. | Everything merged | — |

@@ -1,0 +1,12 @@
+.illustration {
+  display: block;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.illustration > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

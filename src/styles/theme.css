@@ -31,8 +31,9 @@
   --font-display-stretch: 150%;
   --font-display-skew: -8deg;
 
-  /* Body font */
+  /* Body font: Figma uses "Inter Display", Inter's display optical size, for all body text. */
   --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-body-variation: 'opsz' 32;
 
   /*
    * Fluid unit: 1 design pixel of the 1920 px wide Figma frames.
@@ -42,21 +43,32 @@
 
   /* Type scale */
   --text-title: calc(130 * var(--u)); /* page title, spread across the full width */
-  --text-tile: calc(62 * var(--u)); /* nav tile labels */
+  --text-tile: calc(62 * var(--u)); /* nav tile labels, 60 px in Figma */
+  --text-tile-small: calc(41 * var(--u)); /* content tile labels, 40 px in Figma */
   --tracking-tile: 0.22em;
-  --text-counter: 42px;
-  --text-body: 17px;
-  --tracking-body: -0.01em;
+  --text-lead: calc(44 * var(--u)); /* large green intro text (home) */
+  --text-lead-large: calc(55 * var(--u)); /* large green intro text (Mother's Tales) */
+  --tracking-lead: -0.01em;
+  --text-reading: 20px; /* long text in columns */
+  --leading-reading: 24px;
+  --text-caption: 24px; /* captions under the home symbols */
+  --leading-caption: 31px;
+  --text-note: 14px; /* small bold side notes */
+  --leading-note: 17px;
+  --text-counter: 40px;
+  --tracking-counter: 0.03em;
+  --text-body: 18px; /* Figma 18/22, Inter Display */
+  --tracking-body: 0;
   --leading-body: 22px;
   --text-small: 12px;
 
   /* Lines */
   --line-grid: 1px; /* per side: shared edges add up to 2 px */
-  --line-art: 1.5px;
+  --line-art: 2px; /* stadium outlines: stroke 2 in Figma */
 
   /* Page geometry */
   --page-gutter: calc(40 * var(--u));
   --title-gutter: calc(30 * var(--u));
   --tile-aspect: 1918 / 475; /* one full-width row of the atlas page */
-  --tile-end-radius: calc(165 * var(--u)); /* horizontal radius of the stadium ends */
+  --tile-radius: calc(150 * var(--u)); /* stadium corners: circular, r 150 in every Figma frame */
 }

@@ -19,3 +19,8 @@
   border: var(--line-grid) solid var(--color-grid);
   pointer-events: none;
 }
+
+/* Two grids in a row share one 2 px line instead of drawing 4 px. */
+.grid + .grid {
+  margin-top: calc(-2 * var(--line-grid));
+}
