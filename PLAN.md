@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1 and R2 done (2026-12-12). Next: Phase 2 and Phase 3, in parallel.
+Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1, R2 and Phase 3 done (2026-12-12). Next: Phase 2 (if not finished) and Phase 4.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -202,6 +202,20 @@ Build the pages you mark as most stable first. Before this phase, ask which fram
 - Patch hover and selected states. Clicking a patch opens the side panel (General, Participants, Artifacts, Memories, Messages) with seed data. The URL holds the selection (`/#/map?patch=P5`). The header link "See the memory" opens a seeded patch.
 - Seed data: generated placeholders for all patches, plus 3–5 hand-written patches copied from the design (P5 with Tonia, Zoia, Clavdia, Zina).
 - **Done when:** you can pan, zoom, click any patch and read its details.
+- ✅ **Done 2026-12-12** (branch `phase-3-map`, worktree `C:\Work\Hogweed-map`). Notes:
+  - **Code:**
+    - `src/map/`: `MapView` (d3-zoom, base `<image>`, transform written to a `<g>` through a ref), `PatchLayer`, `MapLabels`, `InfoBox`, `SidePanel`, `seed.ts` (geometry + content + placeholders), `zoom.ts` (zoom steps and view maths, unit-tested).
+    - `src/store/`: Zustand store with `persist` under `hogweed-paths:v1`. All storage goes through `storage.ts`.
+    - Page text is in `src/content/map.ts`.
+  - **Zoom steps:** 1X = whole map, 2X = design view (one sector across the viewport), 4X, 8X. They scale with the viewport width. Wheel and drag zoom continuously; + / − go to the next step; the info box names the nearest step and the sector under the centre ("Patch M34 – A", as in the design). The map height is 960 design px (`960 * --u`), so 1366 wide shows the same view, scaled.
+  - **Selection** is in the URL (`/#/map?patch=P5`). A selected patch that is off screen or under the panel glides into view. Esc, the panel's × and a click on empty map close the panel. While the panel is open, the map can pan 401 px further right, out from under it.
+  - **Store version** is a hash of the seed, so a re-export or a content change automatically replaces old browser data (`reset()` exists for Phase 4's "Reset demo data").
+  - **Hand-written content:** only P5, copied from the design. The design has no other patch text. More can be added to `src/data/patches.content.json`. All other patches get generated placeholder details (deterministic per id), with "No memories yet." and similar.
+  - **Visual only for now:** "Add a patch" and "Search" (bar), and in the panel "Start following", "Add an artifact", "Add a memory", "Add a message". All are `aria-disabled` with a "Not in this prototype yet" tooltip. Phase 4 wires up the add actions.
+  - Patch colour comes from `--patch-color` (set per patch kind), so Phase 4's coloured patches need only a CSS decision (open question 5).
+  - `tokens.css` is imported by `MapView` for now; the map styles use `--figma-*` values directly. Phase 2 imports it globally, and the import becomes redundant but harmless.
+  - The map frame is 5761 px wide, so `base.svg` shows a 1 px dark line at the right map edge (the frame's background). Visible only when panned fully right. Can be fixed in Figma (frame width 5760) or in the export.
+  - Checked by screenshot at 1920 against the Figma "map" frame (P5 selected) and with a patch in sector F. Not checked at 1366 or in Firefox yet (Phase 5).
 
 ### Phase 4. Map editing
 In this order; stop at any cut line:
