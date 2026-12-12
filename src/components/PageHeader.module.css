@@ -73,6 +73,7 @@
   line-height: 1;
   font-weight: 400;
   letter-spacing: var(--tracking-counter);
+  font-variant-numeric: tabular-nums; /* the running clock keeps its width as digits change */
 }
 
 .counterText {

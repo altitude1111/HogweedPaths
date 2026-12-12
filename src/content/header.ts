@@ -25,7 +25,8 @@ export const headerStrip = {
     text: 'correspond to the expected seasonal range',
   },
   counter: {
-    value: '887:56',
+    // A running clock (minutes:seconds): starts here when the site opens and counts up every second.
+    start: '887:56',
     text: 'Since the last recorded visit',
   },
 }
