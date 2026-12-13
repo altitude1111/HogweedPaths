@@ -21,16 +21,17 @@
   align-items: center;
 }
 
+/* In the colour of the patch type (set as --patch-color on the icon). */
 .icon {
   flex: none;
   width: 40px;
   height: 40px;
-  fill: var(--color-fg);
+  fill: var(--patch-color, var(--color-fg));
 }
 
 .iconRing {
   fill: none;
-  stroke: var(--color-fg);
+  stroke: var(--patch-color, var(--color-fg));
   stroke-width: 2;
 }
 
@@ -80,6 +81,33 @@
 
 .section:last-child {
   padding-bottom: 0;
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* "Edit", on the right of the General label: green like the other panel actions. */
+.edit {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: var(--figma-text-panel-label-size);
+  font-weight: var(--figma-text-panel-label-weight);
+  line-height: var(--figma-text-panel-label-line-height);
+  letter-spacing: var(--figma-text-panel-label-letter-spacing);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.edit:hover {
+  color: var(--color-accent-dark);
 }
 
 .text {
@@ -150,7 +178,7 @@
   font-weight: 500;
 }
 
-/* "Start following", "Add a memory"...: green links in the design, visual only for now. */
+/* "Start following", "Add a memory"...: green links in the design. */
 .action {
   display: block;
   margin-top: 24px;
@@ -165,9 +193,133 @@
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.action:hover {
+  color: var(--color-accent-dark);
+}
+
+/* Visual only in this prototype ("Start following", "Add an artifact"). */
+.action[aria-disabled='true'] {
   cursor: not-allowed;
+}
+
+.action[aria-disabled='true']:hover {
+  color: var(--color-accent);
 }
 
 .names + .action {
   margin-top: 10px;
+}
+
+/* ---- Forms (edit mode, new memories and messages). Not in the design: kept plain. ---- */
+
+.form {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.section .form:first-child,
+.sectionHead + .form {
+  margin-top: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: var(--figma-text-panel-label-size);
+  font-weight: var(--figma-text-panel-label-weight);
+  line-height: var(--figma-text-panel-label-line-height);
+  letter-spacing: var(--figma-text-panel-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-fg);
+  font: inherit;
+  font-size: var(--figma-text-panel-text-size);
+  line-height: var(--figma-text-panel-text-line-height);
+  resize: vertical;
+}
+
+textarea.input {
+  padding: 8px;
+  border: 1px solid var(--color-line);
+}
+
+.input::placeholder {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 1px 0 var(--color-accent);
+}
+
+.buttons {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+}
+
+.buttons .action {
+  margin-top: 0;
+}
+
+.action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.action:disabled:hover {
+  color: var(--color-accent);
+}
+
+.secondary,
+.danger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-fg);
+  font: inherit;
+  font-size: var(--figma-text-panel-action-size);
+  font-weight: var(--figma-text-panel-action-weight);
+  line-height: var(--figma-text-panel-action-line-height);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.secondary:hover,
+.danger:hover {
+  color: var(--color-accent);
+}
+
+.danger {
+  justify-self: start;
+}
+
+.note {
+  font-size: var(--figma-text-panel-label-size);
+  line-height: var(--figma-text-panel-label-line-height);
+}
+
+.confirm {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
 }

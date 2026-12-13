@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
+import { ResetFromUrl } from './components/ResetFromUrl.tsx'
 import { pages, type PageId } from './content/pages.ts'
 import { routeElements } from './routes.tsx'
 
@@ -21,6 +22,7 @@ export default function App() {
     // Hash URLs (/#/map) because GitHub Pages has no fallback for client-side routes.
     <HashRouter>
       <ScrollToTop />
+      <ResetFromUrl />
       <Routes>
         {(Object.keys(pages) as PageId[]).map((id) => (
           <Route key={id} path={pages[id].path} element={routeElements[id]} />
