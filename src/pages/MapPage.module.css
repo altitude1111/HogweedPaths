@@ -1,7 +1,9 @@
 /*
- * Action bar and map together fill the screen above the footer, so once the page is scrolled
- * to the end the whole map and the side panel are in view: only the panel scrolls then.
- * The header above scrolls away. On short screens the map keeps a usable minimum height.
+ * Action bar and map together fill the screen less a footer-high band, so once the page is
+ * scrolled to the map (opening a patch does that) the whole map and the side panel are in view:
+ * only the panel scrolls then. At 1920 × 1080 this gives the design's 960 px map, and the top of
+ * the conditions strip shows in the band, hinting that the page goes on.
+ * The header scrolls away above. On short screens the map keeps a usable minimum height.
  */
 .stage {
   display: flex;
@@ -14,7 +16,7 @@
   min-height: 440px;
 }
 
-/* "Add a patch" / "Search" bar: two 960 px cells, 90 px tall, between green grid lines. */
+/* "Add a patch" / view switch bar: two 960 px cells, 90 px tall, between green grid lines. */
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -48,15 +50,6 @@
 /* "Add a patch" while its palette is open: the lighter cell of the Figma "add a patch" frame. */
 .action[aria-pressed='true'] {
   background: var(--figma-color-selected);
-}
-
-/* "Search": visual only in this prototype. */
-.action[aria-disabled='true'] {
-  cursor: not-allowed;
-}
-
-.action[aria-disabled='true']:hover {
-  background: none;
 }
 
 .action + .action {

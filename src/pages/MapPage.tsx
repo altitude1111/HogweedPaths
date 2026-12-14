@@ -4,21 +4,28 @@ import { Page } from '../components/Page.tsx'
 import { mapActions } from '../content/map.ts'
 import { pages } from '../content/pages.ts'
 import { AddPatchPalette, PALETTE_WIDTH, type PaletteChoice } from '../map/AddPatchPalette.tsx'
+import { ConditionsStrip } from '../map/ConditionsStrip.tsx'
 import { MapView } from '../map/MapView.tsx'
 import { PANEL_WIDTH, SidePanel } from '../map/SidePanel.tsx'
+import { mapParams, otherView, viewFrom } from '../map/view.ts'
 import { findPatch, usePatchStore } from '../store/patches.ts'
 import s from './MapPage.module.css'
 
-/** Map of Paths: action bar, the pannable map and the details panel of the selected patch. */
+/**
+ * Map of Paths: action bar, the pannable map with the details panel of the selected patch, and
+ * the conditions strip. The map has two views, humans and hogweed (PLAN.md, section 14).
+ */
 export function MapPage() {
   const patches = usePatchStore((st) => st.patches)
   const addPatch = usePatchStore((st) => st.addPatch)
   const movePatch = usePatchStore((st) => st.movePatch)
   const deletePatch = usePatchStore((st) => st.deletePatch)
   const [params, setParams] = useSearchParams()
-  // The selection lives in the URL (/#/map?patch=P5), so it can be linked to and survives reloads.
+  // The selection and the view live in the URL (/#/map?patch=P5&view=hogweed), so they can be
+  // linked to and survive reloads.
   const selected = findPatch(patches, params.get('patch'))
   const selectedId = selected?.id ?? null
+  const view = viewFrom(params)
 
   // "Add a patch" mode. Any selection (a click, or the header link) ends it.
   const [addMode, setAddMode] = useState(false)
@@ -34,10 +41,14 @@ export function MapPage() {
   const select = useCallback(
     (id: string | null) => {
       if (id) setAddMode(false)
-      setParams(id ? { patch: id } : {}, { replace: true })
+      setParams((prev) => mapParams(viewFrom(prev), id), { replace: true })
     },
     [setParams],
   )
+
+  // Switching views changes nothing else: zoom, position, selection, panel and add-patch mode stay.
+  const switchView = () =>
+    setParams((prev) => mapParams(otherView(viewFrom(prev)), prev.get('patch')), { replace: true })
 
   const toggleAddMode = () => {
     if (adding) {
@@ -85,16 +96,12 @@ export function MapPage() {
           <button type="button" className={s.action} aria-pressed={adding} onClick={toggleAddMode}>
             <span className={s.actionText}>{mapActions.addPatch}</span>
           </button>
-          <button
-            type="button"
-            className={s.action}
-            aria-disabled="true"
-            title={mapActions.notInPrototype}
-          >
-            <span className={s.actionText}>{mapActions.search}</span>
+          <button type="button" className={s.action} onClick={switchView}>
+            <span className={s.actionText}>{mapActions.toView[otherView(view)]}</span>
           </button>
         </div>
         <MapView
+          view={view}
           patches={patches}
           selectedId={selectedId}
           onSelect={select}
@@ -118,6 +125,7 @@ export function MapPage() {
           {adding && <AddPatchPalette value={choice} onChange={setChoice} />}
         </MapView>
       </div>
+      <ConditionsStrip view={view} />
     </Page>
   )
 }

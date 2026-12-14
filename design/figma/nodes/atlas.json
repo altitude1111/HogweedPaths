@@ -56,10 +56,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31093",
@@ -101,10 +98,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31094",
@@ -146,10 +140,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31122",
@@ -175,9 +166,6 @@
     "y": 12221,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -204,9 +192,6 @@
     "y": 12697,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -233,9 +218,6 @@
     "y": 13173,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -260,9 +242,6 @@
     "y": 12221,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -287,9 +266,6 @@
     "y": 12697,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -314,9 +290,6 @@
     "y": 13173,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -369,10 +342,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31175",
@@ -424,10 +394,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "128:31378",
@@ -494,10 +461,7 @@
         "lineHeightPercent": 100,
         "lineHeightUnit": "INTRINSIC_%"
        },
-       "layoutVersion": 5,
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
-       }
+       "layoutVersion": 5
       },
       {
        "id": "128:31376",
@@ -549,10 +513,7 @@
         "lineHeightPercent": 100,
         "lineHeightUnit": "INTRINSIC_%"
        },
-       "layoutVersion": 5,
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
-       }
+       "layoutVersion": 5
       }
      ],
      "clipsContent": false,
@@ -576,9 +537,6 @@
       "y": 12387,
       "width": 781,
       "height": 108
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     }
    ],
@@ -603,9 +561,6 @@
     "y": 12387,
     "width": 781,
     "height": 108
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -666,10 +621,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31141",
@@ -709,90 +661,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
-  },
-  {
-   "id": "124:31142",
-   "name": "Ruropolis S18, Zone M34 Open the path map →",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 7891,
-    "y": 12041,
-    "width": 298,
-    "height": 44
-   },
-   "characters": "Ruropolis S18, Zone M34\nOpen the path map →",
-   "styleOverrideTable": {
-    "73": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-SemiBold",
-     "fontStyle": "SemiBold",
-     "fontWeight": 600,
-     "textDecoration": "UNDERLINE",
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 0.28,
-        "g": 0.7,
-        "b": 0.45,
-        "a": 1
-       }
-      }
-     ]
-    },
-    "76": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-SemiBold",
-     "fontStyle": "SemiBold",
-     "fontWeight": 600,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 0.28,
-        "g": 0.7,
-        "b": 0.45,
-        "a": 1
-       }
-      }
-     ]
-    }
-   },
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Regular",
-    "fontStyle": "Regular",
-    "fontWeight": 400,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31143",
@@ -832,10 +701,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31144",
@@ -909,10 +775,7 @@
     "lineHeightPercentFontSize": 110,
     "lineHeightUnit": "FONT_SIZE_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31145",
@@ -952,10 +815,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31146",
@@ -996,10 +856,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "124:31147",
@@ -1039,142 +896,224 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
-   "id": "128:31372",
-   "name": "©hogweed paths",
-   "type": "TEXT",
-   "fills": [
+   "id": "214:28251",
+   "name": "Group 2087333397",
+   "type": "GROUP",
+   "children": [
     {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
+     "id": "128:31372",
+     "name": "©hogweed paths",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "absoluteBoundingBox": {
+      "x": 7881,
+      "y": 13664,
+      "width": 116,
+      "height": 15
+     },
+     "characters": "©hogweed paths",
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Medium",
+      "fontStyle": "Medium",
+      "fontWeight": 500,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 12,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 0.36,
+      "lineHeightPx": 14.52,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "128:31373",
+     "name": "design of social innovation. cyprus",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "absoluteBoundingBox": {
+      "x": 9489,
+      "y": 13664,
+      "width": 246,
+      "height": 15
+     },
+     "characters": "design of social innovation. cyprus",
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Medium",
+      "fontStyle": "Medium",
+      "fontWeight": 500,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 12,
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 0.36,
+      "lineHeightPx": 14.52,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "128:31374",
+     "name": "series of speculative projects about feral species",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "absoluteBoundingBox": {
+      "x": 8090,
+      "y": 13664,
+      "width": 355,
+      "height": 15
+     },
+     "characters": "series of speculative projects about feral species",
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Medium",
+      "fontStyle": "Medium",
+      "fontWeight": 500,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 12,
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 0.36,
+      "lineHeightPx": 14.52,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
     }
    ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
+   "clipsContent": false,
+   "rectangleCornerRadii": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cornerSmoothing": 0,
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "backgroundColor": {
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "a": 0
+   },
    "absoluteBoundingBox": {
     "x": 7881,
     "y": 13664,
-    "width": 116,
+    "width": 1854,
     "height": 15
+   }
+  },
+  {
+   "id": "214:24158",
+   "name": "Ruropolis C21, Zone M34 Open the path map →",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 7891,
+    "y": 12041,
+    "width": 298,
+    "height": 44
    },
-   "characters": "©hogweed paths",
+   "characters": "Ruropolis C21, Zone M34\nOpen the path map →",
+   "styleOverrideTable": {
+    "108": {
+     "fontFamily": "Inter Display",
+     "fontPostScriptName": "InterDisplay-SemiBold",
+     "fontStyle": "SemiBold",
+     "fontWeight": 600,
+     "textDecoration": "UNDERLINE",
+     "fontSize": 18,
+     "letterSpacing": 0,
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "lineHeightPx": 21.78,
+     "lineHeightPercent": 100,
+     "lineHeightUnit": "INTRINSIC_%"
+    }
+   },
    "style": {
     "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Medium",
-    "fontStyle": "Medium",
-    "fontWeight": 500,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 12,
+    "fontPostScriptName": "InterDisplay-SemiBold",
+    "fontStyle": "SemiBold",
+    "fontWeight": 600,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
     "textAlignHorizontal": "LEFT",
     "textAlignVertical": "TOP",
-    "letterSpacing": 0.36,
-    "lineHeightPx": 14.52,
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
-  },
-  {
-   "id": "128:31373",
-   "name": "design of social innovation. cyprus",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 9489,
-    "y": 13664,
-    "width": 246,
-    "height": 15
-   },
-   "characters": "design of social innovation. cyprus",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Medium",
-    "fontStyle": "Medium",
-    "fontWeight": 500,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 12,
-    "textAlignHorizontal": "RIGHT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0.36,
-    "lineHeightPx": 14.52,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
-  },
-  {
-   "id": "128:31374",
-   "name": "series of speculative projects about feral species",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 8090,
-    "y": 13664,
-    "width": 355,
-    "height": 15
-   },
-   "characters": "series of speculative projects about feral species",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Medium",
-    "fontStyle": "Medium",
-    "fontWeight": 500,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 12,
-    "textAlignHorizontal": "RIGHT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0.36,
-    "lineHeightPx": 14.52,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   }
  ],
  "clipsContent": true,
@@ -1182,9 +1121,9 @@
   {
    "type": "SOLID",
    "color": {
-    "r": 0.74,
-    "g": 0.76,
-    "b": 0.78,
+    "r": 0.76,
+    "g": 0.78,
+    "b": 0.8,
     "a": 1
    }
   }
@@ -1193,9 +1132,9 @@
   {
    "type": "SOLID",
    "color": {
-    "r": 0.74,
-    "g": 0.76,
-    "b": 0.78,
+    "r": 0.76,
+    "g": 0.78,
+    "b": 0.8,
     "a": 1
    }
   }
@@ -1203,9 +1142,9 @@
  "strokeWeight": 1,
  "strokeAlign": "INSIDE",
  "backgroundColor": {
-  "r": 0.74,
-  "g": 0.76,
-  "b": 0.78,
+  "r": 0.76,
+  "g": 0.78,
+  "b": 0.8,
   "a": 1
  },
  "layoutGrids": [
@@ -1230,8 +1169,5 @@
   "y": 11828,
   "width": 1920,
   "height": 1866
- },
- "complexStrokeProperties": {
-  "strokeType": "BASIC"
  }
 }

@@ -21,6 +21,7 @@ import { patchColor } from './patchColor.ts'
 import { PatchLayer, PatchMark } from './PatchLayer.tsx'
 import { mapGeometry } from './seed.ts'
 import type { Patch, PatchKind, PatchSize } from './types.ts'
+import type { MapViewName } from './view.ts'
 import {
   areaAt,
   centreOn,
@@ -33,13 +34,22 @@ import {
 } from './zoom.ts'
 import s from './MapView.module.css'
 
-/** Base layer exported from Figma (R1). Drawn as an <image>: the fastest option in R2. */
-const BASE_URL = `${import.meta.env.BASE_URL}map/base.svg`
+/**
+ * Base layers exported from Figma, one per view, each drawn as an <image> (the fastest option
+ * in R2). Both are in the page from the start, so switching views never waits for a download.
+ */
+const BASE_URL: Record<MapViewName, string> = {
+  humans: `${import.meta.env.BASE_URL}map/base.svg`,
+  hogweed: `${import.meta.env.BASE_URL}map/hogweed.svg`,
+}
+const VIEWS = Object.keys(BASE_URL) as MapViewName[]
 const { width: MAP_W, height: MAP_H } = mapGeometry.map
 const FLY_MS = 750
 const STEP_MS = 300
 
 interface Props {
+  /** Humans or hogweed view: which base layer is shown, and whether labels and cleaned patches are. */
+  view?: MapViewName
   patches: Patch[]
   selectedId: string | null
   onSelect: (id: string | null) => void
@@ -81,6 +91,7 @@ function clamped(z: ZoomBehavior<SVGSVGElement, unknown>, v: View, w: number, h:
  * <g> through a ref, so React never re-renders during a drag or zoom (R2).
  */
 export function MapView({
+  view = 'humans',
   patches,
   selectedId,
   onSelect,
@@ -97,6 +108,12 @@ export function MapView({
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const [size, setSize] = useState<{ w: number; h: number } | null>(null)
   const [info, setInfo] = useState({ step: '2X', sector: '' })
+
+  // To the plant, cleaned patches are simply gone (PLAN.md, section 14).
+  const shown = useMemo(
+    () => (view === 'hogweed' ? patches.filter((p) => p.status !== 'cleaned') : patches),
+    [patches, view],
+  )
 
   // Latest values for d3 callbacks, which are set up once per size.
   const latest = useRef({ patches, selectedId, coveredRight, placing })
@@ -325,6 +342,7 @@ export function MapView({
       <svg
         ref={svgRef}
         className={placing ? `${s.svg} ${s.placing}` : s.svg}
+        data-view={view}
         onClick={onClick}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
@@ -334,9 +352,17 @@ export function MapView({
         onPointerLeave={onPointerLeave}
       >
         <g ref={worldRef}>
-          <image href={BASE_URL} width={MAP_W} height={MAP_H} />
-          <MapLabels labels={mapGeometry.labels} />
-          <PatchLayer patches={patches} selectedId={selectedId} movableId={movableId} />
+          {VIEWS.map((v) => (
+            <image
+              key={v}
+              href={BASE_URL[v]}
+              width={MAP_W}
+              height={MAP_H}
+              visibility={v === view ? undefined : 'hidden'}
+            />
+          ))}
+          {view === 'humans' && <MapLabels labels={mapGeometry.labels} />}
+          <PatchLayer patches={shown} selectedId={selectedId} movableId={movableId} />
           {placing && (
             <g
               ref={ghostRef}

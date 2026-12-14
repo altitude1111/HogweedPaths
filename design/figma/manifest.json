@@ -1,17 +1,26 @@
 {
   "fileKey": "gIJqQXiwLHUeCPnY0vCZRn",
   "fileName": "Hodweed Paths",
-  "version": "2432150223508513240",
-  "lastModified": "2026-12-12T17:26:24Z",
+  "version": "2432588397152510067",
+  "lastModified": "2026-12-13T23:25:52Z",
   "frames": [
     {
-      "id": "214:14255",
-      "slug": "home",
+      "id": "214:28275",
+      "slug": "home-humans-signs",
       "name": "home",
       "width": 1920,
-      "height": 20616,
-      "nodes": 1198,
-      "hash": "44e29662b07b"
+      "height": 13512,
+      "nodes": 835,
+      "hash": "ea09f8c2b6c3"
+    },
+    {
+      "id": "214:28969",
+      "slug": "home-hogweed-signs",
+      "name": "home",
+      "width": 1920,
+      "height": 11051,
+      "nodes": 561,
+      "hash": "acdb4d7e781c"
     },
     {
       "id": "124:31067",
@@ -19,35 +28,53 @@
       "name": "atlas",
       "width": 1920,
       "height": 1866,
-      "nodes": 27,
-      "hash": "f4a3545e371f"
+      "nodes": 28,
+      "hash": "fa1678a85e73"
     },
     {
       "id": "132:33650",
       "slug": "mothers-tales",
       "name": "mother's tales",
       "width": 1920,
-      "height": 2946,
-      "nodes": 269,
-      "hash": "7131df11d852"
+      "height": 2969,
+      "nodes": 163,
+      "hash": "79587553a181"
+    },
+    {
+      "id": "214:20988",
+      "slug": "map-humans",
+      "name": "map",
+      "width": 1920,
+      "height": 1988,
+      "nodes": 611,
+      "hash": "96912ab04daa"
     },
     {
       "id": "59:5778",
       "slug": "map",
       "name": "map",
       "width": 1920,
-      "height": 1503,
-      "nodes": 3137,
-      "hash": "4c066c150f84"
+      "height": 1988,
+      "nodes": 659,
+      "hash": "89562aaec59e"
     },
     {
       "id": "120:21220",
       "slug": "map-add-patch",
       "name": "add a patch",
       "width": 1920,
-      "height": 1504,
-      "nodes": 3100,
-      "hash": "02a4473c3515"
+      "height": 1988,
+      "nodes": 628,
+      "hash": "323dc34bb1b4"
+    },
+    {
+      "id": "214:29647",
+      "slug": "map-hogweed",
+      "name": "map",
+      "width": 1920,
+      "height": 1977,
+      "nodes": 3354,
+      "hash": "e01b39dbcc86"
     },
     {
       "id": "132:34713",
@@ -56,7 +83,7 @@
       "width": 1920,
       "height": 1910,
       "nodes": 175,
-      "hash": "c2c585b4dc55"
+      "hash": "142aa2159ee5"
     },
     {
       "id": "132:34965",
@@ -65,7 +92,7 @@
       "width": 1920,
       "height": 914,
       "nodes": 129,
-      "hash": "b89e13191654"
+      "hash": "255c90468ea4"
     },
     {
       "id": "132:35153",
@@ -74,7 +101,7 @@
       "width": 1920,
       "height": 914,
       "nodes": 129,
-      "hash": "0a10c658aa86"
+      "hash": "a68ae37b35aa"
     },
     {
       "id": "132:35286",
@@ -83,7 +110,7 @@
       "width": 1920,
       "height": 914,
       "nodes": 129,
-      "hash": "79777f7b83d2"
+      "hash": "a653e562eecb"
     },
     {
       "id": "96:6965",
@@ -91,34 +118,22 @@
       "name": "the whole map",
       "width": 5761,
       "height": 1920,
-      "nodes": 3048,
-      "hash": "045f5650eaa7"
+      "nodes": 3256,
+      "hash": "55e004eb0436"
     },
     {
-      "id": "111:13443",
-      "slug": "legend",
-      "name": "legend",
-      "width": 927,
-      "height": 955,
-      "nodes": 252,
-      "hash": "e0f41640ca5f"
+      "id": "294:63390",
+      "slug": "the-whole-map-hogweed",
+      "name": "the whole map hogweed",
+      "width": 5761,
+      "height": 1920,
+      "nodes": 5890,
+      "hash": "61f08f63dc42"
     }
   ],
   "assets": {
-    "map/base.svg": "9b4bbe102d16",
-    "icons/patch.svg": "2a4fc5b15848",
-    "icons/cleaned-patch.svg": "fa557b89fcee",
-    "icons/biodiversity-recovery.svg": "802a942cbc84",
-    "icons/detected-spot.svg": "39b7e47dc80c",
-    "icons/path.svg": "ce10c08832f3",
-    "icons/learning-centre.svg": "73c245c8dd7f",
-    "icons/recycling.svg": "db2ab6c5f0b6",
-    "icons/supply-market.svg": "57814d5aa4d2",
-    "icons/non-living-community-centre.svg": "2175a2268a83",
-    "icons/supply-production-centre.svg": "63c8399ca231",
-    "icons/community-living-facility.svg": "41b745d53bf7",
-    "icons/forest.svg": "a794df5a5444",
-    "icons/river.svg": "7429bb16ed2b",
+    "map/base.svg": "e6a0f2684fc0",
+    "map/hogweed.svg": "3a572440e6de",
     "illustrations/home-motif-umbel.svg": "c321c096f680",
     "illustrations/home-motif-patch.svg": "759c631d28a4",
     "illustrations/home-motif-half.svg": "eca26e6fddf4",
@@ -153,8 +168,16 @@
     "illustrations/home-grid-14.svg": "25de202687a8",
     "illustrations/home-grid-15.svg": "059c915de8b4",
     "illustrations/home-grid-16.svg": "b7657c663722",
-    "illustrations/mothers-tales-loop.svg": "321d4d34ef3d"
+    "illustrations/mothers-tales-loop.svg": "80b6e3af6a70",
+    "illustrations/strip-day-of-cycle.svg": "02dc7b84b861",
+    "illustrations/strip-wind-direction.svg": "a26199370541",
+    "illustrations/strip-strong-sun.svg": "c8f1ac5cc657",
+    "illustrations/strip-pollen-release.svg": "079cb65bbec0",
+    "illustrations/strip-cycle-timeline.svg": "41d52eb1b7b0",
+    "illustrations/strip-strong-photosynthesis.svg": "ad5667c6ae13",
+    "illustrations/strip-droughts.svg": "9463d8ee3f87",
+    "illustrations/strip-carbon-dioxide.svg": "9aed5e117b01"
   },
-  "patchCount": 181,
+  "patchCount": 176,
   "unlistedTopLevel": []
 }

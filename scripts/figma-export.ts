@@ -1,14 +1,15 @@
 // Exports the Hogweed Paths design from Figma into committed, generated files.
 //
-//   npm run figma:export               fetch from Figma, then generate everything
-//   npm run figma:export -- --offline  regenerate from .figma-cache/ only (no API calls)
-//   npm run figma:export -- --force    render images again even if the file is unchanged
-//   npm run figma:export -- --reuse-file  skip GET file and use the cached copy, but render
-//                                         anything missing (saves a call when rate limited)
+//   npm run figma:export                  fetch the file from Figma, then generate everything
+//   npm run figma:export -- --offline     regenerate from .figma-cache/ only (no API calls)
+//   npm run figma:export -- --reuse-file  use the cached file; only try the screenshots again
+//   npm run figma:export -- --no-screens  don't ask for page screenshots
 //
-// API cost: 1 Tier 1 call (GET file) plus 2 render calls (SVG, screenshots). Renders are
-// cached per file revision (last-modified time), so a rerun against an unchanged file
-// costs one call.
+// API cost: 1 Tier 1 call (GET file, with vector geometry), plus 1 optional render call for the
+// page screenshots. Every SVG (map base layers, illustrations, strip signs) is drawn here from
+// the file JSON (scripts/figma/draw.ts), because Figma's render endpoint can be rate limited
+// for days (429 with Retry-After ≈ 81 h on 2026-12-14). If the screenshots can't be rendered,
+// the export says why and keeps the committed ones.
 // See scripts/figma/api.ts for the rate limits and docs/research/R1-figma-export.md.
 //
 // Every output in OUT below is generated. Never edit one by hand: rerun the export.
@@ -17,17 +18,17 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { download, figmaGet, loadEnv, printCallSummary, RateLimitError } from './figma/api.ts'
+import { drawSvg } from './figma/draw.ts'
+import { designedTiles, designedTileStrip, hogweedMap, type SymbolKind } from './figma/hogweed.ts'
 import {
   assignIds,
-  type MapLabel,
   type PatchGeometry,
   type PatchKind,
   pinsFromLabels,
-  readDesignLabels,
+  ringDot,
   scanMap,
-  viewportTiles,
 } from './figma/patches.ts'
-import { cleanAssetSvg, processMapSvg } from './figma/svg.ts'
+import { optimizeSvg } from './figma/svg.ts'
 import {
   buildTokens,
   colorInventory,
@@ -48,10 +49,9 @@ interface AssetRef {
 interface Config {
   page: string
   pages: FrameRef[]
-  map: { id: string; designViewports: string[]; labelViewports: string[] }
-  legend: { id: string }
+  map: { id: string }
+  hogweedMap: { id: string }
   ignoredTopLevel: string[]
-  icons: AssetRef[]
   illustrations: AssetRef[]
   tokens: TokenConfig
 }
@@ -64,16 +64,16 @@ const OUT = {
   textStyles: 'design/figma/text-styles.json',
   colors: 'design/figma/colors.json',
   baseSvg: 'public/map/base.svg',
+  hogweedSvg: 'public/map/hogweed.svg',
   geometry: 'src/data/patches.geometry.json',
-  icons: 'src/assets/svg/icons',
   illustrations: 'src/assets/svg/illustrations',
   tokens: 'src/styles/tokens.css',
 }
 
 const args = new Set(process.argv.slice(2))
 const offline = args.has('--offline')
-const force = args.has('--force')
 const reuseFile = args.has('--reuse-file')
+const noScreens = args.has('--no-screens') || offline
 
 function writeFile(path: string, data: string | Buffer): void {
   mkdirSync(dirname(path), { recursive: true })
@@ -97,7 +97,8 @@ function writeFolder(dir: string, files: Map<string, string | Buffer>): void {
 }
 
 // --- Node JSON pruning -----------------------------------------------------------------
-// The committed node JSON is for reading and diffing, so drop keys that never matter here.
+// The committed node JSON is for reading and diffing, so drop keys that never matter here,
+// including the vector geometry the SVG writer reads from the cached file.
 
 const NOISE_KEYS = new Set([
   'interactions',
@@ -114,57 +115,92 @@ const NOISE_KEYS = new Set([
   'lineTypes',
   'lineIndentations',
   'characterStyleOverrides',
+  'fillGeometry',
+  'strokeGeometry',
+  'vectorNetwork',
+  'relativeTransform',
+  'size',
+  'complexStrokeProperties',
+  'targetAspectRatio',
+  'preserveRatio',
 ])
 
-/** Children of a design-viewport tile, keyed so they can be matched to the whole-map tile. */
-function childSignatures(tile: FigmaNode): Map<string, FigmaNode> {
-  const o = tile.absoluteBoundingBox!
-  const out = new Map<string, FigmaNode>()
-  for (const c of tile.children ?? []) {
-    const b = c.absoluteBoundingBox
-    if (!b) continue
-    const key = [
-      c.type,
-      c.name,
-      Math.round(b.x - o.x),
-      Math.round(b.y - o.y),
-      Math.round(b.width),
-      Math.round(b.height),
-    ].join('|')
-    out.set(key, c)
-  }
-  return out
+/** A node's JSON without its id and position, to see whether an instance child was overridden. */
+function content(value: unknown): string {
+  return JSON.stringify(value, (k, v) =>
+    k === 'id' || k === 'absoluteBoundingBox' || NOISE_KEYS.has(k) ? undefined : v,
+  )
 }
 
 /**
- * A design-viewport tile copies a tile of the whole map. Keep only the children that
- * the whole-map tile lacks (place labels, the add-patch palette), to avoid committing
- * the map three times.
+ * An instance of the map's sector A component, inside a map page frame. It copies the component,
+ * so keep only the children whose content differs from it (overrides), to avoid committing the
+ * sector four times.
  */
-function stubTile(
-  tile: FigmaNode,
-  twin: FigmaNode | undefined,
-  stubs: Map<string, FigmaNode>,
-): unknown {
-  const twinKeys = twin ? new Set(childSignatures(twin).keys()) : new Set<string>()
-  const extra = [...childSignatures(tile)].filter(([k]) => !twinKeys.has(k)).map(([, c]) => c)
+function stubInstance(inst: FigmaNode, component: FigmaNode): unknown {
+  const original = new Map((component.children ?? []).map((c) => [c.id, c]))
+  const changed = (inst.children ?? []).filter((c) => {
+    const twin = original.get(c.id.split(';').pop()!)
+    return !twin || content(c) !== content(twin)
+  })
   return {
-    id: tile.id,
-    name: tile.name,
-    type: tile.type,
-    absoluteBoundingBox: prune(tile.absoluteBoundingBox, stubs),
-    $omitted: `copy of whole-map tile ${twin?.id ?? '?'} (${countNodes(tile)} nodes); only the children that differ from it are kept`,
-    children: prune(extra, stubs),
+    id: inst.id,
+    name: inst.name,
+    type: inst.type,
+    componentId: inst.componentId,
+    absoluteBoundingBox: prune(inst.absoluteBoundingBox, NO_DEDUPE),
+    $omitted: `instance of the map's component ${component.id} (${countNodes(inst)} nodes); only the children that differ from it are kept`,
+    children: prune(changed, NO_DEDUPE),
   }
 }
 
-function prune(value: unknown, stubs: Map<string, FigmaNode>): unknown {
+interface Dedupe {
+  /** Components that live in the map, by id: their instances are stubbed. */
+  components: Map<string, FigmaNode>
+  /** Map tiles by content: an identical copy elsewhere is stubbed. */
+  tiles: Map<string, FigmaNode>
+}
+
+const NO_DEDUPE: Dedupe = { components: new Map(), tiles: new Map() }
+
+/** Tile-sized frames (and larger): the only ones worth checking for copies. */
+function tileSized(n: FigmaNode): boolean {
+  const b = n.absoluteBoundingBox
+  return n.type === 'FRAME' && !!b && b.width >= 1919 && b.height >= 959 && !!n.children?.length
+}
+
+function contentHash(n: FigmaNode): string {
+  return hash(content(n))
+}
+
+/** Registers tiles in order: the first of several identical copies is the one committed in full. */
+function registerTiles(nodes: FigmaNode[], dedupe: Dedupe): void {
+  for (const n of nodes) {
+    if (!tileSized(n)) continue
+    const h = contentHash(n)
+    if (!dedupe.tiles.has(h)) dedupe.tiles.set(h, n)
+  }
+}
+
+function prune(value: unknown, dedupe: Dedupe): unknown {
   if (typeof value === 'number') return Math.round(value * 100) / 100
-  if (Array.isArray(value)) return value.map((v) => prune(v, stubs))
+  if (Array.isArray(value)) return value.map((v) => prune(v, dedupe))
   if (value && typeof value === 'object') {
     const node = value as FigmaNode
-    if (typeof node.id === 'string' && stubs.has(node.id)) {
-      return stubTile(node, stubs.get(node.id), new Map())
+    if (node.type === 'INSTANCE' && typeof node.componentId === 'string') {
+      const component = dedupe.components.get(node.componentId)
+      if (component) return stubInstance(node, component)
+    }
+    if (tileSized(node)) {
+      const twin = dedupe.tiles.get(contentHash(node))
+      if (twin && twin.id !== node.id)
+        return {
+          id: node.id,
+          name: node.name,
+          type: node.type,
+          absoluteBoundingBox: prune(node.absoluteBoundingBox, NO_DEDUPE),
+          $omitted: `identical to ${twin.id} "${twin.name}" (${countNodes(node)} nodes)`,
+        }
     }
     const out: Record<string, unknown> = {}
     for (const [k, v] of Object.entries(value)) {
@@ -172,48 +208,52 @@ function prune(value: unknown, stubs: Map<string, FigmaNode>): unknown {
       if (k === 'blendMode' && (v === 'PASS_THROUGH' || v === 'NORMAL')) continue
       if (Array.isArray(v) && v.length === 0) continue
       if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0) continue
-      out[k] = prune(v, stubs)
+      out[k] = prune(v, dedupe)
     }
     return out
   }
   return value
 }
 
-// --- Rendering ---------------------------------------------------------------------------
+// --- Screenshots (optional) ----------------------------------------------------------------
 
-async function render(
+/**
+ * Page screenshots at 1×, for side-by-side checks. The only render call left, so it may fail
+ * (rate limits) without stopping the export: then the committed screenshots are kept.
+ */
+async function screenshots(
   token: string,
   fileKey: string,
   revision: string,
-  ids: string[],
-  format: 'svg' | 'jpg',
-  params: string,
-): Promise<Map<string, Buffer>> {
-  const dir = join(CACHE, 'renders', revision, format)
-  const file = (id: string) => join(dir, id.replace(/[^0-9a-z]+/gi, '-') + '.' + format)
-  const out = new Map<string, Buffer>()
-  const need = force ? ids : ids.filter((id) => !existsSync(file(id)))
+  frames: FrameRef[],
+): Promise<Map<string, Buffer> | string> {
+  const dir = join(CACHE, 'renders', revision, 'jpg')
+  const file = (id: string) => join(dir, id.replace(/[^0-9a-z]+/gi, '-') + '.jpg')
+  const need = frames.filter((f) => !existsSync(file(f.id)))
   if (need.length > 0) {
-    if (offline)
-      throw new Error(
-        `--offline: no cached ${format} render for ${need.join(', ')} for revision ${revision}`,
+    if (noScreens) return 'not asked for (--no-screens or --offline)'
+    try {
+      const ids = need.map((f) => f.id).join(',')
+      const res = await figmaGet<{ err: string | null; images: Record<string, string | null> }>(
+        token,
+        `/v1/images/${fileKey}?ids=${encodeURIComponent(ids)}&format=jpg&scale=1`,
+        1,
       )
-    const query = `ids=${encodeURIComponent(need.join(','))}&format=${format}&${params}`
-    const res = await figmaGet<{ err: string | null; images: Record<string, string | null> }>(
-      token,
-      `/v1/images/${fileKey}?${query}`,
-      1,
-    )
-    if (res.err) throw new Error(`Figma render error: ${res.err}`)
-    const failed = need.filter((id) => !res.images[id])
-    if (failed.length) throw new Error(`Figma could not render: ${failed.join(', ')}`)
-    await Promise.all(
-      need.map(async (id) => {
-        writeFile(file(id), await download(res.images[id]!))
-      }),
-    )
+      if (res.err) return `Figma render error: ${res.err}`
+      await Promise.all(
+        need.map(async (f) => {
+          const url = res.images[f.id]
+          if (url) writeFile(file(f.id), await download(url))
+        }),
+      )
+    } catch (err) {
+      return err instanceof Error ? err.message : String(err)
+    }
   }
-  for (const id of ids) out.set(id, readFileSync(file(id)))
+  const out = new Map<string, Buffer>()
+  for (const f of frames)
+    if (existsSync(file(f.id))) out.set(f.slug + '.jpg', readFileSync(file(f.id)))
+  if (out.size < frames.length) return 'Figma did not render every frame'
   return out
 }
 
@@ -278,12 +318,12 @@ function summarize(
   for (const name of Object.keys(prev.assets))
     if (!(name in next.assets)) lines.push(`  - asset ${name}`)
 
-  const old = new Map(prevPatches.map((p) => [p.figmaId, p]))
-  const now = new Map(patches.map((p) => [p.figmaId, p]))
-  const added = patches.filter((p) => !old.has(p.figmaId))
-  const removed = prevPatches.filter((p) => !now.has(p.figmaId))
+  const old = new Map(prevPatches.map((p) => [p.id, p]))
+  const now = new Map(patches.map((p) => [p.id, p]))
+  const added = patches.filter((p) => !old.has(p.id))
+  const removed = prevPatches.filter((p) => !now.has(p.id))
   const changed = patches.filter((p) => {
-    const o = old.get(p.figmaId)
+    const o = old.get(p.id)
     return (
       o &&
       (o.x !== p.x ||
@@ -321,8 +361,9 @@ function summarize(
 async function main(): Promise<void> {
   const config = readJson<Config>('scripts/figma-frames.json')!
   const env = offline ? { token: '', fileKey: process.env.FIGMA_FILE_KEY ?? '' } : loadEnv()
+  const warnings: string[] = []
 
-  // 1. The whole file, one call.
+  // 1. The whole file with vector geometry, one call.
   let file: FigmaFile
   if (offline || reuseFile) {
     if (!existsSync(join(CACHE, 'file.json')))
@@ -333,24 +374,21 @@ async function main(): Promise<void> {
     console.log(`Using cached file version ${file.version} (${file.lastModified})`)
   } else {
     console.log('Fetching the Figma file...')
-    file = await figmaGet<FigmaFile>(env.token, `/v1/files/${env.fileKey}`, 1)
+    file = await figmaGet<FigmaFile>(env.token, `/v1/files/${env.fileKey}?geometry=paths`, 1)
     writeFile(join(CACHE, 'file.json'), JSON.stringify(file))
   }
   // Figma's `version` only changes when a version is saved; lastModified changes on every
-  // edit. Renders are cached per edit, so key them on both.
+  // edit. Screenshots are cached per edit, so key them on both.
   const revision = `${file.version}-${file.lastModified.replace(/[^0-9]/g, '')}`
   const fileKey = env.fileKey || readJson<Manifest>(OUT.manifest)?.fileKey || ''
   const index = indexNodes(file.document)
 
-  // 2. Check every configured id still exists.
+  // 2. Check every configured id still exists. Illustrations are allowed to be gone: their
+  //    committed file is kept.
   const listed = [
     ...config.pages.map((p) => ({ id: p.id, what: `page ${p.slug}` })),
     { id: config.map.id, what: 'map' },
-    ...config.map.designViewports.map((id) => ({ id, what: 'map design viewport' })),
-    ...config.map.labelViewports.map((id) => ({ id, what: 'map label viewport' })),
-    { id: config.legend.id, what: 'legend' },
-    ...config.icons.map((a) => ({ id: a.id, what: `icon ${a.name}` })),
-    ...config.illustrations.map((a) => ({ id: a.id, what: `illustration ${a.name}` })),
+    { id: config.hogweedMap.id, what: 'hogweed map' },
     ...Object.entries(config.tokens.colors).map(([k, v]) => ({
       id: v.node,
       what: `color token ${k}`,
@@ -369,49 +407,44 @@ async function main(): Promise<void> {
     process.exitCode = 1
     return
   }
+  if ((file.document.children ?? []).every((p) => !p.children?.some((c) => c.fillGeometry))) {
+    throw new Error(
+      'The cached file has no vector geometry. Rerun without --offline/--reuse-file to fetch it again.',
+    )
+  }
   const page = index.get(config.page)!
   const known = new Set([
     ...config.pages.map((p) => p.id),
     config.map.id,
-    config.legend.id,
+    config.hogweedMap.id,
     ...config.ignoredTopLevel,
   ])
   const unlistedTopLevel = (page.children ?? [])
     .filter((c) => !known.has(c.id))
     .map((c) => ({ id: c.id, name: c.name, type: c.type }))
 
-  // 3. Node JSON for each frame.
+  // 3. Node JSON for each frame. Instances of a component that lives in the map are stubbed.
+  const mapNode = index.get(config.map.id)!
+  const hogweedNode = index.get(config.hogweedMap.id)!
   const frames: { ref: FrameRef; node: FigmaNode }[] = [
     ...config.pages.map((ref) => ({ ref, node: index.get(ref.id)! })),
-    { ref: { id: config.map.id, slug: 'the-whole-map' }, node: index.get(config.map.id)! },
-    { ref: { id: config.legend.id, slug: 'legend' }, node: index.get(config.legend.id)! },
+    { ref: { id: config.map.id, slug: 'the-whole-map' }, node: mapNode },
+    { ref: { id: config.hogweedMap.id, slug: 'the-whole-map-hogweed' }, node: hogweedNode },
   ]
-  const mapNode = index.get(config.map.id)!
-  const viewports = config.map.designViewports.map((id) => index.get(id)!)
-  // Each viewport tile maps to the whole-map tile with the same name and position.
-  // Duplicates (two "right up" tiles) are paired in layer order.
-  const stubs = new Map<string, FigmaNode>()
-  const tileKey = (n: FigmaNode, parent: FigmaNode) => {
-    const b = n.absoluteBoundingBox!
-    const o = parent.absoluteBoundingBox!
-    return `${n.name}|${Math.round(b.x - o.x)}|${Math.round(b.y - o.y)}`
+  const dedupe: Dedupe = {
+    components: new Map(
+      (mapNode.children ?? []).filter((c) => c.type === 'COMPONENT').map((c) => [c.id, c]),
+    ),
+    tiles: new Map(),
   }
-  for (const v of viewports) {
-    const used = new Map<string, number>()
-    for (const t of viewportTiles(v, mapNode)) {
-      const key = tileKey(t, v)
-      const twins = (mapNode.children ?? []).filter(
-        (m) => m.absoluteBoundingBox && tileKey(m, mapNode) === key,
-      )
-      const i = used.get(key) ?? 0
-      used.set(key, i + 1)
-      if (twins.length) stubs.set(t.id, twins[Math.min(i, twins.length - 1)])
-    }
-  }
+  // Humans tiles first, then the hogweed map's own tiles, then what its inner frames hold.
+  registerTiles(mapNode.children ?? [], dedupe)
+  registerTiles(hogweedNode.children ?? [], dedupe)
+  for (const c of hogweedNode.children ?? []) registerTiles(c.children ?? [], dedupe)
   const nodeFiles = new Map<string, string>()
   const manifestFrames: Manifest['frames'] = []
   for (const { ref, node } of frames) {
-    const json = JSON.stringify(prune(node, stubs), null, 1) + '\n'
+    const json = JSON.stringify(prune(node, dedupe), null, 1) + '\n'
     nodeFiles.set(ref.slug + '.json', json)
     const b = node.absoluteBoundingBox!
     manifestFrames.push({
@@ -425,7 +458,7 @@ async function main(): Promise<void> {
     })
   }
 
-  // 4. Patches.
+  // 4. Patches and place labels.
   const kindColors: Record<string, PatchKind> = {}
   for (const [token, ref] of Object.entries(config.tokens.colors)) {
     const m = /^patch-(white|beige|mint|lavender)$/.exec(token)
@@ -439,76 +472,103 @@ async function main(): Promise<void> {
   const scan = scanMap(mapNode, kindColors)
   const prevGeometry = readJson<{ patches: PatchGeometry[] }>(OUT.geometry)
   const prevPatches = prevGeometry?.patches ?? []
-  // Labels drawn on the design viewports; the same label may appear in several of them.
-  const labels: MapLabel[] = []
-  for (const v of config.map.labelViewports.map((id) => index.get(id)!)) {
-    for (const l of readDesignLabels(v, mapNode)) {
-      if (
-        !labels.some((o) => o.text === l.text && Math.abs(o.x - l.x) < 2 && Math.abs(o.y - l.y) < 2)
-      )
-        labels.push(l)
+  const pins = pinsFromLabels(scan.labels, scan.patches)
+  const ids = assignIds(scan.patches, prevPatches, pins)
+  const patches = ids.patches
+  warnings.push(...ids.warnings)
+
+  // 5. Humans base layer: the whole map without patches, info boxes, labels and unseen tiles.
+  const humansSkip = new Set([
+    ...scan.patches.map((p) => p.figmaId),
+    ...scan.infoBoxIds,
+    ...scan.labels.map((l) => l.figmaId),
+    ...scan.skippedTiles.map((t) => t.id),
+  ])
+  const base = optimizeSvg(
+    drawSvg(mapNode, { text: 'error', skip: (n) => humansSkip.has(n.id) }).svg,
+  )
+
+  // 6. Hogweed base layer: designer tiles where they exist, generated ones elsewhere.
+  const designed = designedTiles(hogweedNode)
+  const hogweedSkip = new Set(humansSkip)
+  const designedReport: string[] = []
+  for (const d of designed) {
+    const origin = d.node.absoluteBoundingBox!
+    for (const id of designedTileStrip(d.node, origin)) hogweedSkip.add(id)
+    // The React patch layer draws the humans map's patches in both views: check they match.
+    const drawn: { x: number; y: number; d: number }[] = []
+    const visit = (n: FigmaNode) => {
+      if (n.visible === false) return
+      if (ringDot(n)) {
+        const b = n.absoluteBoundingBox!
+        drawn.push({
+          x: d.x + b.x - origin.x + b.width / 2,
+          y: d.y + b.y - origin.y + b.height / 2,
+          d: b.width,
+        })
+        return
+      }
+      for (const c of n.children ?? []) visit(c)
     }
+    visit(d.node)
+    const inSector = patches.filter(
+      (p) =>
+        p.status === 'active' && p.x >= d.x && p.x < d.x + 1920 && p.y >= d.y && p.y < d.y + 960,
+    )
+    const same = (a: { x: number; y: number; d: number }, b: { x: number; y: number; d: number }) =>
+      Math.abs(a.x - b.x) <= 4 && Math.abs(a.y - b.y) <= 4 && Math.abs(a.d - b.d) <= 4
+    const onlyHogweed = drawn.filter((a) => !inSector.some((p) => same(a, p)))
+    const onlyHumans = inSector.filter((p) => !drawn.some((a) => same(a, p)))
+    designedReport.push(
+      `${d.node.id} at (${d.x}, ${d.y}): ${d.dots} soil dots, ${drawn.length} patches` +
+        (onlyHumans.length
+          ? `; not in it but on the humans map: ${onlyHumans.map((p) => p.id).join(', ')}`
+          : '') +
+        (onlyHogweed.length
+          ? `; only in it: ${onlyHogweed.map((p) => `(${Math.round(p.x)}, ${Math.round(p.y)})`).join(', ')}`
+          : ''),
+    )
   }
-  const pins = pinsFromLabels(labels, scan.patches)
-  const { patches, warnings } = assignIds(
-    scan.patches,
-    new Map(prevPatches.map((p) => [p.figmaId, p.id])),
-    pins,
+  const hogweed = hogweedMap(mapNode, scan.tiles, designed)
+  const hogweedSvg = optimizeSvg(
+    drawSvg(hogweed.root, { text: 'error', skip: (n) => hogweedSkip.has(n.id) }).svg,
   )
 
-  // 5. Renders: SVG (map, icons, illustrations) and JPG screenshots, one call each.
-  const svgIds = [
-    config.map.id,
-    ...config.icons.map((a) => a.id),
-    ...config.illustrations.map((a) => a.id),
-  ]
-  const svgs = await render(
-    env.token,
-    fileKey,
-    revision,
-    svgIds,
-    'svg',
-    'svg_include_node_id=true&svg_outline_text=true&svg_simplify_stroke=true',
-  )
-  // No screenshot of the whole map: base.svg plus the patch data already show it.
-  const shotFrames = frames.filter((f) => f.ref.id !== config.map.id)
-  const screenIds = shotFrames.map((f) => f.ref.id)
-  const screens = await render(env.token, fileKey, revision, screenIds, 'jpg', 'scale=1')
-
-  const map = processMapSvg(svgs.get(config.map.id)!.toString('utf8'), {
-    remove: [
-      ...scan.patches.map((p) => p.figmaId),
-      ...scan.infoBoxIds,
-      // Tiles outside the frame are already clipped out of Figma's render.
-      ...scan.skippedTiles.filter((t) => !t.reason.startsWith('outside')).map((t) => t.id),
-    ],
-  })
-  const iconFiles = new Map<string, string>()
-  for (const a of config.icons)
-    iconFiles.set(
-      a.name + '.svg',
-      cleanAssetSvg(svgs.get(a.id)!.toString('utf8'), { currentColor: true }),
-    )
+  // 7. Illustrations and strip signs, drawn from the file. A node that no longer exists keeps
+  //    its committed file, so the pages built from it keep working.
   const illustrationFiles = new Map<string, string>()
-  for (const a of config.illustrations)
-    illustrationFiles.set(
-      a.name + '.svg',
-      cleanAssetSvg(svgs.get(a.id)!.toString('utf8'), { currentColor: false }),
-    )
-  const screenFiles = new Map<string, Buffer>()
-  for (const f of shotFrames) screenFiles.set(f.ref.slug + '.jpg', screens.get(f.ref.id)!)
+  const assets: Record<string, string> = {
+    'map/base.svg': hash(base.svg),
+    'map/hogweed.svg': hash(hogweedSvg.svg),
+  }
+  const keptIllustrations: string[] = []
+  for (const a of config.illustrations) {
+    const node = index.get(a.id)
+    const path = join(OUT.illustrations, a.name + '.svg')
+    let svg: string
+    if (node) {
+      svg = optimizeSvg(drawSvg(node, { text: 'svg' }).svg).svg
+    } else if (existsSync(path)) {
+      svg = readFileSync(path, 'utf8')
+      keptIllustrations.push(a.name)
+    } else {
+      throw new Error(`Illustration ${a.name}: node ${a.id} is gone and no committed file exists`)
+    }
+    illustrationFiles.set(a.name + '.svg', svg)
+    assets['illustrations/' + a.name + '.svg'] = hash(svg)
+  }
 
-  // 6. Tokens and inventories.
+  // 8. Screenshots (optional).
+  const shotFrames = config.pages
+  const shots = await screenshots(env.token, fileKey, revision, shotFrames)
+
+  // 9. Tokens and inventories.
   const pageNodes = config.pages.map((p) => index.get(p.id)!)
   const tokens = buildTokens(config.tokens, index, file)
-  const textStyles = textStyleInventory([...pageNodes, index.get(config.legend.id)!])
-  const colors = colorInventory([
-    ...pageNodes,
-    index.get(config.map.id)!,
-    index.get(config.legend.id)!,
-  ])
+  const textStyles = textStyleInventory(pageNodes)
+  const colors = colorInventory([...pageNodes, mapNode, hogweedNode])
 
-  // 7. Write everything.
+  // 10. Write everything.
   const geometry = {
     $comment:
       'Generated by scripts/figma-export.ts. Do not edit: hand-written patch content goes in patches.content.json.',
@@ -528,15 +588,12 @@ async function main(): Promise<void> {
       height: Math.round(t.node.absoluteBoundingBox!.height),
     })),
     patches,
-    // Place labels drawn in the map page design. patchId marks a label that names a patch.
-    labels: labels.map(({ pinsPatch, ...l }) => ({
+    // Place labels on the map. patchId marks a label that names a patch ("p5").
+    labels: scan.labels.map(({ pinsPatch, ...l }) => ({
       ...l,
       ...(pinsPatch ? { patchId: patches.find((p) => p.figmaId === pinsPatch)?.id } : {}),
     })),
   }
-  const assets: Record<string, string> = { 'map/base.svg': hash(map.svg) }
-  for (const [n, d] of iconFiles) assets['icons/' + n] = hash(d)
-  for (const [n, d] of illustrationFiles) assets['illustrations/' + n] = hash(d)
   const manifest: Manifest = {
     fileKey,
     fileName: file.name,
@@ -551,29 +608,56 @@ async function main(): Promise<void> {
   const summary = summarize(prevManifest, manifest, prevPatches, patches)
 
   writeFolder(OUT.nodes, nodeFiles)
-  writeFolder(OUT.screens, screenFiles)
-  writeFolder(OUT.icons, iconFiles)
+  if (typeof shots !== 'string') writeFolder(OUT.screens, shots)
   writeFolder(OUT.illustrations, illustrationFiles)
-  writeFile(OUT.baseSvg, map.svg)
+  writeFile(OUT.baseSvg, base.svg)
+  writeFile(OUT.hogweedSvg, hogweedSvg.svg)
   writeFile(OUT.geometry, JSON.stringify(geometry, null, 2) + '\n')
   writeFile(OUT.tokens, tokens)
   writeFile(OUT.textStyles, JSON.stringify(textStyles, null, 2) + '\n')
   writeFile(OUT.colors, JSON.stringify(colors, null, 2) + '\n')
   writeFile(OUT.manifest, JSON.stringify(manifest, null, 2) + '\n')
 
-  // 8. Report.
+  // 11. Report.
   console.log('')
   for (const line of summary) console.log(line)
   const counts = { active: 0, cleaned: 0 } as Record<string, number>
   for (const p of patches) counts[p.status]++
+  const c = ids.counts
   console.log(
-    `Map: ${scan.tiles.length} sectors, ${patches.length} patches (${counts.active} active, ${counts.cleaned} cleaned), base.svg ${(map.svg.length / 1024).toFixed(0)} KB, ${map.elements} elements`,
+    `Map: ${scan.tiles.length} sectors, ${patches.length} patches (${counts.active} active, ${counts.cleaned} cleaned), ` +
+      `${scan.labels.length} place labels, base.svg ${(base.svg.length / 1024).toFixed(0)} KB, ${base.elements} elements`,
+  )
+  console.log(
+    `  Patch ids: ${c.node} kept by node id, ${c.position} kept by position, ${c.new} new` +
+      (c.name || c.label ? `, ${c.name} from layer names, ${c.label} from map labels` : ''),
   )
   for (const t of scan.skippedTiles) console.log(`  skipped tile ${t.name} (${t.id}): ${t.reason}`)
-  if (map.notFound.length)
-    console.log(
-      `  ! ${map.notFound.length} ids to strip were not found in the SVG: ${map.notFound.slice(0, 10).join(', ')}`,
+  console.log(
+    `Hogweed map: hogweed.svg ${(hogweedSvg.svg.length / 1024).toFixed(0)} KB, ${hogweedSvg.elements} elements`,
+  )
+  for (const s of hogweed.sectors) {
+    if (s.source === 'designer') {
+      console.log(`  ${s.sector}: drawn by the designer`)
+    } else {
+      const k = s.census!.counts
+      const n = (kind: SymbolKind) => k[kind] ?? 0
+      console.log(
+        `  ${s.sector}: generated (${n('facility')} facilities -> obstruction squares, ` +
+          `${n('biomass or water')} biomass/water areas, ${n('agricultural area')} agricultural areas left empty, ` +
+          `${n('infertile patch')} infertile -> dried; removed ${n('cleaned patch')} cleaned patches, ` +
+          `${n('biodiversity recovery') + n('biodiversity loss')} biodiversity signs, ${n('observation spot')} observation spots, ` +
+          `${n('hogweed path')} paths, ${n('place label')} labels)`,
+      )
+    }
+  }
+  for (const line of designedReport) console.log(`  designer tile ${line}`)
+  if (keptIllustrations.length)
+    warnings.push(
+      `${keptIllustrations.length} illustrations kept as committed: their nodes are gone from Figma (${keptIllustrations.join(', ')})`,
     )
+  if (typeof shots === 'string')
+    warnings.push(`page screenshots not updated (${shots}); the committed ones were kept`)
   for (const w of warnings) console.log(`  ! ${w}`)
   if (unlistedTopLevel.length) {
     console.log(
@@ -581,10 +665,10 @@ async function main(): Promise<void> {
     )
     for (const u of unlistedTopLevel) console.log(`  ${u.id}  ${u.type}  "${u.name}"`)
   }
-  const content = readJson<Record<string, unknown>>('src/data/patches.content.json')
-  if (content) {
-    const ids = new Set(patches.map((p) => p.id))
-    const orphans = Object.keys(content).filter((k) => !k.startsWith('$') && !ids.has(k))
+  const contentFile = readJson<Record<string, unknown>>('src/data/patches.content.json')
+  if (contentFile) {
+    const all = new Set(patches.map((p) => p.id))
+    const orphans = Object.keys(contentFile).filter((k) => !k.startsWith('$') && !all.has(k))
     if (orphans.length)
       console.log(
         `  ! patches.content.json has content for patches that no longer exist: ${orphans.join(', ')}`,

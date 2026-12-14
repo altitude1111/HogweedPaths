@@ -9,23 +9,83 @@
     "textCase": "UPPER",
     "align": "CENTER",
     "color": "#ffffff",
-    "count": 38,
+    "count": 60,
     "samples": [
       {
-        "id": "214:20338",
-        "text": "ar.no 6"
+        "id": "229:54979",
+        "text": "a.no 1"
       },
       {
-        "id": "214:20339",
-        "text": "ar.no 7"
+        "id": "229:54980",
+        "text": "a.no 9"
       },
       {
-        "id": "214:20340",
-        "text": "ar.no 7"
+        "id": "229:54981",
+        "text": "a.no 13"
       },
       {
-        "id": "214:20341",
-        "text": "ar.no 8"
+        "id": "229:54982",
+        "text": "a.no 5"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 23.4,
+    "textCase": "ORIGINAL",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 54,
+    "samples": [
+      {
+        "id": "214:28472",
+        "text": "Hogweed Patch (P)"
+      },
+      {
+        "id": "294:58709",
+        "text": "Patch for Cleaning (PC)"
+      },
+      {
+        "id": "275:56170",
+        "text": "Dried Patch (DP)"
+      },
+      {
+        "id": "214:28481",
+        "text": "Recovering Patch (RP)"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 21.78,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 37,
+    "samples": [
+      {
+        "id": "214:28283",
+        "text": "Selected zone:"
+      },
+      {
+        "id": "214:28288",
+        "text": "Zone growth:"
+      },
+      {
+        "id": "214:28290",
+        "text": "The Memory from Solar Day 21:"
+      },
+      {
+        "id": "214:28976",
+        "text": "Selected zone:"
       }
     ]
   },
@@ -39,83 +99,23 @@
     "textCase": "UPPER",
     "align": "CENTER",
     "color": "#ffffff",
-    "count": 38,
+    "count": 32,
     "samples": [
       {
-        "id": "214:20284",
-        "text": "p5"
+        "id": "229:54943",
+        "text": "6"
       },
       {
-        "id": "214:20286",
-        "text": "p5"
+        "id": "229:54600",
+        "text": "6"
       },
       {
-        "id": "214:20288",
-        "text": "p5"
+        "id": "I294:73106;294:72964",
+        "text": "oak trees alley"
       },
       {
-        "id": "214:20290",
-        "text": "p5"
-      }
-    ]
-  },
-  {
-    "fontFamily": "Inter Display",
-    "fontWeight": 600,
-    "italic": false,
-    "fontSize": 18,
-    "letterSpacingPx": 0,
-    "lineHeightPx": 21.78,
-    "textCase": "ORIGINAL",
-    "align": "LEFT",
-    "color": "#ffffff",
-    "count": 28,
-    "samples": [
-      {
-        "id": "214:14262",
-        "text": "Selected zone:"
-      },
-      {
-        "id": "214:14264",
-        "text": "Zone growth:"
-      },
-      {
-        "id": "214:14266",
-        "text": "The Memory from Solar Day 21:"
-      },
-      {
-        "id": "124:31141",
-        "text": "Selected zone:"
-      }
-    ]
-  },
-  {
-    "fontFamily": "Inter Display",
-    "fontWeight": 400,
-    "italic": false,
-    "fontSize": 18,
-    "letterSpacingPx": 0,
-    "lineHeightPx": 21.78,
-    "textCase": "ORIGINAL",
-    "align": "LEFT",
-    "color": "#ffffff",
-    "count": 18,
-    "samples": [
-      {
-        "id": "214:14256",
-        "text": "We used to count the taller stems on our way to th"
-      },
-      {
-        "id": "214:14263",
-        "text": "Ruropolis S18, Zone M34 Open the path map →"
-      },
-      {
-        "id": "124:31140",
-        "text": "We used to count the taller stems on our way to th"
-      },
-      {
-        "id": "124:31142",
-        "text": "Ruropolis S18, Zone M34 Open the path map →"
+        "id": "I294:73106;294:72966",
+        "text": "spc-a2"
       }
     ]
   },
@@ -129,22 +129,22 @@
     "textCase": "UPPER",
     "align": "RIGHT",
     "color": "#ffffff",
-    "count": 16,
+    "count": 24,
     "samples": [
       {
-        "id": "128:31373",
+        "id": "229:54996",
         "text": "design of social innovation. cyprus"
       },
       {
-        "id": "128:31374",
+        "id": "229:54997",
         "text": "series of speculative projects about feral species"
       },
       {
-        "id": "132:33799",
+        "id": "229:54898",
         "text": "design of social innovation. cyprus"
       },
       {
-        "id": "132:33800",
+        "id": "229:54899",
         "text": "series of speculative projects about feral species"
       }
     ]
@@ -159,23 +159,23 @@
     "textCase": "UPPER",
     "align": "CENTER",
     "color": "#ffffff",
-    "count": 15,
+    "count": 23,
     "samples": [
       {
-        "id": "214:15287",
+        "id": "214:28279",
         "text": "hogweed signs"
       },
       {
-        "id": "214:15315",
-        "text": "humans signs"
-      },
-      {
-        "id": "214:14610",
+        "id": "214:28446",
         "text": "artifacts"
       },
       {
-        "id": "214:14611",
+        "id": "214:28447",
         "text": "map of paths"
+      },
+      {
+        "id": "214:28448",
+        "text": "zone status"
       }
     ]
   },
@@ -183,59 +183,29 @@
     "fontFamily": "Inter Display",
     "fontWeight": 400,
     "italic": false,
-    "fontSize": 24,
+    "fontSize": 18,
     "letterSpacingPx": 0,
-    "lineHeightPx": 31.2,
-    "textCase": "ORIGINAL",
-    "align": "CENTER",
-    "color": "#ffffff",
-    "count": 14,
-    "samples": [
-      {
-        "id": "214:15345",
-        "text": "Supply Production Centre (SPC)"
-      },
-      {
-        "id": "214:15342",
-        "text": "Community Living Facilities (CLF)"
-      },
-      {
-        "id": "214:19038",
-        "text": "Community Living Facilities (CLF)"
-      },
-      {
-        "id": "214:15282",
-        "text": "Hogweed Patch (P)"
-      }
-    ]
-  },
-  {
-    "fontFamily": "Inter Display",
-    "fontWeight": 500,
-    "italic": false,
-    "fontSize": 14,
-    "letterSpacingPx": 0,
-    "lineHeightPx": 16.94,
+    "lineHeightPx": 21.78,
     "textCase": "ORIGINAL",
     "align": "LEFT",
     "color": "#ffffff",
-    "count": 14,
+    "count": 12,
     "samples": [
       {
-        "id": "96:6625",
-        "text": "Ruropolis C21, Zone M34 Patch M34 – D Zoom 2X"
+        "id": "214:28276",
+        "text": "We used to count the taller stems on our way to th"
       },
       {
-        "id": "95:4467",
-        "text": "Ruropolis C21, Zone M34 Patch M34 – B Zoom 2X"
+        "id": "214:28970",
+        "text": "We used to count the taller stems on our way to th"
       },
       {
-        "id": "96:6345",
-        "text": "Ruropolis C21, Zone M34 Patch M34 – E Zoom 2X"
+        "id": "124:31140",
+        "text": "We used to count the taller stems on our way to th"
       },
       {
-        "id": "96:5951",
-        "text": "Ruropolis C21, Zone M34 Patch M34 – C Zoom 2X"
+        "id": "132:33672",
+        "text": "We used to count the taller stems on our way to th"
       }
     ]
   },
@@ -249,10 +219,14 @@
     "textCase": "ORIGINAL",
     "align": "LEFT",
     "color": "#ffffff",
-    "count": 9,
+    "count": 12,
     "samples": [
       {
-        "id": "214:14265",
+        "id": "214:28289",
+        "text": "↑ 567 m² correspond to the expected seasonal range"
+      },
+      {
+        "id": "214:28982",
         "text": "↑ 567 m² correspond to the expected seasonal range"
       },
       {
@@ -262,40 +236,6 @@
       {
         "id": "132:33676",
         "text": "↑ 567 m² correspond to the expected seasonal range"
-      },
-      {
-        "id": "111:10307",
-        "text": "↑ 567 m² correspond to the expected seasonal range"
-      }
-    ]
-  },
-  {
-    "fontFamily": "Inter Display",
-    "fontWeight": 600,
-    "italic": false,
-    "fontSize": 18,
-    "letterSpacingPx": 0,
-    "lineHeightPx": 21.78,
-    "textCase": "ORIGINAL",
-    "align": "RIGHT",
-    "color": "#ffffff",
-    "count": 9,
-    "samples": [
-      {
-        "id": "214:14270",
-        "text": "Since the last recorded visit"
-      },
-      {
-        "id": "124:31147",
-        "text": "Since the last recorded visit"
-      },
-      {
-        "id": "132:33679",
-        "text": "Since the last recorded visit"
-      },
-      {
-        "id": "111:10310",
-        "text": "Since the last recorded visit"
       }
     ]
   },
@@ -309,8 +249,16 @@
     "textCase": "UPPER",
     "align": "RIGHT",
     "color": "#47b274",
-    "count": 8,
+    "count": 12,
     "samples": [
+      {
+        "id": "214:28291",
+        "text": "887:56"
+      },
+      {
+        "id": "214:28984",
+        "text": "887:56"
+      },
       {
         "id": "124:31146",
         "text": "887:56"
@@ -318,14 +266,66 @@
       {
         "id": "132:33678",
         "text": "887:56"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 21.78,
+    "textCase": "ORIGINAL",
+    "align": "RIGHT",
+    "color": "#ffffff",
+    "count": 12,
+    "samples": [
+      {
+        "id": "214:28292",
+        "text": "Since the last recorded visit"
       },
       {
-        "id": "111:10309",
-        "text": "887:56"
+        "id": "214:28985",
+        "text": "Since the last recorded visit"
       },
       {
-        "id": "120:24335",
-        "text": "887:56"
+        "id": "124:31147",
+        "text": "Since the last recorded visit"
+      },
+      {
+        "id": "132:33679",
+        "text": "Since the last recorded visit"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
+    "italic": false,
+    "fontSize": 18,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 21.78,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#47b274",
+    "count": 12,
+    "samples": [
+      {
+        "id": "214:28952",
+        "text": "Ruropolis C21, Zone M34 Open the path map →"
+      },
+      {
+        "id": "214:29640",
+        "text": "Ruropolis C21, Zone M34 Open the path map →"
+      },
+      {
+        "id": "214:24158",
+        "text": "Ruropolis C21, Zone M34 Open the path map →"
+      },
+      {
+        "id": "214:24160",
+        "text": "Ruropolis C21, Zone M34 Open the path map →"
       }
     ]
   },
@@ -339,8 +339,16 @@
     "textCase": "UPPER",
     "align": "LEFT",
     "color": "#ffffff",
-    "count": 8,
+    "count": 11,
     "samples": [
+      {
+        "id": "229:54995",
+        "text": "©hogweed paths"
+      },
+      {
+        "id": "229:54897",
+        "text": "©hogweed paths"
+      },
       {
         "id": "128:31372",
         "text": "©hogweed paths"
@@ -348,14 +356,66 @@
       {
         "id": "132:33798",
         "text": "©hogweed paths"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 20,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 24.2,
+    "textCase": "ORIGINAL",
+    "align": "JUSTIFIED",
+    "color": "#ffffff",
+    "count": 6,
+    "samples": [
+      {
+        "id": "214:28295",
+        "text": "[3]Sometimes we can hear their voices, hear how th"
       },
       {
-        "id": "128:31358",
-        "text": "©hogweed paths"
+        "id": "214:28296",
+        "text": "upset the balance, and we cleaned the patch. And w"
       },
       {
-        "id": "128:31380",
-        "text": "©hogweed paths"
+        "id": "214:28988",
+        "text": "[3]Sometimes we can hear their voices, hear how th"
+      },
+      {
+        "id": "214:28989",
+        "text": "upset the balance, and we cleaned the patch. And w"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 400,
+    "italic": false,
+    "fontSize": 32,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 41.6,
+    "textCase": "ORIGINAL",
+    "align": "CENTER",
+    "color": "#ffffff",
+    "count": 6,
+    "samples": [
+      {
+        "id": "275:57258",
+        "text": "Hogweed Patch"
+      },
+      {
+        "id": "275:57351",
+        "text": "Ecology"
+      },
+      {
+        "id": "275:57276",
+        "text": "Human Facilities"
+      },
+      {
+        "id": "275:58426",
+        "text": "Hogweed Patch"
       }
     ]
   },
@@ -420,6 +480,36 @@
     ]
   },
   {
+    "fontFamily": "Inter Display",
+    "fontWeight": 500,
+    "italic": false,
+    "fontSize": 14,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 16.94,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 6,
+    "samples": [
+      {
+        "id": "214:29753",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – D Zoom 2X"
+      },
+      {
+        "id": "214:30110",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – B Zoom 2X"
+      },
+      {
+        "id": "214:30710",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – E Zoom 2X"
+      },
+      {
+        "id": "214:31588",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – C Zoom 2X"
+      }
+    ]
+  },
+  {
     "fontFamily": "Constrictor Var TRIAL",
     "fontWeight": 300,
     "italic": false,
@@ -432,11 +522,11 @@
     "count": 4,
     "samples": [
       {
-        "id": "214:14259",
+        "id": "214:28277",
         "text": "hogweed paths"
       },
       {
-        "id": "214:20292",
+        "id": "214:28971",
         "text": "hogweed paths"
       },
       {
@@ -451,31 +541,61 @@
   },
   {
     "fontFamily": "Inter Display",
-    "fontWeight": 400,
+    "fontWeight": 100,
     "italic": false,
-    "fontSize": 20,
-    "letterSpacingPx": 0,
-    "lineHeightPx": 24.2,
-    "textCase": "ORIGINAL",
-    "align": "JUSTIFIED",
+    "fontSize": 150,
+    "letterSpacingPx": 4.5,
+    "lineHeightPx": 181.49,
+    "textCase": "UPPER",
+    "align": "CENTER",
     "color": "#ffffff",
     "count": 4,
     "samples": [
       {
-        "id": "214:14277",
-        "text": "[3]Sometimes we can hear their voices, hear how th"
+        "id": "294:62566",
+        "text": "8"
       },
       {
-        "id": "214:14278",
-        "text": "upset the balance, and we cleaned the patch. And w"
+        "id": "294:62454",
+        "text": "8"
       },
       {
-        "id": "132:33794",
-        "text": "E1. Introduction"
+        "id": "294:62599",
+        "text": "8"
       },
       {
-        "id": "132:33796",
-        "text": "Heracleum sosnowskyi is native to the Eastern and "
+        "id": "294:62629",
+        "text": "8"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 75.11,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 4,
+    "samples": [
+      {
+        "id": "214:20989",
+        "text": "map of paths"
+      },
+      {
+        "id": "111:10303",
+        "text": "map of paths"
+      },
+      {
+        "id": "124:29984",
+        "text": "map of paths"
+      },
+      {
+        "id": "214:29648",
+        "text": "map of paths"
       }
     ]
   },
@@ -488,7 +608,7 @@
     "lineHeightPx": 19.2,
     "textCase": "ORIGINAL",
     "align": "LEFT",
-    "color": "#47b274",
+    "color": "#ffffff",
     "count": 4,
     "samples": [
       {
@@ -506,6 +626,58 @@
       {
         "id": "124:27744",
         "text": "Start following"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Constrictor Var TRIAL",
+    "fontWeight": 300,
+    "italic": false,
+    "fontSize": 129.49,
+    "letterSpacingPx": 132.08,
+    "lineHeightPx": 155.39,
+    "textCase": "UPPER",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 3,
+    "samples": [
+      {
+        "id": "229:54904",
+        "text": "artifacts"
+      },
+      {
+        "id": "214:29404",
+        "text": "artifacts"
+      },
+      {
+        "id": "132:34714",
+        "text": "artifacts"
+      }
+    ]
+  },
+  {
+    "fontFamily": "Inter Display",
+    "fontWeight": 500,
+    "italic": false,
+    "fontSize": 12,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 14.52,
+    "textCase": "ORIGINAL",
+    "align": "LEFT",
+    "color": "#ffffff",
+    "count": 3,
+    "samples": [
+      {
+        "id": "I294:73106;294:73023",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – A Zoom 2X"
+      },
+      {
+        "id": "I294:73674;294:73023",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – A Zoom 2X"
+      },
+      {
+        "id": "I294:74242;294:73023",
+        "text": "Ruropolis C21, Zone M34 Patch M34 – A Zoom 2X"
       }
     ]
   },
@@ -536,46 +708,24 @@
     ]
   },
   {
-    "fontFamily": "Constrictor Var TRIAL",
-    "fontWeight": 300,
+    "fontFamily": "Inter Display",
+    "fontWeight": 600,
     "italic": false,
-    "fontSize": 129.49,
-    "letterSpacingPx": 132.08,
-    "lineHeightPx": 155.39,
-    "textCase": "UPPER",
+    "fontSize": 14,
+    "letterSpacingPx": 0,
+    "lineHeightPx": 16.94,
+    "textCase": "ORIGINAL",
     "align": "LEFT",
     "color": "#ffffff",
     "count": 2,
     "samples": [
       {
-        "id": "214:18981",
-        "text": "artifacts"
+        "id": "214:28297",
+        "text": "From Mothers' stories One of us wrote the four rea"
       },
       {
-        "id": "132:34714",
-        "text": "artifacts"
-      }
-    ]
-  },
-  {
-    "fontFamily": "Constrictor Var TRIAL",
-    "fontWeight": 300,
-    "italic": false,
-    "fontSize": 129.49,
-    "letterSpacingPx": 75.11,
-    "lineHeightPx": 155.39,
-    "textCase": "UPPER",
-    "align": "LEFT",
-    "color": "#ffffff",
-    "count": 2,
-    "samples": [
-      {
-        "id": "111:10303",
-        "text": "map of paths"
-      },
-      {
-        "id": "124:29984",
-        "text": "map of paths"
+        "id": "214:28990",
+        "text": "From Mothers' stories One of us wrote the four rea"
       }
     ]
   },
@@ -605,17 +755,17 @@
     "fontFamily": "Inter Display",
     "fontWeight": 400,
     "italic": false,
-    "fontSize": 40,
-    "letterSpacingPx": 1.2,
-    "lineHeightPx": 48.4,
-    "textCase": "UPPER",
-    "align": "RIGHT",
+    "fontSize": 44,
+    "letterSpacingPx": -0.44,
+    "lineHeightPx": 44,
+    "textCase": "ORIGINAL",
+    "align": "JUSTIFIED",
     "color": "#3d9964",
     "count": 1,
     "samples": [
       {
-        "id": "214:14269",
-        "text": "887:56"
+        "id": "214:28294",
+        "text": "[1]Every circle reminds us of a hogweed patch we c"
       }
     ]
   },
@@ -627,49 +777,13 @@
     "letterSpacingPx": -0.44,
     "lineHeightPx": 44,
     "textCase": "ORIGINAL",
-    "align": "LEFT",
-    "color": "#3d9964",
+    "align": "JUSTIFIED",
+    "color": "#47b274",
     "count": 1,
     "samples": [
       {
-        "id": "214:14276",
+        "id": "214:28987",
         "text": "[1]Every circle reminds us of a hogweed patch we c"
-      }
-    ]
-  },
-  {
-    "fontFamily": "Inter Display",
-    "fontWeight": 600,
-    "italic": false,
-    "fontSize": 14,
-    "letterSpacingPx": 0,
-    "lineHeightPx": 16.94,
-    "textCase": "ORIGINAL",
-    "align": "LEFT",
-    "color": "#ffffff",
-    "count": 1,
-    "samples": [
-      {
-        "id": "214:14279",
-        "text": "From Mothers' stories One of us wrote the four rea"
-      }
-    ]
-  },
-  {
-    "fontFamily": "Inter Display",
-    "fontWeight": 400,
-    "italic": false,
-    "fontSize": 24,
-    "letterSpacingPx": 0,
-    "lineHeightPx": 29.04,
-    "textCase": "ORIGINAL",
-    "align": "CENTER",
-    "color": "#ffffff",
-    "count": 1,
-    "samples": [
-      {
-        "id": "214:19008",
-        "text": "Hogweed Path (HP)"
       }
     ]
   },

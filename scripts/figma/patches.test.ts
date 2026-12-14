@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest'
 import {
   assignIds,
   type FoundPatch,
+  type PatchGeometry,
   pinsFromLabels,
-  readDesignLabels,
+  readInfoBoxes,
+  readLabels,
   scanMap,
+  sectorAt,
   sizeClass,
 } from './patches.ts'
 import type { FigmaNode, Paint } from './types.ts'
@@ -126,6 +129,17 @@ describe('scanMap', () => {
     expect(scan.infoBoxIds).toHaveLength(1)
   })
 
+  it('names sectors by position, whatever their info box says', () => {
+    const m = map([
+      tile('left', OX, OY, [infoBox(OX, OY + 800, 'M34 – A')]),
+      tile('right', OX + 1920, OY, [infoBox(OX + 1920, OY + 800, 'M34 – A')]),
+    ])
+    expect(scanMap(m, kinds).tiles.map((t) => t.sector)).toEqual(['M34 – A', 'M34 – B'])
+    expect(sectorAt({ x: 3840, y: 960, width: 1920, height: 960 }, 'Ruropolis C21, Zone M34')).toBe(
+      'M34 – F',
+    )
+  })
+
   it('skips tiles that are hidden, outside the frame, or under an opaque later tile', () => {
     const covered = tile('right', OX + 1920, OY, [ring(OX + 2000, OY + 100, 40)])
     const cover = tile('right', OX + 1920, OY, [ring(OX + 2100, OY + 100, 40)])
@@ -138,6 +152,23 @@ describe('scanMap', () => {
       'outside the map frame',
     ])
     expect(scan.patches.map((p) => p.x)).toEqual([2120])
+  })
+})
+
+describe('readInfoBoxes', () => {
+  it('takes the box-sized group around the text, not a grid group the box sits in', () => {
+    const box = infoBox(OX, OY + 800, 'M34 – B')
+    const zoom = node('GROUP', OX, OY + 800, 480, 120, { name: 'zoom', children: [box] })
+    const grid = node('GROUP', OX, OY, 1920, 1000, {
+      name: 'grid h',
+      children: [node('VECTOR', OX, OY + 40, 1920, 0), zoom],
+    })
+    const t = tile('left', OX, OY, [grid])
+    expect(readInfoBoxes(t)).toEqual({
+      ids: [zoom.id],
+      zone: 'Ruropolis C21, Zone M34',
+      sector: 'M34 – B',
+    })
   })
 })
 
@@ -157,6 +188,11 @@ function found(
   return { figmaId, layerName, x, y, d: 40, size: '1x', status: 'active', kind: 'white', sector }
 }
 
+/** Patches of a previous export: [figmaId, id] pairs, placed far apart. */
+function prev(...pairs: [string, string, number?, number?][]): PatchGeometry[] {
+  return pairs.map(([figmaId, id, x = 0, y = 0]) => ({ ...found(figmaId, x, y), id }))
+}
+
 describe('assignIds', () => {
   it('numbers new patches in reading order, filling gaps around pinned labels', () => {
     const ps = [
@@ -164,7 +200,7 @@ describe('assignIds', () => {
       found('b', 100, 100),
       found('c', 100, 50, 'hogweed S', 'M34 – B'),
     ]
-    const { patches } = assignIds(ps, new Map(), new Map([['a', 'P2']]))
+    const { patches } = assignIds(ps, [], new Map([['a', 'P2']]))
     expect(patches.map((p) => [p.id, p.figmaId])).toEqual([
       ['P1', 'b'],
       ['P2', 'a'],
@@ -173,10 +209,7 @@ describe('assignIds', () => {
   })
 
   it('keeps previous labels, and never reuses the label of a removed patch', () => {
-    const previous = new Map([
-      ['a', 'P1'],
-      ['gone', 'P2'],
-    ])
+    const previous = prev(['a', 'P1', 0, 0], ['gone', 'P2', 500, 500])
     const { patches } = assignIds([found('a', 0, 0), found('new', 10, 10)], previous, new Map())
     expect(patches.map((p) => [p.id, p.figmaId])).toEqual([
       ['P1', 'a'],
@@ -185,10 +218,7 @@ describe('assignIds', () => {
   })
 
   it('prefers a "P7" layer name, then a design label, then the previous label', () => {
-    const previous = new Map([
-      ['a', 'P1'],
-      ['b', 'P2'],
-    ])
+    const previous = prev(['a', 'P1', 0, 0], ['b', 'P2', 10, 10])
     const pins = new Map([['b', 'P9']])
     const { patches, warnings } = assignIds(
       [found('a', 0, 0, 'P7'), found('b', 10, 10)],
@@ -205,33 +235,69 @@ describe('assignIds', () => {
   it('warns when two patches claim the same label', () => {
     const { patches, warnings } = assignIds(
       [found('a', 0, 0, 'P4'), found('b', 10, 10, 'P4')],
-      new Map(),
+      [],
       new Map(),
     )
     expect(patches.map((p) => p.id).sort()).toEqual(['P1', 'P4'])
     expect(warnings).toHaveLength(1)
   })
+
+  it('gives a rebuilt patch (new node id) the id of the previous patch at the same place', () => {
+    // P5 was node 96:9645; the designer rebuilt sector A, so the same patch is now 294:72610.
+    const previous: PatchGeometry[] = [
+      { ...found('96:9645', 560, 720), id: 'P5', d: 80, size: '4x' },
+      { ...found('96:1', 100, 100), id: 'P1' },
+      { ...found('96:2', 300, 300), id: 'P2' },
+    ]
+    const now = [
+      { ...found('294:72610', 561.5, 718), d: 80, size: '4x' as const }, // within 4 units
+      found('294:2', 104.5, 100), // 4.5 units away: too far
+      { ...found('294:3', 300, 300), d: 80, size: '4x' as const }, // same place, other size
+    ]
+    const { patches, counts } = assignIds(now, previous, new Map())
+    // New ids go in reading order, after the reserved P1, P2 and P5.
+    expect(patches.map((p) => [p.figmaId, p.id])).toEqual([
+      ['294:2', 'P3'],
+      ['294:3', 'P4'],
+      ['294:72610', 'P5'],
+    ])
+    expect(counts).toEqual({ name: 0, label: 0, node: 0, position: 1, new: 2 })
+  })
+
+  it('matches by node id before position, so a moved patch keeps its own id', () => {
+    const previous = prev(['a', 'P1', 0, 0], ['b', 'P2', 200, 200])
+    // a moved onto b's old place; b is gone.
+    const { patches, counts } = assignIds([found('a', 200, 200)], previous, new Map())
+    expect(patches.map((p) => [p.figmaId, p.id])).toEqual([['a', 'P1']])
+    expect(counts.node).toBe(1)
+  })
 })
 
-describe('design labels', () => {
-  it('reads tile text in map coordinates and pins "p5" to the nearest patch', () => {
-    // The design viewport sits elsewhere on the canvas but shows the same tile layout.
-    const VX = 9000
-    const VY = 9000
-    const label = node('TEXT', VX + 470, VY + 710, 28, 20, { characters: 'p5' })
-    const place = node('TEXT', VX + 600, VY + 50, 60, 20, { characters: 'spc-a2' })
-    const panelText = node('TEXT', VX + 1600, VY + 50, 100, 20, { characters: 'p6' })
-    const viewport = node('FRAME', VX, VY, 1920, 960, {
-      children: [
-        tile('left', VX, VY, [label, place]),
-        node('FRAME', VX + 1519, VY, 401, 960, { children: [panelText] }),
-      ],
+describe('place labels', () => {
+  /** A label as drawn on the map: a frame in the tile colour holding one text. */
+  function label(x: number, y: number, w: number, text: string, fill: Paint = GREY): FigmaNode {
+    return node('FRAME', x, y, w, 20, {
+      fills: [fill],
+      children: [node('TEXT', x + 6, y + 2.5, w - 12, 15, { characters: text })],
     })
-    const m = map([tile('left', OX, OY, [])])
-    const labels = readDesignLabels(viewport, m)
-    expect(labels.map((l) => [l.text, l.x, l.y])).toEqual([
-      ['p5', 484, 720],
-      ['spc-a2', 630, 60],
+  }
+
+  it('reads label boxes and their text in map coordinates, nested or not, and pins "p5"', () => {
+    const p5 = label(OX + 470, OY + 710, 28, 'p5')
+    const spc = label(OX + 611, OY + 50, 61, 'spc-a2')
+    const alley = label(OX + 95, OY + 112, 130, 'oak trees alley')
+    const nature = node('FRAME', OX, OY, 320, 240, {
+      fills: [GREY],
+      strokes: [WHITE],
+      children: [alley],
+    })
+    const notALabel = label(OX + 900, OY + 50, 61, 'white box', WHITE)
+    const t = tile('left', OX, OY, [p5, spc, nature, notALabel, infoBox(OX, OY + 800, 'M34 – A')])
+    const labels = readLabels(t, { x: OX, y: OY, width: 3840, height: 960 })
+    expect(labels.map((l) => [l.figmaId, l.text, l.x, l.y, l.box])).toEqual([
+      [p5.id, 'p5', 484, 720, { x: 470, y: 710, width: 28, height: 20 }],
+      [spc.id, 'spc-a2', 641.5, 60, { x: 611, y: 50, width: 61, height: 20 }],
+      [alley.id, 'oak trees alley', 160, 122, { x: 95, y: 112, width: 130, height: 20 }],
     ])
     const pins = pinsFromLabels(labels, [found('far', 1500, 100), found('near', 560, 720)])
     expect([...pins]).toEqual([['near', 'P5']])
