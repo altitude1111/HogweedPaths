@@ -1,0 +1,25 @@
+/*
+ * Conditions strip (Figma map frames): four 480 × 480 cells from the map's bottom line to the
+ * footer, outlined by 2 px white lines centred on the cell edges, so the outer edges show 1 px
+ * and the lines between cells 2 px. Each sign is 320 × 320, centred.
+ */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  height: calc(480 * var(--u));
+}
+
+.cell + .cell {
+  border-left: 2px solid var(--color-line);
+}

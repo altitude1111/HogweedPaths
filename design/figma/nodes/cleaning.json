@@ -42,10 +42,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34967",
@@ -105,10 +102,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34968",
@@ -148,90 +142,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
-  },
-  {
-   "id": "132:34969",
-   "name": "Ruropolis S18, Zone M34 Open the path map →",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 13967,
-    "y": 12041,
-    "width": 298,
-    "height": 44
-   },
-   "characters": "Ruropolis S18, Zone M34\nOpen the path map →",
-   "styleOverrideTable": {
-    "73": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-SemiBold",
-     "fontStyle": "SemiBold",
-     "fontWeight": 600,
-     "textDecoration": "UNDERLINE",
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 0.28,
-        "g": 0.7,
-        "b": 0.45,
-        "a": 1
-       }
-      }
-     ]
-    },
-    "76": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-SemiBold",
-     "fontStyle": "SemiBold",
-     "fontWeight": 600,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 0.28,
-        "g": 0.7,
-        "b": 0.45,
-        "a": 1
-       }
-      }
-     ]
-    }
-   },
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Regular",
-    "fontStyle": "Regular",
-    "fontWeight": 400,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34970",
@@ -271,10 +182,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34971",
@@ -348,10 +256,7 @@
     "lineHeightPercentFontSize": 110,
     "lineHeightUnit": "FONT_SIZE_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34972",
@@ -391,10 +296,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34973",
@@ -435,10 +337,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34974",
@@ -478,10 +377,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:34975",
@@ -522,9 +418,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -550,9 +443,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -578,9 +468,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -606,9 +493,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -634,9 +518,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -665,9 +546,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -693,9 +571,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -721,9 +596,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -749,9 +621,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -779,9 +648,6 @@
           "y": 17611.61,
           "width": 475.89,
           "height": 433.58
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         }
        ],
@@ -799,9 +665,6 @@
         "y": 17525,
         "width": 475.89,
         "height": 520.19
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -831,9 +694,6 @@
         "y": 17710,
         "width": 0,
         "height": 40
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -859,18 +719,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -896,18 +748,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -933,18 +777,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       }
      ],
@@ -962,9 +798,6 @@
       "y": 17525,
       "width": 475.89,
       "height": 520.19
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     },
     {
@@ -1001,9 +834,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1029,9 +859,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1057,9 +884,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1085,9 +909,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1113,9 +934,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1144,9 +962,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1172,9 +987,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1200,9 +1012,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1228,9 +1037,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1258,9 +1064,6 @@
           "y": 17611.61,
           "width": 475.89,
           "height": 433.58
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         }
        ],
@@ -1278,9 +1081,6 @@
         "y": 17525,
         "width": 475.89,
         "height": 520.19
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1310,9 +1110,6 @@
         "y": 17710,
         "width": 0,
         "height": 40
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1338,18 +1135,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1375,18 +1164,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1412,18 +1193,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       }
      ],
@@ -1441,9 +1214,6 @@
       "y": 17525,
       "width": 475.89,
       "height": 520.19
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     },
     {
@@ -1480,9 +1250,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1508,9 +1275,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1536,9 +1300,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1564,9 +1325,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1592,9 +1350,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1623,9 +1378,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1651,9 +1403,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1679,9 +1428,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1707,9 +1453,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1737,9 +1480,6 @@
           "y": 17611.61,
           "width": 475.89,
           "height": 433.58
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         }
        ],
@@ -1757,9 +1497,6 @@
         "y": 17525,
         "width": 475.89,
         "height": 520.19
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1789,9 +1526,6 @@
         "y": 17710,
         "width": 0,
         "height": 40
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1817,18 +1551,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1854,18 +1580,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -1891,18 +1609,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       }
      ],
@@ -1920,9 +1630,6 @@
       "y": 17525,
       "width": 475.89,
       "height": 520.19
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     },
     {
@@ -1959,9 +1666,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -1987,9 +1691,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2015,9 +1716,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2043,9 +1741,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2071,9 +1766,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2102,9 +1794,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2130,9 +1819,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2158,9 +1844,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2186,9 +1869,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2216,9 +1896,6 @@
           "y": 17611.61,
           "width": 475.89,
           "height": 433.58
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         }
        ],
@@ -2236,9 +1913,6 @@
         "y": 17525,
         "width": 475.89,
         "height": 520.19
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2268,9 +1942,6 @@
         "y": 17710,
         "width": 0,
         "height": 40
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2296,18 +1967,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2333,18 +1996,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2370,18 +2025,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       }
      ],
@@ -2399,9 +2046,6 @@
       "y": 17525,
       "width": 475.89,
       "height": 520.19
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     },
     {
@@ -2438,9 +2082,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2466,9 +2107,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2494,9 +2132,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2522,9 +2157,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2550,9 +2182,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2581,9 +2210,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2609,9 +2235,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2637,9 +2260,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2665,9 +2285,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2695,9 +2312,6 @@
           "y": 17611.61,
           "width": 475.89,
           "height": 433.39
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         }
        ],
@@ -2715,9 +2329,6 @@
         "y": 17525,
         "width": 475.89,
         "height": 520
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2747,9 +2358,6 @@
         "y": 17954,
         "width": 0,
         "height": 40
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2775,18 +2383,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2812,18 +2412,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -2849,18 +2441,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       }
      ],
@@ -2878,9 +2462,6 @@
       "y": 17525,
       "width": 475.89,
       "height": 520
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     },
     {
@@ -2917,9 +2498,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2945,9 +2523,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -2973,9 +2548,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3001,9 +2573,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3029,9 +2598,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3060,9 +2626,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3088,9 +2651,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3116,9 +2676,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3144,9 +2701,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3174,9 +2728,6 @@
           "y": 17611.61,
           "width": 475.89,
           "height": 433.39
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         }
        ],
@@ -3194,9 +2745,6 @@
         "y": 17525,
         "width": 475.89,
         "height": 520
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3226,9 +2774,6 @@
         "y": 17954,
         "width": 0,
         "height": 40
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3254,18 +2799,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3291,18 +2828,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3328,18 +2857,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       }
      ],
@@ -3357,9 +2878,6 @@
       "y": 17525,
       "width": 475.89,
       "height": 520
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     },
     {
@@ -3396,9 +2914,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3424,9 +2939,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3452,9 +2964,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3480,9 +2989,6 @@
           "y": 17611.63,
           "width": 25.29,
           "height": 26.71
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3508,9 +3014,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3539,9 +3042,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3567,9 +3067,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3595,9 +3092,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3623,9 +3117,6 @@
           "y": 17525,
           "width": 115.42,
           "height": 86.63
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         },
         {
@@ -3653,9 +3144,6 @@
           "y": 17611.61,
           "width": 475.89,
           "height": 433.39
-         },
-         "complexStrokeProperties": {
-          "strokeType": "BASIC"
          }
         }
        ],
@@ -3673,9 +3161,6 @@
         "y": 17525,
         "width": 475.89,
         "height": 520
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3705,9 +3190,6 @@
         "y": 17954,
         "width": 0,
         "height": 40
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3733,18 +3215,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3770,18 +3244,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       },
       {
@@ -3807,18 +3273,10 @@
         "width": 10,
         "height": 10
        },
-       "preserveRatio": true,
-       "targetAspectRatio": {
-        "x": 30,
-        "y": 30
-       },
        "arcData": {
         "startingAngle": 0,
         "endingAngle": 6.28,
         "innerRadius": 0
-       },
-       "complexStrokeProperties": {
-        "strokeType": "BASIC"
        }
       }
      ],
@@ -3836,9 +3294,6 @@
       "y": 17525,
       "width": 475.89,
       "height": 520
-     },
-     "complexStrokeProperties": {
-      "strokeType": "BASIC"
      }
     }
    ],
@@ -3856,9 +3311,6 @@
     "y": 17525,
     "width": 2435.89,
     "height": 520.19
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -3900,10 +3352,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:35089",
@@ -3944,10 +3393,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:35090",
@@ -3988,10 +3434,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:35142",
@@ -4043,10 +3486,7 @@
     "lineHeightPercent": 100,
     "lineHeightUnit": "INTRINSIC_%"
    },
-   "layoutVersion": 5,
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
-   }
+   "layoutVersion": 5
   },
   {
    "id": "132:35143",
@@ -4072,9 +3512,6 @@
     "y": 12221,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
   },
   {
@@ -4099,10 +3536,72 @@
     "y": 12221,
     "width": 1918,
     "height": 476
-   },
-   "complexStrokeProperties": {
-    "strokeType": "BASIC"
    }
+  },
+  {
+   "id": "214:24164",
+   "name": "Ruropolis C21, Zone M34 Open the path map →",
+   "type": "TEXT",
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.28,
+      "g": 0.7,
+      "b": 0.45,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 6.37,
+   "strokeAlign": "OUTSIDE",
+   "absoluteBoundingBox": {
+    "x": 13967,
+    "y": 12041,
+    "width": 298,
+    "height": 44
+   },
+   "characters": "Ruropolis C21, Zone M34\nOpen the path map →",
+   "styleOverrideTable": {
+    "108": {
+     "fontFamily": "Inter Display",
+     "fontPostScriptName": "InterDisplay-SemiBold",
+     "fontStyle": "SemiBold",
+     "fontWeight": 600,
+     "textDecoration": "UNDERLINE",
+     "fontSize": 18,
+     "letterSpacing": 0,
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "lineHeightPx": 21.78,
+     "lineHeightPercent": 100,
+     "lineHeightUnit": "INTRINSIC_%"
+    }
+   },
+   "style": {
+    "fontFamily": "Inter Display",
+    "fontPostScriptName": "InterDisplay-SemiBold",
+    "fontStyle": "SemiBold",
+    "fontWeight": 600,
+    "textAutoResize": "HEIGHT",
+    "fontSize": 18,
+    "textAlignHorizontal": "LEFT",
+    "textAlignVertical": "TOP",
+    "letterSpacing": 0,
+    "lineHeightPx": 21.78,
+    "lineHeightPercent": 100,
+    "lineHeightUnit": "INTRINSIC_%"
+   },
+   "layoutVersion": 5
   }
  ],
  "clipsContent": true,
@@ -4110,9 +3609,9 @@
   {
    "type": "SOLID",
    "color": {
-    "r": 0.74,
-    "g": 0.76,
-    "b": 0.78,
+    "r": 0.76,
+    "g": 0.78,
+    "b": 0.8,
     "a": 1
    }
   }
@@ -4121,9 +3620,9 @@
   {
    "type": "SOLID",
    "color": {
-    "r": 0.74,
-    "g": 0.76,
-    "b": 0.78,
+    "r": 0.76,
+    "g": 0.78,
+    "b": 0.8,
     "a": 1
    }
   }
@@ -4131,9 +3630,9 @@
  "strokeWeight": 1,
  "strokeAlign": "INSIDE",
  "backgroundColor": {
-  "r": 0.74,
-  "g": 0.76,
-  "b": 0.78,
+  "r": 0.76,
+  "g": 0.78,
+  "b": 0.8,
   "a": 1
  },
  "layoutGrids": [
@@ -4158,8 +3657,5 @@
   "y": 11828,
   "width": 1920,
   "height": 914
- },
- "complexStrokeProperties": {
-  "strokeType": "BASIC"
  }
 }

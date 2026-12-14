@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { illustrations } from '../assets/illustrations.ts'
 import { artifactCells, motifs, signGroups } from './home.ts'
+import { conditionsStrip } from './map.ts'
 import { loopIllustration } from './mothersTales.ts'
 
 const used = [
@@ -8,6 +9,7 @@ const used = [
   ...Object.values(signGroups).flatMap((group) => group.signs.map((sign) => sign.illustration)),
   ...artifactCells.map((cell) => cell.illustration),
   loopIllustration,
+  ...[...conditionsStrip.humans, ...conditionsStrip.hogweed].map((cell) => cell.sign),
 ]
 
 describe('illustrations', () => {

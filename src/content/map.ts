@@ -5,9 +5,31 @@
 
 export const mapActions = {
   addPatch: 'Add a patch',
-  search: 'Search', // stretch goal
+  /** The view switch names the view it leads to. */
+  toView: { hogweed: 'To hogweed view', humans: 'To humans view' },
   notInPrototype: 'Not in this prototype yet',
 }
+
+/**
+ * The conditions strip under the map: four signs, a set per view (Figma map frames, 2026-12-13).
+ * The design shows the signs without captions; the names are used as accessible labels and
+ * as a tooltip (provisional). `sign` is the exported illustration's file name.
+ */
+export const conditionsStrip = {
+  label: { humans: 'Conditions for humans', hogweed: 'Conditions for hogweed' },
+  humans: [
+    { sign: 'strip-day-of-cycle', name: 'Day of Cycle' },
+    { sign: 'strip-wind-direction', name: 'Wind Direction' },
+    { sign: 'strip-strong-sun', name: 'Strong Sun' },
+    { sign: 'strip-pollen-release', name: 'Pollen Release' },
+  ],
+  hogweed: [
+    { sign: 'strip-cycle-timeline', name: 'Cycle Timeline' },
+    { sign: 'strip-strong-photosynthesis', name: 'Strong Photosynthesis' },
+    { sign: 'strip-droughts', name: 'Droughts' },
+    { sign: 'strip-carbon-dioxide', name: 'Carbon Dioxide (CO₂)' },
+  ],
+} as const
 
 /** "21th": the design writes "21th Solar Day", so only 1st, 2nd and 3rd follow English. */
 export function ordinal(n: number) {

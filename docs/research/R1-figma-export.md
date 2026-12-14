@@ -1,19 +1,34 @@
 # R1. Figma export and map structure
 
-Done 2026-12-12. Figma file `gIJqQXiwLHUeCPnY0vCZRn` ("Hodweed Paths"), last modified 2026-12-12T17:26:24Z.
+Done 2026-12-12; export rebuilt 2026-12-14 (Phase 6). Figma file `gIJqQXiwLHUeCPnY0vCZRn` ("Hodweed Paths"), last modified 2026-12-13T23:25:52Z.
 
 ## How to run
 
 ```
-npm run figma:export                  # fetch, render, regenerate everything (≤ 3 Tier 1 calls)
+npm run figma:export                  # fetch the file, generate everything (1 Tier 1 call, +1 for screenshots)
+npm run figma:export -- --no-screens  # same, without asking for page screenshots (exactly 1 call)
 npm run figma:export -- --offline     # regenerate from .figma-cache/ only, no API calls
-npm run figma:export -- --reuse-file  # skip GET file, render only what is missing
-npm run figma:export -- --force       # render again even if the file is unchanged
+npm run figma:export -- --reuse-file  # use the cached file; only try the screenshots again
 ```
 
 Needs `FIGMA_TOKEN` and `FIGMA_FILE_KEY` in `.env.local`. Node 22.18+ (runs the TypeScript directly). Afterwards, read the change summary it prints, look at `git diff --stat`, and commit.
 
-Node ids come from **`scripts/figma-frames.json`** (the only hand-edited file). If a frame is replaced in Figma, the export stops, lists the missing ids and every top-level node on Page 1, and writes nothing. New top-level nodes that are not listed are reported so they can be added to `pages` or `ignoredTopLevel`.
+Node ids come from **`scripts/figma-frames.json`** (the only hand-edited file). If a frame is replaced in Figma, the export stops, lists the missing ids and every top-level node on Page 1, and writes nothing. Two exceptions: an illustration whose node is gone keeps its committed file (one warning line lists them), and screenshots that can't be rendered keep the committed ones. New top-level nodes that are not listed are reported so they can be added to `pages` or `ignoredTopLevel`.
+
+## No render endpoint (since Phase 6)
+
+On 2026-12-14 Figma's render endpoint (`GET /v1/images`) answered 429 with `Retry-After` ≈ 81 hours. So the export no longer renders any SVG. It fetches the file once with `geometry=paths` (about 29 MB) and draws every SVG itself (`scripts/figma/draw.ts`):
+
+- Each node has `relativeTransform` (relative to its direct parent, groups included), `size`, `fillGeometry` and `strokeGeometry`. Rectangles, frames and full ellipses become `<rect>` / `<ellipse>` (corner radius clamped to half the side); everything else becomes paths from the geometry. Strokes are drawn as filled outlines from `strokeGeometry`.
+- `INSIDE` / `OUTSIDE` strokes come back from the API as **centred strokes of double width**: the writer clips them to the shape (inside) or to the box minus the shape (outside). For primitives it insets or outsets by half the weight instead.
+- Frames: fills, then children (clipped if `clipsContent`), then strokes on top. Node opacity becomes `<g opacity>`, paint opacity `fill-opacity`.
+- A rotated root (the strip signs are rotated −90°) keeps its rotation; the drawing is moved so its box starts at 0, 0.
+- Anything the writer can't draw faithfully **fails loudly** with the node id: gradients and image paints, blend modes, effects, masks, unknown node types, and text where text isn't allowed (`text: 'error'` for the map layers; place labels stay in React). Illustrations may hold text: it becomes `<text>` with the page fonts' CSS variables.
+- SVGO (`scripts/figma/svg.ts`) then optimises the result.
+
+Checked against the old rendered `base.svg` at overview and at 1:1 in sector B: same line weights, hatching and arrows. The only differences are design changes made since (new symbols in sector B; market dots replaced by 8 × 8 squares).
+
+Screenshots of the pages still use the render endpoint, in one batched call. They are optional: on a 429 the export prints `Retry-After` and keeps the committed screenshots.
 
 ## Rate limits
 
@@ -24,104 +39,105 @@ Source: developers.figma.com/docs/rest-api/rate-limits (in effect since 2025-11-
 | Dev / Full    | 10/min                                          | 15/min       | 20/min       |
 | View / Collab | up to 20/month (the page also mentions 6/month) | same         | same         |
 
-The seat type of the token owner was not checked. The export is built for the worst case: 1 call for the file, 1 SVG render call, 1 screenshot call per run, all batched. Renders are cached in `.figma-cache/renders/<version>-<lastModified>/`, so a rerun against an unchanged file costs one call. A 429 prints `Retry-After` and whether the seat is "low" (View/Collab) or "high" (Dev/Full).
+A run costs 1 call for the file plus 1 optional screenshot call. A 429 prints `Retry-After` and whether the seat is "low" (View/Collab) or "high" (Dev/Full). The call summary at the end lists every call.
 
 Figma's `version` id does **not** change on ordinary edits (it only advances with saved versions); `lastModified` does. The cache and the change summary key on `lastModified`.
 
-## Frame list (settled)
+## Frame list
 
-The file has two pages. **Page 1** is the live design. **"arch"** holds the older home variants (`212:4468`, `166:1316`), slides 1–10, the A4 poster and the loose Atlas text blocks ("[2] Morphology." etc.); none of it is exported.
+The file has two pages. **Page 1** is the live design. **"arch"** holds the older home variants (`212:4468`, `166:1316`), slides 1–10, the A4 poster and the loose Atlas text blocks; none of it is exported.
 
-| Slug                           | Node                                  | Size                   | Route                  |
-| ------------------------------ | ------------------------------------- | ---------------------- | ---------------------- |
-| home                           | `214:14255`                           | 1920×20616 (was 11413) | `/`                    |
-| atlas                          | `124:31067`                           | 1920×1866              | `/atlas`               |
-| mothers-tales                  | `132:33650`                           | 1920×2946              | `/atlas/mothers-tales` |
-| map                            | `59:5778`                             | 1920×1503              | `/map`                 |
-| map-add-patch                  | `120:21220`                           | 1920×1504              | `/map`, add-patch mode |
-| artifacts                      | `132:34713`                           | 1920×1910              | `/artifacts`           |
-| cleaning, answers, zone-status | `132:34965`, `132:35153`, `132:35286` | 1920×914               | "page in development"  |
-| the whole map                  | `96:6965`                             | 5761×1920              | map artwork            |
-| legend                         | `111:13443`                           | 927×955                | icon source            |
+| Slug                           | Node                                  | Size       | Route                           |
+| ------------------------------ | ------------------------------------- | ---------- | ------------------------------- |
+| home-humans-signs              | `214:28275`                           | 1920×13512 | `/` (humans signs)              |
+| home-hogweed-signs             | `214:28969`                           | 1920×11051 | `/` (hogweed signs)             |
+| atlas                          | `124:31067`                           | 1920×1866  | `/atlas`                        |
+| mothers-tales                  | `132:33650`                           | 1920×2969  | `/atlas/mothers-tales`          |
+| map-humans                     | `214:20988`                           | 1920×1988  | `/map`                          |
+| map                            | `59:5778`                             | 1920×1988  | `/map?patch=P5`                 |
+| map-add-patch                  | `120:21220`                           | 1920×1988  | `/map`, add-patch mode          |
+| map-hogweed                    | `214:29647`                           | 1920×1977  | `/map?view=hogweed`             |
+| artifacts                      | `132:34713`                           | 1920×1910  | `/artifacts`                    |
+| cleaning, answers, zone-status | `132:34965`, `132:35153`, `132:35286` | 1920×914   | "page in development"           |
+| the whole map                  | `96:6965`                             | 5761×1920  | humans base layer, place labels |
+| the whole map hogweed          | `294:63390`                           | 5761×1920  | hogweed base layer (sector A)   |
 
-Changes from the plan:
-
-- The "map, panel scrolled" frame (`121:24389`) no longer exists. The side panel in `map` is one tall column (date, General, Participants, Artifacts, Memories, Messages) that scrolls inside the 960 px viewport.
-- The legend copy is now `214:18474` (ignored). `node-id=214-15182` from the original link does not exist.
-- Home has grown: three circle motifs, intro text, nav tiles, "hogweed signs" / "humans signs" sections, a symbol column with captions, an artifacts strip and a 4×4 grid of 320 px map cells with labels. Some of it looks unfinished (one grid cell is out of line, the artifacts rectangles overlap). Loose copies of artifacts tiles sit next to it on the canvas (listed in `ignoredTopLevel`).
+The legend frame and the icon set are gone from Figma and from the export. The old home frame `214:14255` is gone too: 34 home illustrations (motifs, symbol column, grid cells) keep their committed files. The 8 conditions-strip signs are exported as illustrations (`strip-*.svg`). Loose texts next to the map frames are listed in `ignoredTopLevel`.
 
 ## Map structure
 
-"The whole map" is 3 columns × 2 rows of 1920×960 tiles. Each tile is a **sector**, named in its baked-in info box:
+"The whole map" is 3 columns × 2 rows of 1920×960 tiles. Each tile is a **sector**:
 
 |       | col 1                   | col 2                     | col 3                    |
 | ----- | ----------------------- | ------------------------- | ------------------------ |
 | row 1 | M34 – A (`left up`)     | M34 – B (`centre up`)     | M34 – C (`right up`)     |
 | row 2 | M34 – D (`left centre`) | M34 – E (`centre centre`) | M34 – F (`right centre`) |
 
-All six belong to "Ruropolis C21, Zone M34". (The page headers say "Ruropolis **S18**", which is wrong: C21 is correct, and the designer will fix the headers in Figma.) The frame also holds three "down" tiles below y = 1920 (clipped, never seen) and a second "right up" tile hidden under the first; the export skips all four.
+Sectors are named **by position**: several tiles' info boxes now say "Patch M34 – A" (copied boxes), so the text can't be trusted. All six belong to "Ruropolis C21, Zone M34". The frame also holds three "down" tiles below y = 1920 (outside the frame) and a second "right up" tile hidden under the first; the export skips all four.
 
-Each tile: a grey background, a 40 px grid (`grid v` / `grid h`, stroke `#dae0e5`), zone outlines ("plan"), forest and water hatching ("nature" / "water"), symbols, arrows, and an info box (`legend A`, 320×160: zone, sector, "Zoom 2X", compass). The info boxes are removed from `base.svg`: Phase 3 rebuilds them as UI.
+Each tile: a grey background, a 40 px grid (`grid v` / `grid h`, stroke `#dae0e5`), zone outlines, forest and water hatching, symbols, arrows, place labels and an info box (320×160). Info boxes, patches and place labels are left out of `base.svg`: the app draws them. An info box can sit inside a "grid h" group: the export removes the largest box-sized ancestor of the info text, not the group.
 
 ### Which symbols are patches
 
-Legend (`111:13443`) meanings, matched to what the map uses:
+**Layer names cannot be trusted** ("hogweed S" is used for patches _and_ other symbols). The export classifies by shape (`scripts/figma/patches.ts`): a circular frame (corner radius = half the width) with a stroke and exactly one filled, centred ellipse = active patch; a lone filled 12–20 px circle = cleaned patch. Sizes: 40 px = `1x`, 80 px = `4x`, 160 px = `8x`. The kind (white / beige / mint / lavender) is read from the dot colour.
 
-| Legend text                                                                                         | Shape                                       | Clickable              |
-| --------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------- |
-| hogweed patch (P-N)                                                                                 | circle with a centred dot, 40 / 80 / 160 px | **yes**, active patch  |
-| cleaned patch needed a follow up                                                                    | solid dot, 16 px                            | **yes**, cleaned patch |
-| biodiversity recovery                                                                               | circle with an umbel (3 strokes)            | no                     |
-| learning centre                                                                                     | circle with a half-disc                     | no                     |
-| spot where the patch was detected                                                                   | small X (`p` groups)                        | no                     |
-| paths                                                                                               | arrow                                       | no                     |
-| supply market, production centre, recycling, community living facility, non-living community centre | squares, triangles, crosses                 | no                     |
-| forest, river                                                                                       | horizontal / vertical hatching              | no                     |
+The "super patch" sign (a filled circular frame with a dot) matches the active-patch rule and is drawn as a normal ring by the app.
 
-**Layer names cannot be trusted**: "hogweed S" is used for active patches _and_ for the umbel and half-disc symbols. The export classifies by shape (`scripts/figma/patches.ts`): a circular frame (corner radius = half the width) with a stroke and exactly one filled, centred ellipse = active; a lone filled 12–20 px circle directly in a tile = cleaned.
-
-Result: **181 patches**, 141 active (1x: 117, 4x: 17, 8x: 7) and 40 cleaned. Sizes follow the add-patch palette: 40 px = `1x` (<10 m²), 80 px = `4x` (<100 m²), 160 px = `8x` (<500 m²). All are white. The kind (white / beige / mint / lavender) is read from the dot colour, so coloured patches drawn in Figma later will come through.
+Result (2026-12-13 file): **176 patches**, 139 active and 37 cleaned.
 
 ### Patch ids
 
-Ids are labels like `P5`, stored with the Figma node id in `patches.geometry.json` so they survive re-exports. Priority: a layer named `P7` in Figma; then a `p5` label drawn next to the patch in the map page design; then the id from the previous export; then the lowest free number, in reading order (sector A–F, top to bottom, left to right). Ids of removed patches are not reused. **P5 = node `96:9645`**, the 80 px patch at (560, 720) in sector A, which is the one selected in the design.
+Ids are labels like `P5`, stored with the Figma node id in `patches.geometry.json`. Priority:
 
-If the designer wants to fix an id, renaming the layer to `P12` is enough.
+1. a layer named `P7` in Figma;
+2. a `p5` place label on the whole map, pinned to the patch under its box;
+3. the previous export's id for the same **node id**;
+4. the previous export's id for a patch at the **same position** (centre within ±4 px), same size and status: this keeps ids when the designer rebuilds a tile;
+5. the lowest free number, in reading order (sector A–F, top to bottom, left to right).
 
-### Design view details (for Phase 3)
+Ids of removed patches are not reused. The export prints how many ids came from each rule. When the tiles were rebuilt for Phase 6, 146 ids were kept by node id, 25 by position and 5 were new. **P5 = node `294:72610`**, the 80 px patch at (560, 720) in sector A (was `96:9645`).
 
-- The `map` page shows the map at "Zoom 2X": one sector at 1:1 in a 1920×960 viewport, with the 401 px side panel over its right edge.
-- Selected patch: the ring gets a `#caced2` fill.
-- The map page design has **place labels** that the whole map lacks: `p5`, `oak trees alley`, `spc-a1…a3`, `CLF–A1…A3` (sector A only). They are exported as `labels` in `patches.geometry.json` (text, centre, size), styled as `--figma-text-map-label-*`.
-- The add-patch palette sits inside the add-patch page's map tile (`120:24362`): sizes 40/80/160 px with captions "1x <10m", "4x <100m", "8x <500m", then four 40 px colour swatches (white, beige, mint, lavender).
+### Place labels
+
+Place labels (`oak trees alley`, `SPC-A1…A3`, `RF-A1…A5`, `p5`…) now live on the whole map itself, in sectors A and B: 22 of them. A label is a frame filled with the tile background holding exactly one text. They are exported as `labels` in `patches.geometry.json` with their text, centre, text size and **box** (the frame), and drawn by `MapLabels` in the humans view only. The map page frames use different label texts in places (`CLF-A2` where the whole map says `RF-A3`); the whole map wins.
+
+## Hogweed map
+
+`public/map/hogweed.svg` is the base layer of the hogweed view (`scripts/figma/hogweed.ts`).
+
+- **Designer tiles:** a 1920 × 960 frame inside "the whole map hogweed" (`294:63390`) that holds at least 50 small soil dots is a finished sector. Today only sector A (`294:78312`, inside the `focus` frame). It is drawn verbatim, without its patches, info box and labels. It still has the designer's deletions (P7 at (1060, 260) is not in it) and 8 "dry soil" frames.
+- **Generated tiles (B–F):** the humans tile, transformed symbol by symbol. `classify()` recognises each symbol by shape, then `RULES` keep it (background, grid, outlines, patches, recovering / dried patches, antimoneia), remove it (biodiversity signs, cleaned patches, observation spots, paths, labels, info box, agricultural area content), turn it into another (infertile → dried patch, facility → 40 px obstruction squares, biomass / water → obstruction area) or recurse into groups. No soil yet (Phase 7).
+- A symbol no rule knows **stops the export** with its type, name, id, position and size, and points at `scripts/figma/hogweed.ts`.
+
+The export prints a census per generated sector and, for the designer tile, the patches on the humans map that are missing from it.
 
 ## Outputs (all generated, never edit by hand)
 
-| File                                           | What                                                                                                                                          |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/map/base.svg`                          | Map without patches and info boxes. 44 KB after SVGO, 5761×1920 viewBox.                                                                      |
-| `src/data/patches.geometry.json`               | Map size, sectors, 181 patches (id, figmaId, centre x/y, diameter, size, status, kind, zone, sector), place labels.                           |
-| `src/assets/svg/icons/*.svg`                   | 13 legend symbols; white is replaced by `currentColor`.                                                                                       |
-| `src/assets/svg/illustrations/*.svg`           | 35 page illustrations: home motifs, symbol column (without captions), home grid cells, Mother's Tales loop.                                   |
-| `src/styles/tokens.css`                        | `--figma-color-*` and `--figma-text-<role>-*` read from specific nodes (see `tokens` in the config).                                          |
-| `design/figma/nodes/*.json`                    | Pruned node JSON per frame (3.8 MB). Map tiles copied into the map pages keep only what differs from the whole map.                           |
-| `design/figma/screens/*.jpg`                   | Screenshots of the pages and legend at 1×, for side-by-side checks (8.4 MB). Figma caps renders at 16384 px, so home comes out at 1526×16384. |
-| `design/figma/text-styles.json`, `colors.json` | Every text style and colour in use, with counts and sample node ids.                                                                          |
-| `design/figma/manifest.json`                   | File revision, frame hashes, asset hashes, patch count: the baseline for the next change summary.                                             |
+| File                                           | What                                                                                                                   |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `public/map/base.svg`                          | Humans view base layer, without patches, info boxes and labels. 97 KB, 854 elements, 5761×1920 viewBox.                |
+| `public/map/hogweed.svg`                       | Hogweed view base layer. 81 KB, 880 elements.                                                                          |
+| `src/data/patches.geometry.json`               | Map size, sectors, patches (id, figmaId, centre, diameter, size, status, kind, zone, sector), place labels with boxes. |
+| `src/assets/svg/illustrations/*.svg`           | 43 illustrations: home motifs, symbol column, home grid cells, Mother's Tales loop, 8 conditions-strip signs.          |
+| `src/styles/tokens.css`                        | `--figma-color-*` and `--figma-text-<role>-*` read from specific nodes (see `tokens` in the config).                   |
+| `design/figma/nodes/*.json`                    | Pruned node JSON per frame (6.1 MB). Instances of map components and copies of whole-map tiles keep only what differs. |
+| `design/figma/screens/*.jpg`                   | Page screenshots, when the render endpoint allows (the committed ones are from 2026-12-12).                            |
+| `design/figma/text-styles.json`, `colors.json` | Every text style and colour in use, with counts and sample node ids.                                                   |
+| `design/figma/manifest.json`                   | File revision, frame hashes, asset hashes, patch count: the baseline for the next change summary.                      |
 
-Raw API responses live in `.figma-cache/` (gitignored, about 10 MB).
+Raw API responses live in `.figma-cache/` (gitignored, about 30 MB).
 
 ## Design tokens and fonts
 
 - **Body font: Inter Display** (Inter's display optical size), not plain Inter. Weights 400, 500, 600, 700.
-- **Headings: "Constrictor Var TRIAL"**, weight 300, uppercase, not italic in the data (the Figma render looks like a wide italic serif). Page titles are 129.5 px; their letter spacing differs per title (51.8 px for "hogweed paths", 186 px for "answers") so the word fills the 1835 px width. In CSS that is justification, not a fixed letter spacing.
-- Colours: background `#bdc2c7`, lines `#ffffff`, accent `#47b274`, accent-dark `#3d9964` (some "887:56" counters and nav tile borders), map grid `#dae0e5`, selected `#caced2`, patch types `#ffffff` / `#fef4e5` / `#e5fffb` / `#eae5ff`.
+- **Headings: "Constrictor Var TRIAL"**, weight 300, uppercase. Page titles are 129.5 px; their letter spacing differs per title so the word fills the 1835 px width. In CSS that is justification, not a fixed letter spacing.
+- Colours: background `#c2c7cc` (was `#bdc2c7` until 2026-12-13), lines `#ffffff`, accent `#47b274`, accent-dark `#3d9964`, map grid `#dae0e5`, selected `#caced2`, patch types `#ffffff` / `#fef4e5` / `#e5fffb` / `#eae5ff`.
+- Token sources were re-pointed in Phase 6 because their old nodes were deleted with the old home and legend frames. Value changes that came with it: `symbol-caption` 24 → 18 px, `map-info` 14 → 12 px.
 - Line heights are exported as the ratio Figma rendered, even where Figma says "auto", so a substitute font does not shift the layout.
 
 ## Open points
 
-1. The token owner's seat type is unknown. If the export ever hits a 429 with limit type "low", the token belongs to a View/Collab seat and the monthly cap applies: rerun with `--reuse-file` or `--offline` where possible.
-2. ~~"Ruropolis S18" vs "C21"~~: C21 is correct (answered 2026-12-12); the designer will update the headers in Figma.
-3. Home bottom section (4×4 grid, artifacts strip) looks unfinished. Ask before building it in Phase 2.
-4. The patch "kind" colours are only defined by the palette swatches. How a coloured patch looks on the map (coloured dot, ring or fill) isn't drawn anywhere yet; Phase 4 needs a decision.
-5. `npm audit` reports 3 moderate advisories in `css-what` (via SVGO, a dev dependency used only on our own Figma SVGs). Accepted.
+1. The token owner's seat type is unknown. If the export ever hits a 429 with limit type "low", the token belongs to a View/Collab seat and the monthly cap applies: use `--no-screens`, `--reuse-file` or `--offline`.
+2. ~~"Ruropolis S18" vs "C21"~~: C21 is correct (answered 2026-12-12).
+3. The patch "kind" colours are only defined by the palette swatches.
+4. `npm audit` reports 3 moderate advisories in `css-what` (via SVGO, a dev dependency used only on our own SVGs). Accepted.

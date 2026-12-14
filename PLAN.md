@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12. Phase 0, Phase 1, R1, Phase 2, R2, Phase 3 and Phase 4 done (2026-12-12). Next: Phase 5. Things in the Figma file that need fixing or working around: section 13.
+Status: draft v1, 2026-12-12; updated 2026-12-14 for the map redesign (humans view and hogweed view). Phase 0, Phase 1, R1, Phase 2, R2, Phase 3, Phase 4 and Phase 6 done (Phase 4 merged 2026-12-13, PR #7; Phase 6 done 2026-12-14 on branch `phase-6-map-views`, not merged yet). **Next: Phase 7 (hogweed soil and the rest of the hogweed map), then Phase 5 (polish, go public), each in its own session.** The hogweed view is specified in section 14. Things in the Figma file that need fixing or working around: section 13.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -15,13 +15,15 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 - All page designs from Figma as navigable pages, with shared header and footer.
 - An interactive **Map of Paths**: pan, zoom, click a patch (circle) to open its details panel.
 - Map editing: place new patches, edit patch details, add memories and messages.
+- Two views of the map, switched from the bar above it: the **humans view** and the **hogweed view** (section 14). The hogweed view covers the whole map, although Figma draws only sector A of it.
 - Free hosting at a default URL, deployed automatically from GitHub.
 
 **Out of scope (for now)**
 - Mobile and tablet layouts. Desktop only, designed at 1920 px wide; it must still look correct at 1366–1920 px.
 - User accounts, real-time collaboration, moderation.
 - File uploads (artifact images and recordings). "Add an artifact" stays visual only.
-- Working "Search". The button is visual only (see stretch goals).
+- Working "Search". The redesign (2026-12-13) replaced the "Search" button with the view switch, so there is no search button any more (see stretch goals).
+- The redesigned home page (two new home frames with full sign legends, section 2). Not scheduled yet; the site keeps the Phase 2 home page.
 - Any button that has no clear destination stays visual only.
 
 ---
@@ -60,6 +62,31 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 | 1 … 10 | `8:2`, `10:2`, `22:49`, … | 1920×1080 each | Content looks like presentation slides ("Hogweed Paths", "Project Overview"). Ignored unless you say otherwise. |
 | A4 - 92 | `165:920` | 4887×6915 | Poster. Ignored. |
 | Loose text blocks | e.g. "[2] Morphology.", "[3] Biology and Ecology." | — | Possible content for the Atlas sub-pages. Used as placeholder text if useful. |
+
+### Map redesign (Figma changed 2026-12-13; read 2026-12-14)
+
+Read through the REST API (file version `2432588397152510067`, last modified 2026-12-13T23:18:27Z). The designer was still restructuring the map frames while this was written (sector A changed structure twice in one day), so **Phase 6 starts by fetching the file again** and checking these ids. **Phase 6 re-exported everything on 2026-12-14** from the 2026-12-13T23:25:52Z file; the ids below were all still valid.
+
+| Figma frame | Node id | Size | Becomes | Notes |
+|---|---|---|---|---|
+| map | `214:20988` | 1920×1988 | `/map`, humans view, nothing selected | Map full width, no panel. |
+| map | `59:5778` | 1920×1988 | `/map?patch=P5`, humans view | As before, plus the new bar and strip. |
+| add a patch | `120:21220` | 1920×1988 | `/map`, add patch mode | As before, plus the new bar and strip. |
+| map | `214:29647` | 1920×1977 | `/map?view=hogweed` | Hogweed view. Its viewport (`focus` `214:29667`) shows sector A only. No "©hogweed paths" in its footer. |
+| the whole map | `96:6965` | 5761×1920 | Humans base layer | Sector A is now a **component** `left up` (`294:73105`) at (0, 0). The map page frames show **instances** of it (`294:73106` in `214:20988`, `294:73674` in `59:5778`, `294:74242` in `120:21220`), so the page viewports equal the whole map there. The other tiles are unchanged. |
+| the whole map hogweed | `294:63390` | 5761×1920 | Hogweed base layer source | Top level: the 9 humans tiles, copied. Inside, `focus` (`294:75776`) holds another full copy of all tiles, where only `left up` (`294:78312`, 633 children) is drawn in the hogweed style. That tile is **the reference for the hogweed view** (section 14). |
+| home | `214:28275` | 1920×13512 | Not scheduled | Replaces the old home `214:14255`. "Humans signs" open: legend of human signs (Hogweed Patch, Ecology, Human Facilities groups). |
+| home | `214:28969` | 1920×11051 | Not scheduled | Same page with "hogweed signs" open: **the hogweed signs legend** (section 14). |
+| Frame 2087333061 | `275:58450` | 2230×2618 | Nothing yet | 16 "net" patterns of patches, one labelled `p5`. **For the artifacts, not the map** (confirmed 2026-12-14). |
+
+**What changed on the map page**
+- **Bar above the map:** "Add a patch" stays (left half). The right half was "Search"; it is now the **view switch**, reading "to hogweed view" (`214:24114`) in the humans view and "to humans view" (`229:50614`) in the hogweed view. Same type and cell as "add a patch".
+- **Conditions strip, new, under the map:** 4 square cells, 480×480 each, from the map's bottom edge (y 1458) to the footer, across the full width (also under the side panel). Each holds one 320×320 sign, centred (x 80, 560, 1040, 1520; y 1538). The frame grew from 1503 to 1988 px tall, so the page now scrolls below the map.
+  - Humans view (`214:20988`): Day of Cycle, a large "8" (`294:62449`); Wind Direction (`294:62443`); Strong Sun (`294:62441`); Pollen Release (`294:62428`).
+  - Hogweed view (`214:29647`): Cycle Timeline (`294:62594`); Strong Photosynthesis (`294:62576`); Droughts (`294:62582`); Carbon Dioxide (`294:63298`).
+  - The signs carry no captions in the design.
+- **Humans sector A** was redrawn slightly. Observation spots ("X") are now groups named `p`, there are new small solid dots, and the place labels (`SPC-A2`, `CLF-A1`, `OAK TREES ALLEY`) now live in the whole map itself, as text on background-coloured frames.
+- **Gone from the file:** the old home `214:14255` (and every illustration node the Phase 2 home page was exported from), the legend frame `111:13443` and its copy `214:18474` (source of the 13 icons), and the map design viewports `76:2` (in `59:5778`) and `120:21221` (in `120:21220`), now replaced by the component instances. The `p5` label that pinned patch P5 no longer exists on the map (only in the artifacts frame), and P5's node `96:9645` is gone: the patch is now an 80×80 `hogweed M` at the same place, centre (560, 720), inside the sector A component. Several token sources are gone too (Phase 6 lists them).
 
 ### Shared UI seen on every page
 - **Header:** huge spaced italic-serif page title; an info strip with "Selected zone: Ruropolis C21, Zone M34" (link to the map; older screenshots say S18, which is wrong), "The memory from Solar Day 21" (link "See the memory"), "Zone growth", and a green counter "887:56 — since the last recorded visit".
@@ -104,6 +131,8 @@ Answered so far: fonts, public repo, clickable patches, patch types, header stri
 5. **Coloured patches (not blocking):** the add-patch palette defines 4 patch colours, but no coloured patch is drawn on the map yet. **Phase 4 default:** ring and dot in the patch colour (`--patch-color`). The colours are very pale, so beige, mint and lavender patches look almost white on the map, as the palette swatches do. Changing the look is CSS only (`.ring` / `.dot` in `src/map/MapView.module.css`).
 2. **Constrictor licence (not blocking):** the site starts with a similar free heading font. Whenever the licence is settled (a web licence, or a trial licence that allows public web use), switching takes one small change. Until then the trial file is gitignored.
 3. **Home page symbol column**: are the large symbols on the 11k home page a static illustration, or should they animate on scroll? Default: static.
+6. ~~Hogweed view~~: answered 2026-12-14; the rules are in section 14. Grey soil dots are **Weak Soil** (the Figma label will be fixed); water collection is **an obstruction**; agricultural areas become **nutrient-rich soil**; **dry soil** is scattered at random; frame `275:58450` is for the artifacts, not the map.
+7. **Redesigned home page (not blocking, not scheduled):** the two new home frames (`214:28275`, `214:28969`) carry the full humans and hogweed sign legends, which could replace "Signs in development". Plan it as its own phase when wanted. Until then the Phase 2 home page and its committed illustrations stay as they are.
 
 ---
 
@@ -251,11 +280,85 @@ In this order; stop at any cut line:
   - Checked by a scripted run in Firefox at 1920×1080 and 1366×768: the whole demo checklist except Safari, plus reload, import/export, both resets and Esc handling. No console errors. Chrome and Edge refuse automation on this machine. They are checked by hand in Phase 5.
 
 ### Phase 5. Polish, demo prep and go public
-- Cross-browser check (Chrome, Edge, Firefox) at 1366, 1536 and 1920 widths. Safari only if a Mac is available; it isn't available on Windows.
+**Runs last, after Phases 6 and 7** (the map redesign came in after Phase 4; the numbers were kept so earlier notes stay valid).
+- Cross-browser check (Chrome, Edge, Firefox) at 1366, 1536 and 1920 widths, **both map views**. Safari only if a Mac is available; it isn't available on Windows.
 - **Go public:** make the repo public, switch Pages on (Settings → Pages → Source: GitHub Actions), turn on automatic deploys on push to `main`, check the live URL.
 - Visual-only buttons look normal but do nothing; give them `aria-disabled` and a subtle "not in prototype" tooltip.
 - README: how to run, deploy, re-export from Figma, reset data.
-- **Stretch:** Search filters patches by id or label and flies to the match. A "following" toggle under Participants.
+- **Stretch:** Search filters patches by id or label and flies to the match (the design no longer has a Search button, so it needs a place first). A "following" toggle under Participants.
+
+### Phase 6. Map views: humans and hogweed (session H)
+Brings the map page up to the 2026-12-13 redesign (section 2, "Map redesign") and adds the view switch. Everything here is settled by the design. The only invented part, the soil on sectors B–F, waits for Phase 7. Branch from `main`.
+
+**0. Fetch Figma again first.** The designer was still editing (section 2). One `GET file` call, then check the ids in section 2 and section 14 before relying on them. Update this plan if they moved.
+
+**1. Export without the render endpoint.** On 2026-12-14 Figma answered render calls (`GET /v1/images`) with **429, Retry-After 292,035 s (about 81 hours)**, plan `starter`, limit type `high` (a Dev/Full seat, so not the monthly View/Collab cap). `GET file` still worked. So the export must **draw the SVGs itself from the file JSON** and stop depending on renders:
+- Fetch the file with `geometry=paths` (as the scratch fetch did; about 30–40 MB). Every vector then carries `fillGeometry` and `strokeGeometry` (strokes already outlined as filled paths), so a small writer can emit `<path>` / `<rect>` / `<ellipse>` with the node's transform, fills, opacity and clipping (tiles clip their content). The map uses only simple shapes: rectangles, ellipses, lines, triangles, arrows and hatching.
+- **No text in the SVGs:** the base layers are drawn as `<image>`, which can't load web fonts. Map text stays in the React label layer (`MapLabels`), as now.
+- Keep `data-node-id`-style ids, or equivalent, so the post-processing that strips patches and info boxes still works.
+- Page screenshots (`design/figma/screens/`) are the only render call left. Make them optional: on a 429, print the Retry-After and carry on without them.
+- Check the result against the current `public/map/base.svg` for sectors B–F, which haven't changed: they should look the same. Compare screenshots of the map in the browser at 2X.
+- Result: one Tier 1 call per export. Update `docs/research/R1-figma-export.md` and the header comment of `scripts/figma-export.ts`.
+
+**2. Point the export at the new frames** (`scripts/figma-frames.json`):
+- Pages: `map` (`59:5778`) and `map-add-patch` (`120:21220`) keep their ids (now 1988 tall). Add `214:20988` (humans view, no panel) and `214:29647` (hogweed view). Replace the old home `214:14255` with `214:28275` and `214:28969`, so their node JSON gets committed for the future home phase.
+- Map: the whole map `96:6965`; sector A is the component `294:73105`. Remove `designViewports` / `labelViewports` (`76:2`, `120:21221` are gone; the page viewports are now instances of the component). Place labels now come from the whole map itself: the `Frame …` nodes holding a TEXT on a `#C2C7CC` fill.
+- Add `hogweedMap: { id: "294:63390" }` (section 14 says how its tiles are used).
+- Add the 8 strip signs (section 2) as exported assets, e.g. `strip-day-of-cycle`, `strip-wind-direction`, `strip-strong-sun`, `strip-pollen-release`, `strip-cycle-timeline`, `strip-strong-photosynthesis`, `strip-droughts`, `strip-carbon-dioxide`.
+- `ignoredTopLevel`: add the loose texts above the whole map (`294:72405` … `294:72448`, section 13).
+- **Gone nodes must not delete committed files.** The 13 icons (legend `111:13443`, unused by the site) can be dropped from the config. The home illustrations (`214:14632` … `214:20220`) are still used by the Phase 2 home page: the export must **keep a committed file whose node no longer exists** and warn, not delete it. `writeFolder` currently removes it. `mothers-tales-loop` (`165:2`) still exists.
+- **Token sources that are gone:** colours `map-grid` (`96:9504`), `accent-dark` (`214:14269`), `selected` (`94:4096`); text styles `section-title`, `info-label`, `info-text`, `body`, `symbol-caption` (old home), `map-label` (legend), `map-info` (`96:7051`). Point each at an equivalent node in the current frames: the new home frames, the whole map grid and labels, the "legend A" info box text, P5's selected fill in `59:5778`. Check that `tokens.css` keeps its values (diff it); a changed value is a design change to report, not to hide.
+
+**3. Patch ids must survive the restructure.** P5's node `96:9645` is gone and the `p5` label is no longer on the map, so today's export would renumber patches and cut them off from `patches.content.json` and the header's "See the memory" link (`P5`). Add a matching step after the existing ones: a patch whose node id is new takes the id of the previous export's patch with the **same centre (±4 map units) and size**. P5 must come out as the 80×80 patch at (560, 720) in sector A. Print how many patches kept their id by node, by position, or got a new one. Unit-test the position match. New and removed patches in sector A are fine (the design changed); the store version hash replaces old browser data.
+
+**4. Hogweed base layer, first version** (`public/map/hogweed.svg`, generated; the rules are in section 14):
+- **Sector A** comes verbatim from the designer's tile `294:78312` (patches and info box stripped, as for the humans base).
+- **Sectors B–F** are generated from the humans tiles by the section 14 symbol rules: patch signs kept, human-only signs removed, facilities turned into obstruction squares, area hatching (biomass, water collection) turned into one outlined obstruction rectangle each, agricultural areas left empty for Phase 7. **No soil yet** (Phase 7).
+- Write the rules as pure functions over the node tree (e.g. `scripts/figma/hogweed.ts`), unit-tested per symbol type. The census of symbol types in B–F is in section 14.
+- Patches are stripped here too: the React patch layer draws them in both views.
+
+**5. Map page UI:**
+- **Bar:** the right cell becomes the view switch ("to hogweed view" / "to humans view", text in `src/content/map.ts`; remove `mapActions.search`). It's a real button with `aria-pressed`, or a link that toggles the param. "Add a patch" works in both views.
+- **View in the URL:** `/#/map?view=hogweed`. It combines with `patch=` and survives a reload; the humans view is the default and has no param. Switching keeps the zoom, pan position, selection, open panel and add-patch mode. It only swaps the base `<image>` `href` (preload `hogweed.svg` so the first switch doesn't flash).
+- **Hogweed view layers:** place labels hidden; cleaned patches (solid dots) hidden; active patches, the selection and new patches drawn as in the humans view. The panel and editing work as in the humans view (no separate design).
+- **Conditions strip** under the map: 4 cells of 480 design px (`480 * --u`), the outlines and the 1 px white line as in Figma, signs inlined from the exported SVGs. The sign set follows the view. Sign names go in `src/content/map.ts`, used as accessible labels (and a `title` tooltip: provisional, not in the design). The map keeps its height of `960 * --u`; the strip sits between the map and the footer.
+- Info box, zoom buttons and side panel are unchanged.
+
+**6. Tests and checks:** export unit tests (SVG writer on a few small fixtures, hogweed symbol rules, id match by position). A store or page test that `view` round-trips through the URL. Screenshot comparison at 1920 against `214:20988`, `59:5778`, `120:21220` and `214:29647` (sector A only, since that is all the frame shows), and a check at 1366. Lint, format, tests and build pass.
+
+- **Done when:** both views match their frames at 1920; the switch keeps the map where it was; B–F show the hogweed symbols without soil; P5 still opens with its hand-written content; `npm run figma:export` runs with one API call (plus optional screenshots).
+- *Cut line:* the strip tooltips.
+- ✅ **Done 2026-12-14** (branch `phase-6-map-views`), tooltips included. Notes:
+  - **Fetch (step 0):** file last modified 2026-12-13T23:25:52Z. Every id in sections 2 and 14 was still there. The old token sources (`96:9504`, `214:14269`, `94:4096`, `96:7051` and the old home and legend text nodes) were gone, as expected.
+  - **Export:** one Tier 1 call (`GET file?geometry=paths`, about 29 MB), checked with a live run. `scripts/figma/draw.ts` draws every SVG from the file JSON (details in `docs/research/R1-figma-export.md`). New flag `--no-screens`; `--force` is gone (nothing is rendered any more). Screenshots stay optional and weren't refreshed (the committed ones are from 2026-12-12). The node JSON grew from 3.8 to 6.1 MB (two home frames and the hogweed map, whose `focus` frame repeats every tile).
+  - **Labels:** read from the whole map, with their frame as the box (`MapLabels` no longer pads them). There are 22 now, in sectors A and B (`RF-B…` labels are new in B). The map page frames still show older texts in places (`CLF-A2` where the whole map says `RF-A3`); the whole map wins.
+  - **Sectors are named by position** (A B C top, D E F bottom), not from the info boxes: several tiles' boxes now say "Patch M34 – A".
+  - **Patch ids:** 146 kept by node id, 25 by position, 5 new. P5 is node `294:72610`, the 80 px patch at (560, 720), and still opens with its hand-written content (the only patch that has any). Versus the 2026-12-12 export: P1, P3, P6, P9, P24, P28, P29, P30 (cleaned dots in A), P34 (B) and P119 (E) are gone; P182–P186 are new cleaned dots in A and D; P37 moved 80 px right. 176 patches: 139 active, 37 cleaned.
+  - **Hogweed layer:** sector A is the designer's tile `294:78312`, drawn verbatim. It includes 8 "dry soil" frames and lacks P7 (the patch at (1060, 260)), which the designer deleted there. The React layer still draws P7 in the hogweed view. B–F are generated (`scripts/figma/hogweed.ts`; the census is in section 14).
+  - **Tokens:** re-pointed to nodes in the current frames. Value changes reported by the diff, all design changes: background `#bdc2c7` → `#c2c7cc`, `symbol-caption` 24 → 18 px, `map-info` 14 → 12 px.
+  - **Icons:** `src/assets/svg/icons/` (13 legend symbols, unused by the site) is deleted. The 34 home illustrations whose nodes are gone keep their committed files; the export warns about them in one line.
+  - **UI:** `src/map/view.ts` reads and writes `view` and `patch` in the URL (unit-tested). Both base images sit in the map SVG and the inactive one is hidden, so the first switch doesn't flash. The switch button has no `aria-pressed`: its text names the view it leads to, so a pressed state would read wrong. `ConditionsStrip` holds the 4 signs with accessible names and `title` tooltips.
+  - **Map height:** the action bar and map still fill the screen less a footer-high band, as since PR #6. At 1920 × 1080 that gives the design's 960 px map, and the top of the strip shows below it.
+  - **Checked** in Firefox (scripted, BiDi) at 1920 × 1080 and 1366 × 768. Both views match `214:20988`, `59:5778` and `214:29647`, except where the frames are older than the whole map (the labels above). Switching keeps the zoom, pan, selection, panel and add-patch mode, and a reload keeps the view. The hogweed view has no labels and no cleaned dots. The Figma renders used for the comparison are from 2026-12-13 23:12, before the designer's last edits (dry soil frames, removed grey dots), so the file JSON was the reference there.
+  - **Not changed (the plan says unchanged):** the map frames now draw the zoom buttons as two 80 px cells beside the info box; the site keeps its 40 px stacked buttons from Phase 3. The "super patch" sign (filled circle with a dot) is classified as an active patch and drawn as a plain ring. Both are in section 13.
+
+### Phase 7. Hogweed soil and the rest of the hogweed map (session I)
+Generates the soil for sectors B–F so the whole hogweed map reads like the designer's sector A. **This is invented, not designed**, so the session ends with a visual review by you before merging. Branch from `main` after Phase 6 is merged. The rules are in section 14 ("Soil").
+
+1. **Soil generator** in the export (`scripts/figma/soil.ts`, pure, unit-tested). It works on the 40-unit lattice per sector:
+   - Free cells: not under a symbol, not inside an obstruction area, not under the info box.
+   - About a third of the free cells left blank, in irregular runs.
+   - Weak / fair / nutrient-rich dots in about the sector A proportions; fair and nutrient-rich come in small rectangular clusters.
+   - Agricultural areas filled with nutrient-rich dots.
+   - Dry soil cells scattered at random in short runs.
+   - Every random choice comes from a **seeded generator keyed by sector and cell**, so the output is stable between exports and changes only where the humans map changes.
+2. **Tune against sector A:** run the generator on the humans sector A and compare it with the designer's tile `294:78312`. Check the counts per dot type, the cluster sizes, the blank share and where clusters sit relative to patches and obstructions. Then look at both side by side. This run is for tuning only: the site always uses the designer's sector A.
+3. **Seams:** the lattice and clusters run continuously across sector borders, including the borders with the designer's sector A.
+4. **Designer sectors win:** if a tile in `294:63390` (or its `focus` copy) is drawn in the hogweed style (it has soil dot ellipses), the export uses it verbatim in place of the generated one, so the designer can take over sector by sector with no code change. Print which sectors were drawn and which generated.
+5. **Review:** screenshots of the whole hogweed map at 1X and of each sector B–F at 2X, next to the humans view of the same sector. Show them to you; adjust; merge only after your OK.
+
+- **Done when:** you approve the screenshots; a re-export reproduces the same `hogweed.svg` byte for byte; the tests pass.
+- *Cut line:* the seams (a visible change of texture at sector borders is acceptable for a demo).
 
 ---
 
@@ -297,6 +400,8 @@ Seed patches = `patches.geometry.json` (position, size, kind) merged with `patch
 - [x] Edit a patch's details, add a memory and a message, reload, all still there. *(Phase 4, Firefox)*
 - [x] Reset demo data restores the original map. *(Phase 4, Firefox)*
 - [ ] Looks right at 1366 and 1920 widths in Chrome and Safari.
+- [x] The view switch turns the map into the hogweed view and back, keeping the position and the open patch; a reload keeps the view. *(Phase 6, Firefox)*
+- [ ] The whole hogweed map, every sector, reads like the designer's sector A. *(Phase 7)*
 
 ---
 
@@ -308,7 +413,8 @@ hogweed-paths/
 ├─ design/figma/            # raw node JSON from the export (committed)
 ├─ docs/research/           # R1–R2 write-ups
 ├─ public/fonts/            # WOFF2 (Inter; Constrictor only if the licence allows)
-├─ public/map/base.svg      # map base layer
+├─ public/map/base.svg      # map base layer, humans view
+├─ public/map/hogweed.svg   # map base layer, hogweed view (Phase 6; soil from Phase 7)
 ├─ scripts/figma-export.ts  # REST export + post-processing
 ├─ src/
 │  ├─ assets/svg/           # icons, illustrations
@@ -329,7 +435,9 @@ hogweed-paths/
 
 | Risk | Mitigation |
 |---|---|
-| Figma REST limits on the Starter plan | Few batched calls, outputs committed. Fallback: manual export using a checklist. |
+| Figma REST limits on the Starter plan | Few batched calls, outputs committed. Fallback: manual export using a checklist. **Hit on 2026-12-14:** render calls got a 429 with Retry-After ≈ 81 h while `GET file` still worked. Phase 6 draws the SVGs from the file JSON, so an export needs only `GET file`. |
+| The hogweed view of sectors B–F is invented, not designed | Rules taken from the designer's sector A and confirmed by you (section 14). The soil is generated by a seeded generator and reviewed by you before merging (Phase 7). Designer-drawn sectors replace generated ones automatically. |
+| The designer restructures frames between sessions (sector A changed structure twice on 2026-12-13) | Each map session starts by fetching the file and checking the ids in sections 2 and 14. Patch ids carry over by position when node ids change (Phase 6). |
 | Map SVG is messy (unnamed layers, patches hard to tell apart) | R1 classifies layers by shape and size, not only by name. Fallback: you rename or group the patch layers in Figma (e.g. a "patches" group). |
 | Pan/zoom is slow with about 2,700 SVG nodes | ✅ Settled by R2: the base layer is about 450 elements, and pan and zoom were smooth in Chrome, Edge and Firefox. Fallback: CSS-transform wrapper with `will-change` during gestures (not a PNG). |
 | Free heading font looks noticeably different from Constrictor (Constrictor XWide is very wide) | Tune letter spacing per style. It's acceptable for a prototype, and swapping in Constrictor later is one change. |
@@ -355,6 +463,8 @@ Step 0       Step 1        Step 2 (parallel)        Step 3 (parallel)           
 
 **Critical path** (decides when the demo is ready): Phase 0 → R1 → R2 + Phase 3 → Phase 4 → Phase 5. A delay in Phase 1 or Phase 2 doesn't hold up the map, as long as Phase 1 merges before Phase 3 needs the page header.
 
+**Since the map redesign (2026-12-14):** Phase 4 → **Phase 6** (map views) → **Phase 7** (hogweed soil) → Phase 5 (polish, go public). One session each, one after the other: Phase 7 needs Phase 6's export and hogweed layer, and Phase 5 checks the finished map.
+
 ### Steps
 
 | Step | Session | Work | Needs before it can start | Runs alongside |
@@ -366,7 +476,9 @@ Step 0       Step 1        Step 2 (parallel)        Step 3 (parallel)           
 | 3 | **D** | ✅ **Phase 2**: static pages. Ask first which pages are stable. | Phase 1 merged, R1 merged (illustration SVGs, tokens) | E |
 | 3 | **E** | ✅ **R2** (first hour), then ✅ **Phase 3**: map view. | Phase 1 merged (header), R1 merged (`base.svg`, patch data) | D |
 | 4 | **F** | ✅ **Phase 4**: map editing. | Phase 3 merged | D, if Phase 2 isn't finished yet |
-| 5 | **G** | **Phase 5**: polish, cross-browser, README. | Everything merged | — |
+| 5 | **H** | **Phase 6**: map views (export without renders, new frames, view switch, conditions strip, hogweed layer without soil). | Phase 4 merged ✅ | — |
+| 6 | **I** | **Phase 7**: hogweed soil for sectors B–F, your review. | Phase 6 merged | — |
+| 7 | **G** | **Phase 5**: polish, cross-browser, README, go public. | Everything merged | — |
 | any | — | **Re-export from Figma** when the design changes: `npm run figma:export`, review the change summary, commit. | R1 merged | Anything; then rebase the open branches |
 
 ### How parallel sessions avoid getting in each other's way
@@ -424,10 +536,114 @@ Things in the Figma file that are wrong, unfinished or surprising, and how the s
 | The whole map | Three "down" tiles below y = 1920 (clipped, never seen) and a second "right up" tile hidden under the first. | Skipped by the export. | Delete. |
 | The whole map | Layer names can't be trusted: "hogweed S" is used for active patches and also for the umbel and half-disc symbols. | The export classifies patches by shape. | Name patch layers `P<n>` (also pins their ids) or put them in a "patches" group. |
 | The whole map | Each tile has its own baked-in info box ("Zone M34 – A, Zoom 2X", compass). | Removed from `base.svg`; rebuilt as UI. | — |
-| Map page | Place labels (`p5`, `oak trees alley`, `spc-a1…`, `CLF–A1…`) exist only in the map page design, sector A, not in the whole map. | Exported from the map page; only sector A has labels. | Add labels to the whole map if other sectors need them. |
+| Map page | Place labels (`p5`, `oak trees alley`, `spc-a1…`, `CLF–A1…`) exist only in the map page design, sector A, not in the whole map. **Since 2026-12-13:** the labels (except `p5`) are in the whole map's sector A component; `p5` is gone from the map. | Read from the whole map since Phase 6 (22 labels, sectors A and B); P5 kept by position. The map page frames still show some older texts (`CLF-A2` where the whole map says `RF-A3`). | Update the page frames' labels, or leave them: the whole map wins. |
+| The whole map (2026-12-13) | Sector A is a component (`294:73105`) placed in the whole map; the map pages show instances of it. Cleaner than before, but its node ids are all new. | Phase 6 matches patches to the previous export by position. | — |
+| The whole map hogweed | Only sector A is drawn in the hogweed style, and it sits inside `focus` (`294:75776`), which holds a second full copy of every tile; the top-level tiles are humans copies. | Sector A used verbatim; B–F generated (Phases 6–7). | Draw more sectors whenever wanted: the export picks them up. |
+| The whole map hogweed, sector A | One stray 16 px grey dot at (1872, 632), left over from an earlier version that had more of them. | Kept (the tile is used verbatim). | Delete if unintended. |
+| Humans sector A | The layers named `water` were drawn with horizontal stripes (the legend's Biomass) until 2026-12-13; the latest file draws them with vertical stripes (Water Collection). | No effect: both become obstructions in the hogweed view. | Fixed. |
+| The whole map (2026-12-13) | Several tiles' info boxes say "Patch M34 – A" (copied from sector A). | Sectors are named by position. | Fix the sector letters. |
+| The whole map hogweed, sector A | P7 (the patch at (1060, 260)) is deleted in the hogweed tile but still on the humans map. | The patch layer draws it in both views. | Confirm which is intended. |
+| Map frames (2026-12-13) | The zoom buttons are drawn as two 80 px cells beside the info box. | The site keeps its 40 px stacked buttons from Phase 3. | — (the site could follow in Phase 5) |
+| Map, "super patch" | A filled circle with a dot (home humans signs legend) looks like an active patch to the export. | Drawn as a plain active patch ring. | Say if it needs its own look. |
+| Canvas above the whole map | Loose texts `RF`, `CF`, `WC`, `SPC`, `M`, `AA`, `RP`, `CI` (`294:72405` … `294:72448`), top level, just above sector B. | Ignored (`ignoredTopLevel`). | Delete or move into a frame. |
+| Hogweed signs legend | Grey and white soil dots are both labelled "Fair Soil (FS)". Grey is **Weak Soil**. | Weak Soil (section 14). | Being fixed by the designer. |
+| Sign legends | The hogweed legend says "**Died** Patch (DP)", the humans legend "**Dried** Patch (DP)". The humans legend runs two captions together: "Facility (CLF)Residential Facility (RF)". | Not used by the site yet (home not redone). | Check the spelling; split the caption. |
+| Hogweed view frame | No "©hogweed paths" in the footer. | Shared footer, unchanged. | Add it back. |
+| File (2026-12-13) | The old home, the legend frame and every node the home illustrations and icons were exported from are gone. | Committed SVGs kept (Phase 6 makes the export keep them). | — |
 | Map, add patch | The 4 patch colours exist only as palette swatches; no coloured patch is drawn on the map. | Ring and dot in the colour (open question 5). | Draw one. |
 | Map, add patch | No selected state for the sizes and swatches in the palette. | Provisional green outline and label (`src/map/AddPatchPalette.module.css`). | Draw one. |
 | Map, add patch | The 4th swatch is 110 px below the 3rd; the others are 100 px apart. | All 100 px apart. | Align them. |
 | Map panel | No design for edit mode, the memory and message forms, or deleting a patch. | Plain provisional forms (`src/map/SidePanel.module.css`, "Forms"). | Design them if they will be shown. |
-| Legend | A second copy of the legend (`214:18474`). | Ignored. | Delete one. |
+| Legend | A second copy of the legend (`214:18474`). | Ignored. | Delete one. *(Both copies are gone since 2026-12-13.)* |
 | File | The original share link (`node-id=214-15182`) points to a node that no longer exists. | — | Share a new link if needed. |
+
+---
+
+## 14. The hogweed view
+
+Specification for Phases 6 and 7. Derived from the designer's hogweed sector A (`294:78312` in "the whole map hogweed" `294:63390`), the hogweed signs legend (home frame `214:28969`) and your answers of 2026-12-14. Re-check it against Figma at the start of each session.
+
+### Concept
+
+The **humans view** maps what people built, named and keep watch over: facilities, labels, observation spots, the paths they track, forests and water as features of their landscape. The **hogweed view** is the same ground as the plant senses it: where it can root, how good the soil is, and where its kin grow. Everything that only means something to people disappears or loses its identity:
+- Buildings and fields become anonymous **obstructions**.
+- Names, observation spots and tracked paths vanish.
+- **Cleaned patches** vanish: to the plant they are simply gone.
+- The **hogweed patches** stay exactly where they are, the one layer both worlds share.
+- What is new is the **soil**: a lattice of dots showing how weak, fair or nutrient-rich each spot is, plus patches of dry soil.
+- Under the map, the conditions strip shows the plant's conditions (photosynthesis, drought, CO₂, its cycle) instead of the human ones (day, wind, sun, pollen).
+
+### Hogweed signs legend (home frame `214:28969`)
+
+| Group | Signs |
+|---|---|
+| Hogweed Patch | Hogweed Patch (P): ring with a dot. Super Patch (SP): solid disc. Recovering Patch (RP): half-filled ring. Antimoneia (A): leaf in a circle. Died Patch (DP): empty ring. |
+| Space | **Obstruction (OB):** outlined square. **Waterlogged Soil (WS):** square with diagonal hatching. **Dry Soil (DS):** square with a faint fill. **Weak Soil:** grey dots `#DAE0E5` (labelled "Fair Soil (FS)" in Figma; to be fixed). **Fair Soil (FS):** white dots. **Nutrient-Rich Soil (NRS):** green dots `#B2FFB2`. |
+| Ecology | Droughts, Strong Photosynthesis, Weak Photosynthesis, Pollination, Carbon Dioxide (CO₂), Oxygen (O₂), Cycle Timeline, Chemical Contamination, Biomass Change, Erosion, Strong Connection. Only 4 appear on the map page, in the strip. |
+
+Waterlogged Soil has no source on the map (water collection is an obstruction), so it is not used. It stays in the legend only.
+
+### Symbol rules: humans sign → hogweed view
+
+Measured by matching every element of humans sector A (`294:73105`) with the hogweed sector A (`294:78312`). Sectors B–F follow the same rules (Phase 6), with your decisions for the signs sector A doesn't contain.
+
+| Humans view | Hogweed view | Source |
+|---|---|---|
+| Hogweed patch (ring with a dot), all sizes: 40, 80, 160 | Same, same place | Sector A |
+| Super patch (solid disc in a ring), recovering patch (half disc), dried patch (empty ring), Antimoneia (leaf in a circle, 80×80) | Same, same place | Sector A |
+| Infertile patch (ring with a small ring) | Dried patch (empty ring) | Sector A (1 of 2; the other was removed) |
+| Biodiversity Recovery (V lines in a circle), Biodiversity Loss (X in a circle) | Removed | Sector A |
+| Cleaned patch (16 px solid dot) | Removed | Sector A |
+| Observation spot (X, groups named `p`), hogweed path (arrows), place labels and their background boxes, info box | Removed | Sector A |
+| Facilities: housing / CLF / residential (triangles), production / SPC (squares), and in B–F also recycling (square with X), market (square with a square), government, communal (inverted triangle), physical barrier | **Obstruction:** one outlined 40×40 square (2 px white stroke, no fill) per 40-unit cell of the facility's footprint, e.g. 4 triangles → 4 squares in a row | Sector A for housing and production; the rest by the same rule |
+| Biomass areas (horizontal stripes, e.g. Oak Trees Alley, `nature` frames) | **Obstruction area:** the same rectangle, `#C2C7CC` fill, 2 px white outline, no stripes, no soil inside | Sector A |
+| Water collection (vertical stripes, `water` frames and vertical `nature` frames) | Obstruction area, as for biomass | Sector A; confirmed by you |
+| Agricultural area (dot grids, `garden` frames) | **Nutrient-rich soil:** green dots on the lattice over the whole area, no outline | Your decision (Phase 7) |
+| Grid lines, zone outlines (`plan`) | Same | Sector A |
+
+**Recount by the Phase 6 export** (2026-12-13 23:25 file, per sector B / C / D / E / F): facilities → obstruction squares 18 / 10 / 22 / 24 / 10; biomass or water areas 1 / 2 / 1 / 1 / 1; agricultural areas left empty 1 / 0 / 1 / 0 / 0; infertile → dried 2 / 4 / 3 / 2 / 5; removed: cleaned dots 8 / 11 / 2 / 8 / 5, biodiversity signs 1 / 21 / 11 / 5 / 4, observation spots 4 / 4 / 4 / 5 / 3, paths 4 each, labels 12 / 1 / 0 / 0 / 0. Every symbol matched a rule.
+
+**Census of sectors B–F** (first estimate, before Phase 6), to check the rules cover everything:
+
+| Count | Signs |
+|---|---|
+| ~100 / 15 / 6 | Hogweed patches 40 / 80 / 160 |
+| 56 | Biodiversity Recovery |
+| 32 | Cleaned patch dots |
+| 19 | Observation spots |
+| 20 | Arrows |
+| 10 | Recovering patches |
+| ~55 | Production and housing frames |
+| 14 | Recycling |
+| ~14 | Market frames |
+| 2 | Government |
+| 2 | Gardens (agricultural) |
+| 8 | Nature (6 horizontal, 2 vertical) |
+| 5 | Info boxes |
+
+Anything the rules don't recognise must make the export **fail loudly**, with the node id and name, never be silently kept or dropped.
+
+### Soil (Phase 7)
+
+From the designer's sector A (`294:78312`):
+- **Lattice:** 40 map units, aligned with the map grid. One 8-unit dot at each cell centre: cell (c, r) has its centre at (40c + 20, 40r + 20).
+- **Where:** only on free cells. Free means not under any symbol (patch, obstruction, Antimoneia), not inside an obstruction area, and not under the info box (bottom left, 480×120 in a page view). Sector A has 906 free cells of 1,152; **563 have a dot and 38% are blank**.
+- **The blanks hug the symbols:** of the free cells next to a symbol (4-neighbour), only 19% have a dot; elsewhere 80% do. There are also a few larger blank runs away from symbols.
+- **Mix:** 421 weak (75%), 103 fair (18%), 39 nutrient-rich (7%).
+  - **Fair** comes in rectangular blocks 3–7 cells wide and 1–7 tall, plus 1-cell-wide vertical runs.
+  - **Nutrient-rich** comes in blocks 3 cells wide and 3–6 tall. In sector A one sits beside the water areas and one in the open.
+  - Weak fills the rest.
+- **Dry soil:** 40×40 cells with fill white at 20% opacity, a 2 px white outline and a weak-soil dot inside. Sector A has one run of 8 along the bottom of the biomass area. Elsewhere: **at random** (your decision), as a few short runs (2–8 cells) per sector, about 8 cells per sector, on free cells.
+- **Agricultural areas:** nutrient-rich dots on every cell of the area.
+- **Determinism:** every random choice comes from a seeded generator keyed by sector and cell (e.g. a hash of `sector:c:r`). Re-exports then give the same `hogweed.svg` unless the humans map changes there.
+
+### Patches, panel and editing in the hogweed view
+
+No separate design, so (default, 2026-12-14) the same as in the humans view:
+- The React patch layer draws the active patches, the selection and new patches.
+- Clicking opens the same side panel; "Add a patch" and editing work.
+- Cleaned patches (solid dots) are hidden.
+- Place labels are hidden.
+- The info box, zoom and pan are unchanged.
+
+The view is in the URL (`?view=hogweed`), not in the store.

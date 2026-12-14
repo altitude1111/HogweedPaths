@@ -9,9 +9,11 @@
 // Ids are labels such as "P5". A patch keeps its label across re-exports because the
 // label is stored with its Figma node id in patches.geometry.json. Priority:
 //   1. layer name "P5" set in Figma
-//   2. a "p5" label drawn next to the patch in the map page design
-//   3. the label from the previous export
-//   4. the next free number, in reading order (sector, then top to bottom, left to right)
+//   2. a "p5" place label drawn next to the patch on the map
+//   3. the label from the previous export, by Figma node id
+//   4. the label of the previous export's patch at the same place (centre within ±4 map units)
+//      and of the same size, when the node id is new (the designer rebuilt the layers)
+//   5. the next free number, in reading order (sector, then top to bottom, left to right)
 
 import { type FigmaNode, type Rect, solidHex, visiblePaints, walk } from './types.ts'
 
@@ -50,10 +52,14 @@ export interface MapScan {
   tiles: Tile[]
   skippedTiles: { id: string; name: string; reason: string }[]
   infoBoxIds: string[]
+  labels: MapLabel[]
   patches: FoundPatch[]
 }
 
 const INFO_BOX_TEXT = /^(.*Zone .*)\n\s*Patch\s+(.+?)\s*\n\s*Zoom/i
+
+/** The largest an info box ("legend A" or the "zoom" group around it) is drawn. */
+const INFO_BOX_MAX = { width: 500, height: 170 }
 
 function rel(b: Rect, origin: Rect): Rect {
   return { x: b.x - origin.x, y: b.y - origin.y, width: b.width, height: b.height }
@@ -91,7 +97,7 @@ function isCircle(b: Rect): boolean {
 }
 
 /** Ring with a dot: returns the dot, or undefined. */
-function ringDot(node: FigmaNode): FigmaNode | undefined {
+export function ringDot(node: FigmaNode): FigmaNode | undefined {
   const b = node.absoluteBoundingBox
   if (node.type !== 'FRAME' || !b || !isCircle(b)) return undefined
   if ((node.cornerRadius ?? 0) < b.width / 2 - 1) return undefined
@@ -110,7 +116,11 @@ function ringDot(node: FigmaNode): FigmaNode | undefined {
   return off <= 2 ? dot : undefined
 }
 
-function isCleanedDot(node: FigmaNode, parent: FigmaNode | undefined, tile: FigmaNode): boolean {
+export function isCleanedDot(
+  node: FigmaNode,
+  parent: FigmaNode | undefined,
+  tile: FigmaNode,
+): boolean {
   const b = node.absoluteBoundingBox
   if (node.type !== 'ELLIPSE' || !b || !isCircle(b)) return false
   if (b.width < 12 || b.width > 20) return false
@@ -125,27 +135,79 @@ function kindOf(node: FigmaNode, kindColors: Record<string, PatchKind>): PatchKi
   return (hex && kindColors[hex]) || 'white'
 }
 
-/** Reads the zone and sector from the "Ruropolis C21, Zone M34 / Patch M34 – A / Zoom 2X" box. */
-function readInfoBox(tile: FigmaNode): { ids: string[]; zone?: string; sector?: string } {
+/**
+ * The info boxes of a tile ("Ruropolis C21, Zone M34 / Patch M34 – A / Zoom 2X", compass and
+ * zoom buttons): for each such text, its largest ancestor that is still box-sized. Some boxes sit
+ * inside a tile's "grid h" group, so the group itself must not count as the box.
+ */
+export function readInfoBoxes(tile: FigmaNode): { ids: string[]; zone?: string; sector?: string } {
   const ids: string[] = []
   let zone: string | undefined
   let sector: string | undefined
-  for (const child of tile.children ?? []) {
-    let text: string | undefined
-    walk(child, (n) => {
-      if (n.type === 'TEXT' && n.characters && INFO_BOX_TEXT.test(n.characters)) text = n.characters
-    })
-    if (text) {
-      ids.push(child.id)
-      const m = INFO_BOX_TEXT.exec(text)!
+  const visit = (n: FigmaNode, path: FigmaNode[]) => {
+    if (n.visible === false) return
+    if (n.type === 'TEXT' && n.characters && INFO_BOX_TEXT.test(n.characters)) {
+      const box = path.find((a) => {
+        const b = a.absoluteBoundingBox
+        return b && b.width <= INFO_BOX_MAX.width && b.height <= INFO_BOX_MAX.height
+      })
+      if (box && !ids.includes(box.id)) ids.push(box.id)
+      const m = INFO_BOX_TEXT.exec(n.characters)!
       zone ??= m[1].trim()
       sector ??= m[2].trim()
+      return
     }
+    for (const c of n.children ?? []) visit(c, [...path, c])
   }
+  for (const c of tile.children ?? []) visit(c, [c])
   return { ids, zone, sector }
 }
 
-export function scanMap(map: FigmaNode, kindColors: Record<string, PatchKind>): MapScan {
+export interface MapLabel {
+  figmaId: string // the label's frame
+  text: string
+  x: number // text centre, map coordinates
+  y: number
+  width: number // text size
+  height: number
+  /** The background-coloured box behind the text, which breaks the lines under it. */
+  box: Rect
+  pinsPatch?: string // Figma id of the patch a "p5"-style label names
+}
+
+/**
+ * Place labels ("oak trees alley", "spc-a2", "Rf–A1"): frames filled with the tile background
+ * colour that hold a single text. Their position relative to the map is their map position.
+ */
+export function readLabels(tile: FigmaNode, origin: Rect): MapLabel[] {
+  const bg = solidHex(visiblePaints(tile.fills)[0])
+  const labels: MapLabel[] = []
+  walk(tile, (n) => {
+    if (n.visible === false) return false
+    if (n === tile || n.type !== 'FRAME' || !n.absoluteBoundingBox) return
+    const kids = (n.children ?? []).filter((c) => c.visible !== false)
+    const fill = solidHex(visiblePaints(n.fills)[0])
+    if (kids.length !== 1 || kids[0].type !== 'TEXT' || !bg || fill !== bg) return
+    const t = kids[0]
+    if (!t.characters?.trim() || !t.absoluteBoundingBox || INFO_BOX_TEXT.test(t.characters)) return
+    const b = rel(t.absoluteBoundingBox, origin)
+    const box = rel(n.absoluteBoundingBox, origin)
+    labels.push({
+      figmaId: n.id,
+      text: t.characters.trim(),
+      x: round(b.x + b.width / 2),
+      y: round(b.y + b.height / 2),
+      width: round(b.width),
+      height: round(b.height),
+      box: { x: round(box.x), y: round(box.y), width: round(box.width), height: round(box.height) },
+    })
+    return false
+  })
+  return labels
+}
+
+/** The visible tiles of a map frame, with the reasons the others are left out. */
+export function mapTiles(map: FigmaNode): Pick<MapScan, 'tiles' | 'skippedTiles' | 'infoBoxIds'> {
   const origin = map.absoluteBoundingBox!
   const bounds: Rect = { x: 0, y: 0, width: origin.width, height: origin.height }
   const tiles: Tile[] = []
@@ -174,41 +236,78 @@ export function scanMap(map: FigmaNode, kindColors: Record<string, PatchKind>): 
       skippedTiles.push({ id: node.id, name: node.name, reason: `covered by ${cover.id}` })
       return
     }
-    const info = readInfoBox(node)
+    const info = readInfoBoxes(node)
     infoBoxIds.push(...info.ids)
-    tiles.push({ node, x: b.x, y: b.y, zone: info.zone, sector: info.sector })
+    tiles.push({ node, x: b.x, y: b.y, zone: info.zone, sector: sectorAt(b, info.zone) })
   })
+  return { tiles, skippedTiles, infoBoxIds }
+}
 
+/**
+ * Sector name by position: A B C on the top row, D E F below, as named in the zone ("M34 – A").
+ * Not read from the info boxes: since 2026-12-13 several tiles carry a copy of sector A's box.
+ */
+export function sectorAt(b: Rect, zone: string | undefined): string | undefined {
+  const col = Math.round(b.x / 1920)
+  const row = Math.round(b.y / 960)
+  if (col < 0 || col > 2 || row < 0 || row > 1) return undefined
+  const code = zone && /Zone\s+(\S+)/.exec(zone)?.[1]
+  const letter = 'ABCDEF'[row * 3 + col]
+  return code ? `${code} – ${letter}` : letter
+}
+
+/** Patches (ring with a dot, or solid dot) in one tile, in map coordinates. */
+export function findPatches(
+  tile: Tile,
+  origin: Rect,
+  kindColors: Record<string, PatchKind>,
+  skip: Set<string>,
+): FoundPatch[] {
   const patches: FoundPatch[] = []
+  walk(tile.node, (n, parent) => {
+    if (n.visible === false || skip.has(n.id)) return false
+    const b = n.absoluteBoundingBox
+    if (!b) return
+    const r = rel(b, origin)
+    const cx = r.x + r.width / 2
+    const cy = r.y + r.height / 2
+    if (cx < 0 || cy < 0 || cx > origin.width || cy > origin.height) return
+    const dot = ringDot(n)
+    if (dot || isCleanedDot(n, parent, tile.node)) {
+      patches.push({
+        figmaId: n.id,
+        layerName: n.name,
+        x: round(cx),
+        y: round(cy),
+        d: round(r.width),
+        size: dot ? sizeClass(r.width) : '1x',
+        status: dot ? 'active' : 'cleaned',
+        kind: kindOf(dot ?? n, kindColors),
+        zone: tile.zone,
+        sector: tile.sector,
+      })
+      return false
+    }
+  })
+  return patches
+}
+
+export function scanMap(map: FigmaNode, kindColors: Record<string, PatchKind>): MapScan {
+  const origin = map.absoluteBoundingBox!
+  const { tiles, skippedTiles, infoBoxIds } = mapTiles(map)
   const skip = new Set(infoBoxIds)
-  for (const tile of tiles) {
-    walk(tile.node, (n, parent) => {
-      if (n.visible === false || skip.has(n.id)) return false
-      const b = n.absoluteBoundingBox
-      if (!b) return
-      const r = rel(b, origin)
-      const cx = r.x + r.width / 2
-      const cy = r.y + r.height / 2
-      if (cx < 0 || cy < 0 || cx > bounds.width || cy > bounds.height) return
-      const dot = ringDot(n)
-      if (dot || isCleanedDot(n, parent, tile.node)) {
-        patches.push({
-          figmaId: n.id,
-          layerName: n.name,
-          x: round(cx),
-          y: round(cy),
-          d: round(r.width),
-          size: dot ? sizeClass(r.width) : '1x',
-          status: dot ? 'active' : 'cleaned',
-          kind: kindOf(dot ?? n, kindColors),
-          zone: tile.zone,
-          sector: tile.sector,
-        })
-        return false
-      }
-    })
+  const labels = tiles.flatMap((t) => readLabels(t.node, origin))
+  for (const l of labels) skip.add(l.figmaId)
+  const patches = tiles.flatMap((t) => findPatches(t, origin, kindColors, skip))
+  return {
+    width: origin.width,
+    height: origin.height,
+    tiles,
+    skippedTiles,
+    infoBoxIds,
+    labels,
+    patches,
   }
-  return { width: origin.width, height: origin.height, tiles, skippedTiles, infoBoxIds, patches }
 }
 
 function round(v: number): number {
@@ -216,55 +315,6 @@ function round(v: number): number {
 }
 
 const LABEL = /^\s*p\s*[-–]?\s*(\d+)\s*$/i
-
-export interface MapLabel {
-  figmaId: string
-  text: string
-  x: number // centre, map coordinates
-  y: number
-  width: number
-  height: number
-  pinsPatch?: string // Figma id of the patch a "p5"-style label names
-}
-
-/**
- * The map tiles inside a design viewport: children that copy a tile of "the whole map"
- * (same name and size). The rest of the viewport (e.g. the side panel) is page UI.
- */
-export function viewportTiles(viewport: FigmaNode, map: FigmaNode): FigmaNode[] {
-  const names = new Set((map.children ?? []).map((c) => c.name))
-  return (viewport.children ?? []).filter((c) => {
-    const b = c.absoluteBoundingBox
-    return names.has(c.name) && b && Math.round(b.width) === 1920 && Math.round(b.height) === 960
-  })
-}
-
-/**
- * Text labels drawn on the map tiles of a design viewport ("p5", "spc-a2", "CLF–A1").
- * The viewport shows the tiles at the same offsets as "the whole map", so a label's
- * position relative to the viewport is its map position.
- */
-export function readDesignLabels(viewport: FigmaNode, map: FigmaNode): MapLabel[] {
-  const origin = viewport.absoluteBoundingBox!
-  const labels: MapLabel[] = []
-  for (const tile of viewportTiles(viewport, map)) {
-    walk(tile, (n) => {
-      if (n.visible === false) return false
-      if (n.type !== 'TEXT' || !n.characters?.trim() || !n.absoluteBoundingBox) return
-      if (INFO_BOX_TEXT.test(n.characters)) return
-      const b = rel(n.absoluteBoundingBox, origin)
-      labels.push({
-        figmaId: n.id,
-        text: n.characters.trim(),
-        x: round(b.x + b.width / 2),
-        y: round(b.y + b.height / 2),
-        width: round(b.width),
-        height: round(b.height),
-      })
-    })
-  }
-  return labels
-}
 
 /** Pins "p5"-style labels to the nearest patch (label centre to patch edge, within maxDistance). */
 export function pinsFromLabels(
@@ -293,49 +343,70 @@ export function pinsFromLabels(
   return pins
 }
 
+/** How far, in map units, a rebuilt patch may sit from where it was and still keep its id. */
+export const POSITION_TOLERANCE = 4
+
 export interface AssignResult {
   patches: PatchGeometry[]
   warnings: string[]
+  /** How each patch got its id. */
+  counts: { name: number; label: number; node: number; position: number; new: number }
 }
 
 export function assignIds(
   found: FoundPatch[],
-  previous: Map<string, string>,
+  previous: PatchGeometry[],
   designPins: Map<string, string>,
 ): AssignResult {
   const warnings: string[] = []
   const taken = new Map<string, string>() // label -> figmaId
   const ids = new Map<string, string>() // figmaId -> label
+  const counts = { name: 0, label: 0, node: 0, position: 0, new: 0 }
 
-  const claim = (figmaId: string, label: string, source: string) => {
+  const claim = (figmaId: string, label: string, source: keyof typeof counts, why: string) => {
     if (ids.has(figmaId)) return
     const owner = taken.get(label)
     if (owner && owner !== figmaId) {
-      warnings.push(
-        `${label} (${source}) for ${figmaId} is already used by ${owner}; ${figmaId} gets another id`,
-      )
+      if (source !== 'position')
+        warnings.push(
+          `${label} (${why}) for ${figmaId} is already used by ${owner}; ${figmaId} gets another id`,
+        )
       return
     }
     taken.set(label, figmaId)
     ids.set(figmaId, label)
+    counts[source]++
   }
 
   for (const p of found) {
     const m = LABEL.exec(p.layerName)
-    if (m) claim(p.figmaId, 'P' + Number(m[1]), 'Figma layer name')
+    if (m) claim(p.figmaId, 'P' + Number(m[1]), 'name', 'Figma layer name')
   }
   for (const p of found) {
     const pin = designPins.get(p.figmaId)
-    if (pin) claim(p.figmaId, pin, 'map page label')
+    if (pin) claim(p.figmaId, pin, 'label', 'map label')
+  }
+  const byNode = new Map(previous.map((p) => [p.figmaId, p.id]))
+  for (const p of found) {
+    const prev = byNode.get(p.figmaId)
+    if (prev) claim(p.figmaId, prev, 'node', 'previous export')
   }
   for (const p of found) {
-    const prev = previous.get(p.figmaId)
-    if (prev) claim(p.figmaId, prev, 'previous export')
+    if (ids.has(p.figmaId)) continue
+    const match = previous.find(
+      (q) =>
+        !taken.has(q.id) &&
+        q.size === p.size &&
+        q.status === p.status &&
+        Math.abs(q.x - p.x) <= POSITION_TOLERANCE &&
+        Math.abs(q.y - p.y) <= POSITION_TOLERANCE,
+    )
+    if (match) claim(p.figmaId, match.id, 'position', 'same place in the previous export')
   }
 
   // New patches take the lowest free number. Labels from the previous export stay
   // reserved even if their patch is gone, so stale hand-written content is not reattached.
-  const reserved = new Set([...taken.keys(), ...previous.values()])
+  const reserved = new Set([...taken.keys(), ...previous.map((p) => p.id)])
   let next = 1
   const order = [...found].sort(
     (a, b) => (a.sector ?? '').localeCompare(b.sector ?? '') || a.y - b.y || a.x - b.x,
@@ -344,10 +415,10 @@ export function assignIds(
     if (ids.has(p.figmaId)) continue
     while (reserved.has('P' + next)) next++
     reserved.add('P' + next)
-    claim(p.figmaId, 'P' + next, 'new')
+    claim(p.figmaId, 'P' + next, 'new', 'new')
   }
 
   const patches = order.map((p) => ({ id: ids.get(p.figmaId)!, ...p }))
   patches.sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)))
-  return { patches, warnings }
+  return { patches, warnings, counts }
 }

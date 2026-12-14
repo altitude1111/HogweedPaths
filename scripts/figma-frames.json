@@ -1,12 +1,23 @@
 {
-  "$comment": "Hand-maintained list of the Figma nodes the export uses, by node id. If a frame is replaced in Figma, update its id here and rerun `npm run figma:export`. The export prints any id that no longer exists and any new top-level frame on Page 1 that is not listed.",
+  "$comment": "Hand-maintained list of the Figma nodes the export uses, by node id. If a frame is replaced in Figma, update its id here and rerun `npm run figma:export`. The export prints any id that no longer exists and any new top-level frame on Page 1 that is not listed. An illustration whose node is gone keeps its committed file (with a warning), so pages built from it keep working.",
   "page": "0:1",
   "pages": [
-    { "id": "214:14255", "slug": "home", "route": "/" },
+    {
+      "id": "214:28275",
+      "slug": "home-humans-signs",
+      "route": "not scheduled (home with the humans signs legend)"
+    },
+    {
+      "id": "214:28969",
+      "slug": "home-hogweed-signs",
+      "route": "not scheduled (home with the hogweed signs legend)"
+    },
     { "id": "124:31067", "slug": "atlas", "route": "/atlas" },
     { "id": "132:33650", "slug": "mothers-tales", "route": "/atlas/mothers-tales" },
-    { "id": "59:5778", "slug": "map", "route": "/map" },
+    { "id": "214:20988", "slug": "map-humans", "route": "/map" },
+    { "id": "59:5778", "slug": "map", "route": "/map?patch=P5" },
     { "id": "120:21220", "slug": "map-add-patch", "route": "/map (add patch mode)" },
+    { "id": "214:29647", "slug": "map-hogweed", "route": "/map?view=hogweed" },
     { "id": "132:34713", "slug": "artifacts", "route": "/artifacts" },
     { "id": "132:34965", "slug": "cleaning", "route": "/cleaning" },
     { "id": "132:35153", "slug": "answers", "route": "/answers" },
@@ -14,46 +25,23 @@
   ],
   "map": {
     "id": "96:6965",
-    "$comment": "designViewports: the map viewports inside the map page frames. Their tiles copy the whole map, so the node JSON keeps only what differs from the whole map. labelViewports: viewports whose tile text (`p5`, `spc-a2`) is exported as map labels; `p5`-style labels pin patch ids.",
-    "designViewports": ["76:2", "120:21221"],
-    "labelViewports": ["76:2"]
+    "$comment": "The humans base layer. Sector A is a component placed in it; the map page frames show instances of that component, which the committed node JSON keeps only as stubs. Place labels are the frames holding one TEXT on the tile background colour."
   },
-  "legend": { "id": "111:13443" },
+  "hogweedMap": {
+    "id": "294:63390",
+    "$comment": "Source of the hogweed base layer. A tile drawn in the hogweed style (it has soil dots) is used verbatim for its sector, wherever it sits in this frame (sector A is in `focus`); every other sector is generated from the humans tile by scripts/figma/hogweed.ts."
+  },
   "ignoredTopLevel": [
-    "214:18474",
-    "214:20305",
-    "214:20306",
-    "214:20307",
-    "214:20308",
-    "214:20309",
-    "214:20310",
-    "214:20311",
-    "214:20312",
-    "214:20313",
-    "214:20314",
-    "214:20315",
-    "214:20316",
-    "214:19422",
-    "214:19429",
-    "214:19478",
-    "214:19527",
-    "214:14271",
-    "212:4261"
-  ],
-  "icons": [
-    { "id": "111:13750", "name": "patch" },
-    { "id": "111:13767", "name": "cleaned-patch" },
-    { "id": "111:13754", "name": "biodiversity-recovery" },
-    { "id": "111:13770", "name": "detected-spot" },
-    { "id": "111:13775", "name": "path" },
-    { "id": "111:13778", "name": "learning-centre" },
-    { "id": "111:13781", "name": "recycling" },
-    { "id": "111:13784", "name": "supply-market" },
-    { "id": "111:13786", "name": "non-living-community-centre" },
-    { "id": "111:13744", "name": "supply-production-centre" },
-    { "id": "111:13760", "name": "community-living-facility" },
-    { "id": "111:13446", "name": "forest" },
-    { "id": "111:13646", "name": "river" }
+    "294:72405",
+    "294:72406",
+    "294:72407",
+    "294:72408",
+    "294:72409",
+    "294:72413",
+    "294:72417",
+    "294:72448",
+    "212:4261",
+    "275:58450"
   ],
   "illustrations": [
     { "id": "214:14632", "name": "home-motif-umbel" },
@@ -90,38 +78,76 @@
     { "id": "214:19724", "name": "home-grid-14" },
     { "id": "214:19790", "name": "home-grid-15" },
     { "id": "214:20220", "name": "home-grid-16" },
-    { "id": "165:2", "name": "mothers-tales-loop" }
+    { "id": "165:2", "name": "mothers-tales-loop" },
+    { "id": "294:62449", "name": "strip-day-of-cycle" },
+    { "id": "294:62443", "name": "strip-wind-direction" },
+    { "id": "294:62441", "name": "strip-strong-sun" },
+    { "id": "294:62428", "name": "strip-pollen-release" },
+    { "id": "294:62594", "name": "strip-cycle-timeline" },
+    { "id": "294:62576", "name": "strip-strong-photosynthesis" },
+    { "id": "294:62582", "name": "strip-droughts" },
+    { "id": "294:63298", "name": "strip-carbon-dioxide" }
   ],
   "tokens": {
     "$comment": "Each token reads its value from one node, so a colour or type change in Figma flows through on the next export. paint: fill or stroke.",
     "colors": {
-      "bg": { "node": "124:31067", "paint": "fill" },
-      "line": { "node": "124:31122", "paint": "stroke" },
-      "map-grid": { "node": "96:9504", "paint": "stroke" },
-      "accent": { "node": "124:31146", "paint": "fill" },
-      "accent-dark": { "node": "214:14269", "paint": "fill" },
-      "selected": { "node": "94:4096", "paint": "fill" },
-      "patch-white": { "node": "124:27756", "paint": "fill" },
-      "patch-beige": { "node": "124:27764", "paint": "fill" },
-      "patch-mint": { "node": "124:27758", "paint": "fill" },
-      "patch-lavender": { "node": "124:27759", "paint": "fill" }
+      "bg": {
+        "node": "124:31067",
+        "paint": "fill"
+      },
+      "line": {
+        "node": "124:31122",
+        "paint": "stroke"
+      },
+      "map-grid": {
+        "node": "96:7319",
+        "paint": "stroke"
+      },
+      "accent": {
+        "node": "124:31146",
+        "paint": "fill"
+      },
+      "accent-dark": {
+        "node": "214:28294",
+        "paint": "fill"
+      },
+      "selected": {
+        "node": "120:24339",
+        "paint": "fill"
+      },
+      "patch-white": {
+        "node": "124:27756",
+        "paint": "fill"
+      },
+      "patch-beige": {
+        "node": "124:27764",
+        "paint": "fill"
+      },
+      "patch-mint": {
+        "node": "124:27758",
+        "paint": "fill"
+      },
+      "patch-lavender": {
+        "node": "124:27759",
+        "paint": "fill"
+      }
     },
     "text": {
       "page-title": "124:31092",
-      "section-title": "214:15287",
+      "section-title": "214:28279",
       "tile-label": "132:33665",
-      "info-label": "214:14262",
-      "info-text": "214:14256",
+      "info-label": "214:28283",
+      "info-text": "214:28276",
       "counter": "124:31146",
-      "body": "214:14277",
-      "symbol-caption": "214:15345",
+      "body": "214:28295",
+      "symbol-caption": "214:28472",
       "panel-heading": "124:27701",
       "panel-label": "124:27700",
       "panel-text": "124:27703",
       "panel-author": "124:27711",
       "panel-action": "124:27715",
-      "map-label": "111:13433",
-      "map-info": "96:7051",
+      "map-label": "294:72966",
+      "map-info": "294:73023",
       "footer": "128:31372"
     }
   }

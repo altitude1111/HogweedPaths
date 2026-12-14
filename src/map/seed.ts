@@ -20,7 +20,15 @@ export interface MapGeometry {
   map: { width: number; height: number }
   sectors: { sector: string; zone: string; x: number; y: number; width: number; height: number }[]
   patches: PatchGeometry[]
-  labels: { text: string; x: number; y: number; width: number; height: number; patchId?: string }[]
+  labels: {
+    text: string
+    x: number
+    y: number
+    width: number
+    height: number
+    box: { x: number; y: number; width: number; height: number }
+    patchId?: string
+  }[]
 }
 
 export const mapGeometry: MapGeometry = geometry

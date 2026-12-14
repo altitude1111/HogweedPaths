@@ -17,6 +17,7 @@ export interface Color {
 export interface Paint {
   type: string
   visible?: boolean
+  blendMode?: string
   opacity?: number
   color?: Color
 }
