@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12; updated 2026-12-14 for the map redesign (humans view and hogweed view). Phase 0, Phase 1, R1, Phase 2, R2, Phase 3, Phase 4 and Phase 6 done (Phase 4 merged 2026-12-13, PR #7; Phase 6 done 2026-12-14 on branch `phase-6-map-views`, not merged yet). **Next: Phase 7 (hogweed soil and the rest of the hogweed map), then Phase 5 (polish, go public), each in its own session.** The hogweed view is specified in section 14. Things in the Figma file that need fixing or working around: section 13.
+Status: draft v1, 2026-12-12; updated 2026-12-14 for the map redesign (humans view and hogweed view). Phase 0, Phase 1, R1, Phase 2, R2, Phase 3, Phase 4 and Phase 6 done (Phase 4 merged 2026-12-13, PR #7; Phase 6 done 2026-12-14 on branch `phase-6-map-views`, not merged yet). Phase 7 built 2026-12-14 on branch `phase-7-hogweed-soil`, stacked on Phase 6, **waiting for your review of the soil screenshots**. **Next: your review of Phase 7, then Phase 5 (polish, go public).** The hogweed view is specified in section 14. Things in the Figma file that need fixing or working around: section 13.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -359,6 +359,17 @@ Generates the soil for sectors B–F so the whole hogweed map reads like the des
 
 - **Done when:** you approve the screenshots; a re-export reproduces the same `hogweed.svg` byte for byte; the tests pass.
 - *Cut line:* the seams (a visible change of texture at sector borders is acceptable for a demo).
+- 🔶 **Built 2026-12-14, waiting for your review** (branch `phase-7-hogweed-soil`, stacked on Phase 6, which wasn’t merged yet). Seams included. Notes:
+  - **Fetch:** `GET file` itself got a 429 this time (Retry-After 214,137 s ≈ 59 h, Dev/Full seat). The session worked from the cached file, the same 2026-12-13T23:25:52Z version Phase 6 exported. Rerun `npm run figma:export` once the limit clears, to pick up any designer changes.
+  - **Code:** `scripts/figma/soil.ts` (generator, drawing, statistics; `soil.test.ts`). `hogweed.ts` now records each generated tile's ground (symbols, obstruction areas, farmland), reads a designer tile back (`readDesignedTile()`), and `hogweedMap()` lays the whole map on one lattice and generates the soil once, so it runs on across sector borders. The rules and the `TUNING` numbers are in the header of `soil.ts`.
+  - **What sector A showed, beyond section 14:** the blank cells are a ring around patches and obstruction squares (distance 1 in all 8 directions: 1% of those cells have a dot, against 96% elsewhere). Obstruction areas don't blank their neighbours. One of the two water areas is lined with good soil (a nutrient-rich block beside its top, fair down both sides); the generator lines half of the areas the same way. The designer put soil under the bottom-left info-box corner too, so the generator does as well (section 14 said to leave it out).
+  - **Tuning check** (printed by every export): the generator run on the humans sector A gives 38% blank, weak 72% / fair 21% / nutrient-rich 7%, against the designer's 38% blank, 75% / 18% / 7%. Nutrient-rich clusters come out a little smaller (6–12 cells against 9–18), because some are cut by the blank rings.
+  - **Per sector:** B–F have 27–52% blank (F is crowded with patches). Fair is 8–15%, nutrient-rich 3–18% (B and D carry farmland: one solid block of nutrient-rich dots each, 6×11 and 12×10 cells), and dry soil 4–13 cells each. Farmland gets every cell, as decided, with no blank ring (no symbol sits in or next to it today).
+  - **Dry soil:** runs of 2–6 cells, three in four horizontal, never touching another run or a symbol.
+  - **Determinism:** two exports in a row give the same `hogweed.svg` byte for byte. `base.svg` and `patches.geometry.json` are unchanged by this phase.
+  - **Size:** `hogweed.svg` grew from 81 to 183 KB (1,087 elements). The generated dots are one path per colour per sector, not a circle each.
+  - **Designer sectors win:** as in Phase 6. The export prints which sectors are drawn and which generated, with a soil summary for each. A designer dot in a colour the soil doesn't know stops the export.
+  - **Checked** in the built site (Firefox, 1920 × 1080): hogweed view at 2X in sector E with a patch open, and at 1X. Review screenshots (humans view above, hogweed view below, each sector at 2X; sector A also shows the generator's own version for comparison) were made outside the repo.
 
 ---
 
@@ -401,7 +412,7 @@ Seed patches = `patches.geometry.json` (position, size, kind) merged with `patch
 - [x] Reset demo data restores the original map. *(Phase 4, Firefox)*
 - [ ] Looks right at 1366 and 1920 widths in Chrome and Safari.
 - [x] The view switch turns the map into the hogweed view and back, keeping the position and the open patch; a reload keeps the view. *(Phase 6, Firefox)*
-- [ ] The whole hogweed map, every sector, reads like the designer's sector A. *(Phase 7)*
+- [ ] The whole hogweed map, every sector, reads like the designer's sector A. *(Phase 7 built; waiting for your review)*
 
 ---
 
@@ -627,7 +638,7 @@ Anything the rules don't recognise must make the export **fail loudly**, with th
 
 From the designer's sector A (`294:78312`):
 - **Lattice:** 40 map units, aligned with the map grid. One 8-unit dot at each cell centre: cell (c, r) has its centre at (40c + 20, 40r + 20).
-- **Where:** only on free cells. Free means not under any symbol (patch, obstruction, Antimoneia), not inside an obstruction area, and not under the info box (bottom left, 480×120 in a page view). Sector A has 906 free cells of 1,152; **563 have a dot and 38% are blank**.
+- **Where:** only on free cells. Free means not under any symbol (patch, obstruction, Antimoneia) and not inside an obstruction area. Sector A has 906 free cells of 1,152; **563 have a dot and 38% are blank**. (This first said "not under the info box" too, but the designer's tile has soil under the bottom-left corner, so Phase 7 fills it.)
 - **The blanks hug the symbols:** of the free cells next to a symbol (4-neighbour), only 19% have a dot; elsewhere 80% do. There are also a few larger blank runs away from symbols.
 - **Mix:** 421 weak (75%), 103 fair (18%), 39 nutrient-rich (7%).
   - **Fair** comes in rectangular blocks 3–7 cells wide and 1–7 tall, plus 1-cell-wide vertical runs.

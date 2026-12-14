@@ -29,7 +29,7 @@
   },
   "hogweedMap": {
     "id": "294:63390",
-    "$comment": "Source of the hogweed base layer. A tile drawn in the hogweed style (it has soil dots) is used verbatim for its sector, wherever it sits in this frame (sector A is in `focus`); every other sector is generated from the humans tile by scripts/figma/hogweed.ts."
+    "$comment": "Source of the hogweed base layer. A tile drawn in the hogweed style (it has soil dots) is used verbatim for its sector, wherever it sits in this frame (sector A is in `focus`); every other sector is generated from the humans tile by scripts/figma/hogweed.ts, with soil from scripts/figma/soil.ts."
   },
   "ignoredTopLevel": [
     "294:72405",
