@@ -28,6 +28,7 @@ import {
   ringDot,
   scanMap,
 } from './figma/patches.ts'
+import { formatStats } from './figma/soil.ts'
 import { optimizeSvg } from './figma/svg.ts'
 import {
   buildTokens,
@@ -530,6 +531,11 @@ async function main(): Promise<void> {
     )
   }
   const hogweed = hogweedMap(mapNode, scan.tiles, designed)
+  // Tuning check (PLAN.md, Phase 7): the generator run on every sector the designer drew,
+  // from the humans tile, next to the designer's own soil. Only printed, never drawn.
+  const tuning = hogweedMap(mapNode, scan.tiles, []).sectors.filter((s) =>
+    hogweed.sectors.some((d) => d.source === 'designer' && d.sector === s.sector),
+  )
   const hogweedSvg = optimizeSvg(
     drawSvg(hogweed.root, { text: 'error', skip: (n) => hogweedSkip.has(n.id) }).svg,
   )
@@ -644,14 +650,19 @@ async function main(): Promise<void> {
       const n = (kind: SymbolKind) => k[kind] ?? 0
       console.log(
         `  ${s.sector}: generated (${n('facility')} facilities -> obstruction squares, ` +
-          `${n('biomass or water')} biomass/water areas, ${n('agricultural area')} agricultural areas left empty, ` +
+          `${n('biomass or water')} biomass/water areas, ${n('agricultural area')} agricultural areas -> nutrient-rich, ` +
           `${n('infertile patch')} infertile -> dried; removed ${n('cleaned patch')} cleaned patches, ` +
           `${n('biodiversity recovery') + n('biodiversity loss')} biodiversity signs, ${n('observation spot')} observation spots, ` +
           `${n('hogweed path')} paths, ${n('place label')} labels)`,
       )
     }
+    console.log(`    soil: ${formatStats(s.soil)}`)
   }
   for (const line of designedReport) console.log(`  designer tile ${line}`)
+  for (const s of tuning)
+    console.log(
+      `  soil check, ${s.sector} generated from the humans tile (not used): ${formatStats(s.soil)}`,
+    )
   if (keptIllustrations.length)
     warnings.push(
       `${keptIllustrations.length} illustrations kept as committed: their nodes are gone from Figma (${keptIllustrations.join(', ')})`,
