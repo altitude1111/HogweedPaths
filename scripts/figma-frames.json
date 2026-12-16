@@ -2,16 +2,8 @@
   "$comment": "Hand-maintained list of the Figma nodes the export uses, by node id. If a frame is replaced in Figma, update its id here and rerun `npm run figma:export`. The export prints any id that no longer exists and any new top-level frame on Page 1 that is not listed. An illustration whose node is gone keeps its committed file (with a warning), so pages built from it keep working.",
   "page": "0:1",
   "pages": [
-    {
-      "id": "214:28275",
-      "slug": "home-humans-signs",
-      "route": "not scheduled (home with the humans signs legend)"
-    },
-    {
-      "id": "214:28969",
-      "slug": "home-hogweed-signs",
-      "route": "not scheduled (home with the hogweed signs legend)"
-    },
+    { "id": "214:28275", "slug": "home-humans-signs", "route": "/ (humans signs open)" },
+    { "id": "214:28969", "slug": "home-hogweed-signs", "route": "/ (hogweed signs open)" },
     { "id": "124:31067", "slug": "atlas", "route": "/atlas" },
     { "id": "132:33650", "slug": "mothers-tales", "route": "/atlas/mothers-tales" },
     { "id": "214:20988", "slug": "map-humans", "route": "/map" },
@@ -22,6 +14,14 @@
     { "id": "132:34965", "slug": "cleaning", "route": "/cleaning" },
     { "id": "132:35153", "slug": "answers", "route": "/answers" },
     { "id": "132:35286", "slug": "zone-status", "route": "/zone-status" }
+  ],
+  "homeLegends": [
+    {
+      "frame": "214:28969",
+      "group": "hogweed",
+      "$comment": "The home frame with \"hogweed signs\" open. Its signs are read by scripts/figma/legend.ts into src/data/home-signs.json, in the order of this list."
+    },
+    { "frame": "214:28275", "group": "humans" }
   ],
   "map": {
     "id": "96:6965",
@@ -44,40 +44,10 @@
     "275:58450"
   ],
   "illustrations": [
-    { "id": "214:14632", "name": "home-motif-umbel" },
-    { "id": "214:14638", "name": "home-motif-patch" },
-    { "id": "214:14654", "name": "home-motif-half" },
-    { "id": "214:14666", "name": "symbol-hogweed-patch" },
-    { "id": "214:14668", "name": "symbol-biodiversity-lost" },
-    { "id": "214:15268", "name": "symbol-community-living-facilities" },
-    { "id": "214:14673", "name": "symbol-biodiversity-recovery" },
-    { "id": "214:15260", "name": "symbol-followup-needed" },
-    { "id": "214:15269", "name": "symbol-supply-production-centre" },
-    { "id": "214:15273", "name": "symbol-recycling-centre" },
-    { "id": "214:18978", "name": "symbol-recycling-centre-2" },
-    { "id": "214:19000", "name": "symbol-cleaned-patch" },
-    { "id": "214:19007", "name": "symbol-hogweed-path" },
-    { "id": "214:19005", "name": "symbol-follow-up-location" },
-    { "id": "214:19042", "name": "symbol-community-living-facilities-2" },
-    { "id": "214:19048", "name": "symbol-forest" },
-    { "id": "214:19250", "name": "symbol-water" },
-    { "id": "214:19348", "name": "symbol-learning-centre" },
-    { "id": "214:19872", "name": "home-grid-01" },
-    { "id": "214:19757", "name": "home-grid-02" },
-    { "id": "214:19833", "name": "home-grid-03" },
-    { "id": "214:20163", "name": "home-grid-04" },
-    { "id": "214:19995", "name": "home-grid-05" },
-    { "id": "214:19923", "name": "home-grid-06" },
-    { "id": "214:20116", "name": "home-grid-07" },
-    { "id": "214:19969", "name": "home-grid-08" },
-    { "id": "214:19897", "name": "home-grid-09" },
-    { "id": "214:20081", "name": "home-grid-10" },
-    { "id": "214:20251", "name": "home-grid-11" },
-    { "id": "214:19944", "name": "home-grid-12" },
-    { "id": "214:20043", "name": "home-grid-13" },
-    { "id": "214:19724", "name": "home-grid-14" },
-    { "id": "214:19790", "name": "home-grid-15" },
-    { "id": "214:20220", "name": "home-grid-16" },
+    { "id": "214:29149", "name": "home-motif-infertile" },
+    { "id": "214:29151", "name": "home-motif-patch" },
+    { "id": "214:29145", "name": "home-motif-recovery" },
+    { "id": "294:59256", "name": "home-artifact-06" },
     { "id": "165:2", "name": "mothers-tales-loop" },
     { "id": "294:62449", "name": "strip-day-of-cycle" },
     { "id": "294:62443", "name": "strip-wind-direction" },
@@ -91,46 +61,16 @@
   "tokens": {
     "$comment": "Each token reads its value from one node, so a colour or type change in Figma flows through on the next export. paint: fill or stroke.",
     "colors": {
-      "bg": {
-        "node": "124:31067",
-        "paint": "fill"
-      },
-      "line": {
-        "node": "124:31122",
-        "paint": "stroke"
-      },
-      "map-grid": {
-        "node": "96:7319",
-        "paint": "stroke"
-      },
-      "accent": {
-        "node": "124:31146",
-        "paint": "fill"
-      },
-      "accent-dark": {
-        "node": "214:28294",
-        "paint": "fill"
-      },
-      "selected": {
-        "node": "120:24339",
-        "paint": "fill"
-      },
-      "patch-white": {
-        "node": "124:27756",
-        "paint": "fill"
-      },
-      "patch-beige": {
-        "node": "124:27764",
-        "paint": "fill"
-      },
-      "patch-mint": {
-        "node": "124:27758",
-        "paint": "fill"
-      },
-      "patch-lavender": {
-        "node": "124:27759",
-        "paint": "fill"
-      }
+      "bg": { "node": "124:31067", "paint": "fill" },
+      "line": { "node": "124:31122", "paint": "stroke" },
+      "map-grid": { "node": "96:7319", "paint": "stroke" },
+      "accent": { "node": "124:31146", "paint": "fill" },
+      "accent-dark": { "node": "214:28294", "paint": "fill" },
+      "selected": { "node": "120:24339", "paint": "fill" },
+      "patch-white": { "node": "124:27756", "paint": "fill" },
+      "patch-beige": { "node": "124:27764", "paint": "fill" },
+      "patch-mint": { "node": "124:27758", "paint": "fill" },
+      "patch-lavender": { "node": "124:27759", "paint": "fill" }
     },
     "text": {
       "page-title": "124:31092",

@@ -53,8 +53,10 @@
   --tracking-lead: -0.01em;
   --text-reading: 20px; /* long text in columns */
   --leading-reading: 24px;
-  --text-caption: 24px; /* captions under the home symbols */
-  --leading-caption: 31px;
+  --text-caption: 18px; /* captions under the home signs, Figma 18 / 23.4 */
+  --leading-caption: 23px;
+  --text-sign-heading: 32px; /* section headings in the home sign panels, Figma 32 / 41.6 */
+  --leading-sign-heading: 42px;
   --text-note: 14px; /* small bold side notes */
   --leading-note: 17px;
   --text-counter: 40px;

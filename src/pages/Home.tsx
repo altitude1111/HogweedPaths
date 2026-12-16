@@ -5,13 +5,13 @@ import { Page } from '../components/Page.tsx'
 import { PageTiles } from '../components/PageTiles.tsx'
 import { SectionTitle } from '../components/SectionTitle.tsx'
 import { useEndsBefore } from '../components/useEndsBefore.ts'
-import { artifactsTitle, closingTitle, lead, motifs, story, storyNote } from '../content/home.ts'
+import { artifactsTitle, lead, motifs, story, storyNote } from '../content/home.ts'
 import { homeTiles, pages } from '../content/pages.ts'
 import { ArtifactsGrid } from './home/ArtifactsGrid.tsx'
-import { SignsSwitch } from './home/SignsSwitch.tsx'
+import { Signs } from './home/Signs.tsx'
 import s from './Home.module.css'
 
-/** Layout follows the Figma "home" frame (214:14255) at 1920 px. */
+/** Layout follows the Figma "home" frames (214:28275 and 214:28969) at 1920 px. */
 export function Home() {
   const leadRef = useRef<HTMLParagraphElement>(null)
   const columnsRef = useRef<HTMLParagraphElement>(null)
@@ -41,9 +41,9 @@ export function Home() {
         </div>
       </section>
 
-      <PageTiles ids={homeTiles} columns={3} lines="dark" />
+      <PageTiles ids={homeTiles} columns={3} />
 
-      <SignsSwitch />
+      <Signs />
 
       <SectionTitle
         className={s.artifactsTitle}
@@ -55,8 +55,6 @@ export function Home() {
         )}
       />
       <ArtifactsGrid />
-
-      <SectionTitle className={s.closingTitle} as="p" text={closingTitle} />
     </Page>
   )
 }

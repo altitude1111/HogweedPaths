@@ -1,14 +1,17 @@
 /*
- * Home page text and lists, copied from the Figma "home" frame (214:14255).
+ * Home page text and lists, copied from the Figma "home" frames (214:28275, humans signs open;
+ * 214:28969, hogweed signs open). The sign legends are not here: the export reads them from
+ * those frames into src/data/home-signs.json.
  * Illustration names refer to files in src/assets/svg/illustrations (generated).
  */
+import homeSigns from '../data/home-signs.json'
 
-/** The three large circles under the header, left to right. */
-export const motifs = ['home-motif-half', 'home-motif-patch', 'home-motif-umbel']
+/** The three large circles under the header, left to right (as in 214:28969). */
+export const motifs = ['home-motif-infertile', 'home-motif-patch', 'home-motif-recovery']
 
 /** Large green text. Its first line starts at the second header column, as in the design. */
 export const lead =
-  '[1]Every circle reminds us of a hogweed patch we cleaned. When we revisit a place where it was ' +
+  '[1]Every cycle reminds us of a hogweed patch we cleaned. When we revisit a place where it was ' +
   'growing, we record a message with our memory in it. A memory of how it was part of this ' +
   'existence. We remember the soil the plant chose, how insects pollinated its flowers, where its ' +
   'seeds settled. Finally, we record how we felt about that patch. [2]Our feelings and perceptions ' +
@@ -47,78 +50,50 @@ export const storyNote = {
     'someone had added a fifth: to keep the children away from the river. Nobody knew who it was.',
 }
 
+/** One sign of a legend: positions in design pixels, from the generated home-signs.json. */
 export interface Sign {
+  caption: string
   /** Illustration file name. */
   illustration: string
-  /** Caption under the symbol. `\n` marks a line break from the design. */
-  caption: string
+  /** Top-left of the drawing: x from the page edge, y from the top of the open panel. */
+  x: number
+  y: number
+  /** Centre of the caption, and the top of its text box. */
+  captionX: number
+  captionTop: number
 }
 
-export type SignGroup = 'hogweed' | 'humans'
-
-/**
- * The two sign groups the visitor switches between.
- * Every symbol drawn in Figma so far is a human sign; hogweed signs aren't designed yet.
- */
-export const signGroups: Record<SignGroup, { label: string; signs: Sign[] }> = {
-  hogweed: { label: 'Hogweed signs', signs: [] },
-  humans: {
-    label: 'Humans signs',
-    signs: [
-      { illustration: 'symbol-hogweed-patch', caption: 'Hogweed Patch (P)' },
-      { illustration: 'symbol-biodiversity-lost', caption: 'Biodiversity Lost (BL)' },
-      {
-        illustration: 'symbol-community-living-facilities',
-        caption: 'Community Living\nFacilities (CLF)',
-      },
-      { illustration: 'symbol-biodiversity-recovery', caption: 'Biodiversity Recovery (BR)' },
-      { illustration: 'symbol-followup-needed', caption: 'Followup Needed (BL)' },
-      {
-        illustration: 'symbol-supply-production-centre',
-        caption: 'Supply Production\nCentre (SPC)',
-      },
-      { illustration: 'symbol-recycling-centre', caption: 'Recycling Centre (RC)' },
-      { illustration: 'symbol-recycling-centre-2', caption: 'Recycling Centre (RC)' },
-      { illustration: 'symbol-cleaned-patch', caption: 'Cleaned Patch (CP)' },
-      { illustration: 'symbol-hogweed-path', caption: 'Hogweed Path (HP)' },
-      { illustration: 'symbol-follow-up-location', caption: 'Follow-up\nLocation (OL)' },
-      {
-        illustration: 'symbol-community-living-facilities-2',
-        caption: 'Community Living\nFacilities (CLF)',
-      },
-      { illustration: 'symbol-forest', caption: 'Forest' },
-      { illustration: 'symbol-water', caption: 'Water' },
-      { illustration: 'symbol-learning-centre', caption: 'Learning Centre (LC)' },
-    ],
-  },
+export interface SignGroup {
+  id: string
+  /** The tile label, e.g. "hogweed signs". */
+  title: string
+  /** Top of the title's text box, in the tile and in the open panel. */
+  titleTop: number
+  /** Heights of the open panel and of the closed tile. */
+  panelHeight: number
+  closedHeight: number
+  sections: { heading: string; top: number; signs: Sign[] }[]
 }
 
-/** Selected when the page opens: the only group with signs so far. */
-export const defaultSignGroup: SignGroup = 'humans'
+/** "Hogweed signs" and "Humans signs", in page order. Only one is drawn open in the design. */
+export const signGroups: SignGroup[] = homeSigns.groups
 
-/** Shown in place of a group that has no signs yet. */
-export const signsInDevelopment = 'Signs in development'
+/** Open when the page loads (the frame 214:28275, the first home frame). */
+export const defaultSignGroup = 'humans'
 
-/** The "Artifacts" grid at the bottom: 16 patterns of map symbols. */
+/** The "Artifacts" grid at the bottom: 4 × 4 stadiums, each leading to the artifacts page. */
 export const artifactsTitle = 'Artifacts'
 
-/**
- * Grid cells in reading order. The export numbers the files by Figma layer order, which differs
- * from the visual order in the first row (home-grid-01 is the third cell).
- */
-const artifactPatterns = [
-  'home-grid-02',
-  'home-grid-03',
-  'home-grid-01',
-  'home-grid-04',
-  ...Array.from({ length: 12 }, (_, i) => `home-grid-${String(i + 5).padStart(2, '0')}`),
-]
+export interface ArtifactCell {
+  /** "a.no 1" … "a.no 16", as in the design (set in capitals). */
+  label: string
+  /** Cells that show an artifact pattern instead of the label, with a small number under it. */
+  illustration?: string
+  number?: string
+}
 
-export const artifactCells = artifactPatterns.map((illustration, i) => ({
-  illustration,
-  // Figma labels them "ar.no 1" … "ar.no 16" (with "7" in place of "5"); numbered 1–16 here.
-  label: `Ar.no ${i + 1}`,
-}))
-
-/** The title repeated at the very bottom of the page. */
-export const closingTitle = 'Hogweed Paths'
+export const artifactCells: ArtifactCell[] = Array.from({ length: 16 }, (_, i) =>
+  i + 1 === 6
+    ? { label: 'a.no 6', illustration: 'home-artifact-06', number: '6' }
+    : { label: `a.no ${i + 1}` },
+)

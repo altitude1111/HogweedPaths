@@ -5,18 +5,28 @@ import { artifactCells } from '../../content/home.ts'
 import { pages } from '../../content/pages.ts'
 import s from './ArtifactsGrid.module.css'
 
-/** 4 × 4 artifact patterns, each in a stadium over a label strip. Every cell opens the artifacts page. */
+/**
+ * 4 × 4 stadiums labelled "A.NO 1" … "A.NO 16". A cell with a pattern shows it, with its number
+ * under it, in place of the label (only cell 6 in the design). Every cell opens the artifacts page.
+ */
 export function ArtifactsGrid() {
   return (
-    <TileGrid columns={4} labelSize="small">
+    <TileGrid columns={4} rowHeight={480}>
       {artifactCells.map((cell) => (
         <Link key={cell.label} className={s.cell} to={pages.artifacts.path}>
-          <span className={s.stadium}>
-            <Illustration name={cell.illustration} />
-          </span>
-          <span className={s.label}>
-            <span className={s.labelText}>{cell.label}</span>
-          </span>
+          {cell.illustration ? (
+            <>
+              <Illustration name={cell.illustration} className={s.pattern} />
+              <span className="visually-hidden">{cell.label}</span>
+              <span className={s.number} aria-hidden="true">
+                {cell.number}
+              </span>
+            </>
+          ) : (
+            <span className={s.label}>
+              <span className={s.labelText}>{cell.label}</span>
+            </span>
+          )}
         </Link>
       ))}
     </TileGrid>
