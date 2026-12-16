@@ -293,7 +293,7 @@ In this order; stop at any cut line:
   - ✅ Visual-only controls: side panel actions already had `aria-disabled` and the tooltip; visual-only nav tiles (Artifacts, "in development") now show it too.
   - ✅ `deploy.yml` runs on push to `main`. Merge only after the repo is public and Pages is on.
   - ✅ Pre-publication check of the whole history: no tokens or `.env.local`, the Constrictor trial font was never committed. Going public will show the merge-commit author email of PRs #1–#9 and the Figma exports in `design/figma/` (node JSON and page screenshots).
-  - ⚠️ Phase 7 (PR #9) was merged into `phase-6-map-views` after that branch had gone into `main`, so it is not on `main` yet.
+  - ✅ Phase 7 reached `main` through PR #10 (PR #9 had merged it into `phase-6-map-views` after that branch had gone into `main`). This branch includes Phase 8 (PR #12), so merge #12 first.
   - ⬜ Cross-browser check at 1366, 1536 and 1920 widths, both map views. ⬜ Go public.
 
 ### Phase 6. Map views: humans and hogweed (session H)
