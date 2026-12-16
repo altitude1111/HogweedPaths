@@ -1,6 +1,6 @@
 # Hogweed Paths
 
-A clickable prototype of the **Hogweed Paths** website, built from the Figma designs for demonstrations to a small group. It is desktop only (1366–1920 px wide) and not meant for production.
+A clickable prototype of the **Hogweed Paths** website. It is desktop only (1366–1920 px wide) and not meant for production.
 
 **Live site:** https://altitude1111.github.io/HogweedPaths/
 
@@ -64,7 +64,3 @@ scripts/        Figma export
 docs/research/  notes on the Figma export and map performance
 PLAN.md         full plan, decisions and the hogweed view rules
 ```
-
-## Fonts
-
-Body text uses Inter. The design's heading font, Constrictor, isn't licensed for the web yet, so headings use Roboto Serif Italic for now. Switching is one block of variables in `src/styles/theme.css`.
