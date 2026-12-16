@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
-# Manual only while the repo is private (Pages needs a public repo on a free account).
-# Phase 5: add `push: branches: [main]` once the repo is public and Pages is switched on.
+# Pages needs a public repo on a free account: merge this trigger only after the repo is public
+# and Pages is switched on (Settings → Pages → Source: GitHub Actions), or every push fails.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

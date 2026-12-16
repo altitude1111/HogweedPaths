@@ -288,6 +288,13 @@ In this order; stop at any cut line:
 - Visual-only buttons look normal but do nothing; give them `aria-disabled` and a subtle "not in prototype" tooltip.
 - README: how to run, deploy, re-export from Figma, reset data.
 - **Stretch:** Search filters patches by id or label and flies to the match (the design no longer has a Search button, so it needs a place first). A "following" toggle under Participants.
+- **Progress 2026-12-16** (branch `phase-5-publish`, stacked on Phase 7):
+  - ✅ README.
+  - ✅ Visual-only controls: side panel actions already had `aria-disabled` and the tooltip; visual-only nav tiles (Artifacts, "in development") now show it too.
+  - ✅ `deploy.yml` runs on push to `main`. Merge only after the repo is public and Pages is on.
+  - ✅ Pre-publication check of the whole history: no tokens or `.env.local`, the Constrictor trial font was never committed. Going public will show the merge-commit author email of PRs #1–#9 and the Figma exports in `design/figma/` (node JSON and page screenshots).
+  - ✅ Phase 7 reached `main` through PR #10 (PR #9 had merged it into `phase-6-map-views` after that branch had gone into `main`). This branch includes Phase 8 (PR #12), so merge #12 first.
+  - ⬜ Cross-browser check at 1366, 1536 and 1920 widths, both map views. ⬜ Go public.
 
 ### Phase 6. Map views: humans and hogweed (session H)
 Brings the map page up to the 2026-12-13 redesign (section 2, "Map redesign") and adds the view switch. Everything here is settled by the design. The only invented part, the soil on sectors B–F, waits for Phase 7. Branch from `main`.

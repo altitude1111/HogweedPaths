@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { mapActions } from '../content/map.ts'
 import s from './NavTile.module.css'
 
 interface Props {
@@ -27,7 +28,7 @@ export function NavTile({ label, to, children }: Props) {
 
   if (!to) {
     return (
-      <div className={s.tile} aria-disabled="true">
+      <div className={s.tile} aria-disabled="true" title={mapActions.notInPrototype}>
         {content}
       </div>
     )
