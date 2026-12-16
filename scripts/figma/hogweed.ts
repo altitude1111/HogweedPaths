@@ -10,17 +10,30 @@
 //                      hogweed paths (arrows), place labels, info boxes
 //   facilities         -> obstruction: one outlined 40×40 square per 40-unit cell they cover
 //   biomass, water     -> obstruction area: the same rectangle without its hatching
-//   agricultural areas -> left empty (nutrient-rich soil comes with Phase 7)
-// No soil is generated yet (Phase 7).
+//   agricultural areas -> nutrient-rich soil on every cell, no outline
+// Then the soil is generated over the whole map at once (scripts/figma/soil.ts), so it runs on
+// across sector borders, including those with a designer's sector.
 //
 // Classification is by shape, as for patches (layer names can't be trusted). A symbol the
 // rules don't recognise throws, with its node id: it is never kept or dropped silently.
 
 import { readInfoBoxes, readLabels, ringDot } from './patches.ts'
+import {
+  CELL,
+  type CellRect,
+  cellsUnder,
+  generateSoil,
+  type Ground,
+  Lattice,
+  type Soil,
+  SOIL_COLORS,
+  type SoilStats,
+  soilNodes,
+  soilStats,
+} from './soil.ts'
 import { type FigmaNode, type Rect, solidHex, visiblePaints } from './types.ts'
 
-/** The map lattice: grid cells and obstruction squares are 40 map units. */
-export const CELL = 40
+export { CELL }
 
 export type SymbolKind =
   | 'background'
@@ -50,6 +63,7 @@ export type Rule =
   | 'to dried patch'
   | 'to obstruction squares'
   | 'to obstruction area'
+  | 'to nutrient-rich soil'
 
 export const RULES: Record<SymbolKind, Rule> = {
   background: 'keep',
@@ -70,8 +84,17 @@ export const RULES: Record<SymbolKind, Rule> = {
   'info box': 'remove',
   facility: 'to obstruction squares',
   'biomass or water': 'to obstruction area',
-  'agricultural area': 'remove',
+  'agricultural area': 'to nutrient-rich soil',
 }
+
+/** Kinds that sit on the soil lattice: no soil under them, and a blank ring around them. */
+const SYMBOLS = new Set<SymbolKind>([
+  'hogweed patch',
+  'recovering patch',
+  'dried patch',
+  'infertile patch',
+  'antimoneia',
+])
 
 const visibleKids = (n: FigmaNode) => (n.children ?? []).filter((c) => c.visible !== false)
 const hasFill = (n: FigmaNode) => visiblePaints(n.fills).length > 0
@@ -228,6 +251,16 @@ export interface TileCensus {
   unknown: string[]
 }
 
+/** What the soil needs to know about a tile, in the tile's coordinates. */
+export interface TileGround {
+  /** Patches and obstruction squares: no soil under them, a blank ring around them. */
+  symbols: Rect[]
+  /** Obstruction areas (biomass, water): no soil inside. */
+  areas: Rect[]
+  /** Agricultural areas: nutrient-rich soil on every cell. */
+  fertile: Rect[]
+}
+
 let synthetic = 0
 
 /** One outlined 40×40 square, drawn like the designer's obstruction squares. */
@@ -273,12 +306,17 @@ function isTranslation(m: unknown): boolean {
 export function hogweedTile(
   tile: FigmaNode,
   sector: string,
-): { tile: FigmaNode; census: TileCensus } {
+): { tile: FigmaNode; census: TileCensus; ground: TileGround } {
   const bg = solidHex(visiblePaints(tile.fills)[0])
   const infoBoxes = new Set(readInfoBoxes(tile).ids)
   const ctx = { tile, bg, infoBoxes }
   const origin = box(tile)
   const census: TileCensus = { counts: {}, unknown: [] }
+  const ground: TileGround = { symbols: [], areas: [], fertile: [] }
+  const rel = (n: FigmaNode): Rect => {
+    const b = box(n)
+    return { x: b.x - origin.x, y: b.y - origin.y, width: b.width, height: b.height }
+  }
 
   const convert = (n: FigmaNode, parent: FigmaNode): FigmaNode[] => {
     if (n.visible === false) return []
@@ -291,6 +329,7 @@ export function hogweedTile(
       return []
     }
     census.counts[kind] = (census.counts[kind] ?? 0) + 1
+    if (SYMBOLS.has(kind)) ground.symbols.push(rel(n))
     switch (RULES[kind]) {
       case 'keep':
         return [n]
@@ -305,16 +344,24 @@ export function hogweedTile(
       case 'to dried patch':
         return [{ ...n, children: [] }]
       case 'to obstruction area':
+        ground.areas.push(rel(n))
         return [{ ...n, children: [] }]
+      case 'to nutrient-rich soil':
+        ground.fertile.push(rel(n))
+        return []
       case 'to obstruction squares': {
         // Squares are placed in the parent's coordinates; parents here are the tile or
         // unrotated groups, so that is the parent's box offset.
         const pb = parent === tile ? origin : box(parent)
-        const b = box(n)
-        const rel = { x: b.x - origin.x, y: b.y - origin.y, width: b.width, height: b.height }
-        return footprint(rel).map(([c, r]) =>
-          obstructionSquare(n.id, c * CELL - (pb.x - origin.x), r * CELL - (pb.y - origin.y), n),
-        )
+        return footprint(rel(n)).map(([c, r]) => {
+          ground.symbols.push({ x: c * CELL, y: r * CELL, width: CELL, height: CELL })
+          return obstructionSquare(
+            n.id,
+            c * CELL - (pb.x - origin.x),
+            r * CELL - (pb.y - origin.y),
+            n,
+          )
+        })
       }
     }
   }
@@ -325,7 +372,7 @@ export function hogweedTile(
       `Hogweed view: sector ${sector} has map symbols the rules don't know (PLAN.md, section 14). ` +
         `Add a rule in scripts/figma/hogweed.ts:\n  ${census.unknown.join('\n  ')}`,
     )
-  return { tile: { ...tile, children }, census }
+  return { tile: { ...tile, children }, census, ground }
 }
 
 /** Soil dots: the small filled circles of the hogweed style (8 units across). */
@@ -374,42 +421,161 @@ export function designedTiles(hogweedMap: FigmaNode): DesignedTile[] {
   return [...found.values()]
 }
 
+/**
+ * The soil a designer drew on a hogweed tile, and the ground under it, in the tile's
+ * coordinates: soil dots (by colour), dry soil cells, obstruction areas, and every other mark
+ * on the lattice (patches, obstruction squares, Antimoneia) as a symbol.
+ */
+export function readDesignedTile(tile: FigmaNode): TileGround & {
+  soil: { x: number; y: number; soil: Exclude<Soil, 'blank'> }[]
+} {
+  const origin = box(tile)
+  const bg = solidHex(visiblePaints(tile.fills)[0])
+  const byColor = new Map(Object.entries(SOIL_COLORS).map(([k, v]) => [v, k as 'weak']))
+  const out: ReturnType<typeof readDesignedTile> = { symbols: [], areas: [], fertile: [], soil: [] }
+  const skip = new Set([
+    ...readInfoBoxes(tile).ids,
+    ...readLabels(tile, origin).map((l) => l.figmaId),
+  ])
+  const rel = (n: FigmaNode): Rect => {
+    const b = box(n)
+    return { x: b.x - origin.x, y: b.y - origin.y, width: b.width, height: b.height }
+  }
+  const visit = (n: FigmaNode) => {
+    if (n.visible === false || skip.has(n.id)) return
+    const b = box(n)
+    const fill = visiblePaints(n.fills)[0]
+    const hex = solidHex(fill)
+    if (n.type === 'GROUP') {
+      for (const c of n.children ?? []) visit(c)
+      return
+    }
+    if (isLine(n)) return
+    if (n.type === 'ELLIPSE' && hasFill(n) && b.width <= 10) {
+      const soil = hex && byColor.get(hex)
+      if (!soil)
+        throw new Error(
+          `Hogweed view: soil dot "${n.name}" (${n.id}) in the designer's tile ${tile.id} has a colour the soil doesn't know (${hex})`,
+        )
+      out.soil.push({ x: b.x - origin.x + b.width / 2, y: b.y - origin.y + b.height / 2, soil })
+      return
+    }
+    // Dry soil: a 40×40 cell filled with see-through white.
+    if (n.type === 'FRAME' && near(b.width, CELL, 2) && near(b.height, CELL, 2) && hex) {
+      if (hex.length > 7 && hasStroke(n)) {
+        out.soil.push({
+          x: b.x - origin.x + b.width / 2,
+          y: b.y - origin.y + b.height / 2,
+          soil: 'dry',
+        })
+        return
+      }
+    }
+    if ((n.type === 'FRAME' || n.type === 'RECTANGLE') && hex === bg && hasStroke(n)) {
+      if (b.width >= CELL * 2) out.areas.push(rel(n))
+      return
+    }
+    // The background and zone outlines; anything else larger than a symbol is not on the lattice.
+    if (b.width > 400 || b.height > 400) return
+    if (n.type === 'RECTANGLE' && !hasFill(n) && (b.width > CELL + 3 || b.height > CELL + 3)) return
+    out.symbols.push(rel(n))
+  }
+  for (const c of tile.children ?? []) visit(c)
+  return out
+}
+
 export interface HogweedSector {
   sector: string
   source: 'designer' | 'generated'
   node: FigmaNode
   census?: TileCensus
+  /** The soil of the sector (drawn by the designer, or generated). */
+  soil: SoilStats
+  /** The sector's cells on the whole map's lattice. */
+  cells: CellRect
 }
 
 /**
  * The whole hogweed map as one node tree, in the humans map's frame: every visible humans tile
- * replaced by the designer's tile for that sector, or by its generated hogweed version.
+ * replaced by the designer's tile for that sector, or by its generated hogweed version with
+ * generated soil.
  */
 export function hogweedMap(
   humansMap: FigmaNode,
   tiles: { node: FigmaNode; x: number; y: number; sector?: string }[],
   designed: DesignedTile[],
-): { root: FigmaNode; sectors: HogweedSector[] } {
-  const sectors: HogweedSector[] = []
-  const children = tiles.map((t) => {
+): {
+  root: FigmaNode
+  sectors: HogweedSector[]
+  soil: Lattice<Soil | null>
+  ground: Lattice<Ground>
+} {
+  const size = box(humansMap)
+  const cols = Math.round(size.width / CELL)
+  const rows = Math.round(size.height / CELL)
+  const groundMap = new Lattice<Ground>(cols, rows, 'free')
+  const fixed = new Lattice<Soil | null | undefined>(cols, rows, undefined)
+  const areas: CellRect[] = []
+  const each = (rect: CellRect, f: (c: number, r: number) => void) => {
+    for (let r = rect.r; r < rect.r + rect.h; r++)
+      for (let c = rect.c; c < rect.c + rect.w; c++) f(c, r)
+  }
+  /** A tile's rectangle (tile coordinates) as cells of the whole map. */
+  const toCells = (t: { x: number; y: number }, b: Rect) =>
+    cellsUnder({ x: b.x + t.x, y: b.y + t.y, width: b.width, height: b.height })
+  const layGround = (t: { x: number; y: number }, g: TileGround) => {
+    for (const b of g.fertile) each(toCells(t, b), (c, r) => groundMap.set(c, r, 'fertile'))
+    for (const b of g.areas) each(toCells(t, b), (c, r) => groundMap.set(c, r, 'area'))
+    for (const b of g.symbols) each(toCells(t, b), (c, r) => groundMap.set(c, r, 'symbol'))
+  }
+
+  const built = tiles.map((t) => {
     const sector = t.sector ?? t.node.name
+    const tb = box(t.node)
+    const cells = cellsUnder({ x: t.x, y: t.y, width: tb.width, height: tb.height })
     const own = designed.find((d) => near(d.x, t.x, 2) && near(d.y, t.y, 2))
     if (own) {
-      sectors.push({ sector, source: 'designer', node: own.node })
+      // The designer's soil is kept as it is; free cells without a dot are blank.
+      const g = readDesignedTile(own.node)
+      layGround(t, g)
+      each(cells, (c, r) => {
+        const kind = groundMap.get(c, r)
+        fixed.set(c, r, kind === 'symbol' || kind === 'area' ? null : 'blank')
+      })
+      for (const s of g.soil)
+        fixed.set(Math.floor((t.x + s.x) / CELL), Math.floor((t.y + s.y) / CELL), s.soil)
       // Same place as the humans tile, whatever frame the designer drew it in.
-      return {
+      const node = {
         ...own.node,
         relativeTransform: [
           [1, 0, t.x],
           [0, 1, t.y],
         ],
       } as FigmaNode
+      return { sector, source: 'designer' as const, node, cells }
     }
-    const { tile, census } = hogweedTile(t.node, sector)
-    sectors.push({ sector, source: 'generated', node: tile, census })
-    return tile
+    const { tile, census, ground } = hogweedTile(t.node, sector)
+    layGround(t, ground)
+    for (const b of ground.areas) areas.push(toCells(t, b))
+    return { sector, source: 'generated' as const, node: tile, census, cells }
   })
-  return { root: { ...humansMap, children }, sectors }
+
+  const soil = generateSoil({ ground: groundMap, fixed, areas })
+  const sectors: HogweedSector[] = built.map((s) => {
+    const stats = soilStats(soil, groundMap, s.cells)
+    if (s.source === 'designer') return { ...s, soil: stats }
+    const node = {
+      ...s.node,
+      children: [...(s.node.children ?? []), ...soilNodes(soil, s.cells, s.node.id)],
+    }
+    return { ...s, node, soil: stats }
+  })
+  return {
+    root: { ...humansMap, children: sectors.map((s) => s.node) },
+    sectors,
+    soil,
+    ground: groundMap,
+  }
 }
 
 /** Ids to leave out of a designer's hogweed tile: patches (drawn by React), info box, labels. */
