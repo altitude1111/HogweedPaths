@@ -1,6 +1,6 @@
 # Hogweed Paths: prototype website plan
 
-Status: draft v1, 2026-12-12; updated 2026-12-14 for the map redesign (humans view and hogweed view). Phase 0, Phase 1, R1, Phase 2, R2, Phase 3, Phase 4 and Phase 6 done (Phase 4 merged 2026-12-13, PR #7; Phase 6 done 2026-12-14 on branch `phase-6-map-views`, not merged yet). Phase 7 built 2026-12-14 on branch `phase-7-hogweed-soil`, stacked on Phase 6, **waiting for your review of the soil screenshots**. **Next: your review of Phase 7, then Phase 5 (polish, go public).** The hogweed view is specified in section 14. Things in the Figma file that need fixing or working around: section 13.
+Status: draft v1, 2026-12-12; updated 2026-12-14 for the map redesign (humans view and hogweed view). Phase 0, Phase 1, R1, Phase 2, R2, Phase 3, Phase 4 and Phase 6 done (Phase 4 merged 2026-12-13, PR #7; Phase 6 done 2026-12-14 on branch `phase-6-map-views`, not merged yet). Phase 7 built 2026-12-14 on branch `phase-7-hogweed-soil`, stacked on Phase 6, **waiting for your review of the soil screenshots**. Phase 8 (the redesigned home page) built 2026-12-16 on branch `home-redesign`, stacked on Phase 7, from the cached 2026-12-13 file: **rerun `npm run figma:export` once the Figma rate limit clears** (about 2026-12-17 09:15) to pick up the designer's latest signs. **Next: your review of Phases 7 and 8, then Phase 5 (polish, go public).** The hogweed view is specified in section 14. Things in the Figma file that need fixing or working around: section 13.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 
 > **The Figma design is not final.** Frames, map content and text may still change. The plan assumes this: the export runs again with one command, generated files are never edited by hand, and hand-written content is kept apart from anything generated (see section 3, "Design still changing").
@@ -15,6 +15,7 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 - All page designs from Figma as navigable pages, with shared header and footer.
 - An interactive **Map of Paths**: pan, zoom, click a patch (circle) to open its details panel.
 - Map editing: place new patches, edit patch details, add memories and messages.
+- The home page with both sign legends ("hogweed signs" and "humans signs"), from the two home frames (Phase 8).
 - Two views of the map, switched from the bar above it: the **humans view** and the **hogweed view** (section 14). The hogweed view covers the whole map, although Figma draws only sector A of it.
 - Free hosting at a default URL, deployed automatically from GitHub.
 
@@ -23,7 +24,6 @@ Build a public, desktop-only prototype of the **Hogweed Paths** website from the
 - User accounts, real-time collaboration, moderation.
 - File uploads (artifact images and recordings). "Add an artifact" stays visual only.
 - Working "Search". The redesign (2026-12-13) replaced the "Search" button with the view switch, so there is no search button any more (see stretch goals).
-- The redesigned home page (two new home frames with full sign legends, section 2). Not scheduled yet; the site keeps the Phase 2 home page.
 - Any button that has no clear destination stays visual only.
 
 ---
@@ -75,8 +75,8 @@ Read through the REST API (file version `2432588397152510067`, last modified 202
 | map | `214:29647` | 1920×1977 | `/map?view=hogweed` | Hogweed view. Its viewport (`focus` `214:29667`) shows sector A only. No "©hogweed paths" in its footer. |
 | the whole map | `96:6965` | 5761×1920 | Humans base layer | Sector A is now a **component** `left up` (`294:73105`) at (0, 0). The map page frames show **instances** of it (`294:73106` in `214:20988`, `294:73674` in `59:5778`, `294:74242` in `120:21220`), so the page viewports equal the whole map there. The other tiles are unchanged. |
 | the whole map hogweed | `294:63390` | 5761×1920 | Hogweed base layer source | Top level: the 9 humans tiles, copied. Inside, `focus` (`294:75776`) holds another full copy of all tiles, where only `left up` (`294:78312`, 633 children) is drawn in the hogweed style. That tile is **the reference for the hogweed view** (section 14). |
-| home | `214:28275` | 1920×13512 | Not scheduled | Replaces the old home `214:14255`. "Humans signs" open: legend of human signs (Hogweed Patch, Ecology, Human Facilities groups). |
-| home | `214:28969` | 1920×11051 | Not scheduled | Same page with "hogweed signs" open: **the hogweed signs legend** (section 14). |
+| home | `214:28275` | 1920×13512 | `/`, humans signs open (Phase 8) | Replaces the old home `214:14255`. "Humans signs" open: legend of human signs (Hogweed Patch, Ecology, Human Facilities groups). |
+| home | `214:28969` | 1920×11051 (12569 on 2026-12-16) | `/`, hogweed signs open (Phase 8) | Same page with "hogweed signs" open: **the hogweed signs legend** (section 14). |
 | Frame 2087333061 | `275:58450` | 2230×2618 | Nothing yet | 16 "net" patterns of patches, one labelled `p5`. **For the artifacts, not the map** (confirmed 2026-12-14). |
 
 **What changed on the map page**
@@ -132,7 +132,9 @@ Answered so far: fonts, public repo, clickable patches, patch types, header stri
 2. **Constrictor licence (not blocking):** the site starts with a similar free heading font. Whenever the licence is settled (a web licence, or a trial licence that allows public web use), switching takes one small change. Until then the trial file is gitignored.
 3. **Home page symbol column**: are the large symbols on the 11k home page a static illustration, or should they animate on scroll? Default: static.
 6. ~~Hogweed view~~: answered 2026-12-14; the rules are in section 14. Grey soil dots are **Weak Soil** (the Figma label will be fixed); water collection is **an obstruction**; agricultural areas become **nutrient-rich soil**; **dry soil** is scattered at random; frame `275:58450` is for the artifacts, not the map.
-7. **Redesigned home page (not blocking, not scheduled):** the two new home frames (`214:28275`, `214:28969`) carry the full humans and hogweed sign legends, which could replace "Signs in development". Plan it as its own phase when wanted. Until then the Phase 2 home page and its committed illustrations stay as they are.
+7. ~~Redesigned home page~~: built in Phase 8 (2026-12-16).
+8. **Home page, the two frames disagree (not blocking):** (a) the circles under the header: the hogweed signs frame has 3 inside the margins (ring in a ring, patch, biodiversity recovery), the humans signs frame 4 that run off both edges. **Default:** the 3 of the hogweed signs frame. (b) The large intro text: dark green `#3D9964` in the humans signs frame, accent green `#47B274` in the hogweed signs frame. **Default:** dark green, as before (the `accent-dark` token reads it from the humans frame). (c) Which legend is open when the page loads. **Default:** humans signs.
+9. **Home artifacts grid (not blocking):** only cell 6 shows a pattern (a net, with a small "6" under it); the other 15 show "A.NO n". Is cell 6 a hover state (every cell would reveal its pattern on hover), or is it the only artifact so far? **Default:** as drawn.
 
 ---
 
@@ -371,6 +373,16 @@ Generates the soil for sectors B–F so the whole hogweed map reads like the des
   - **Designer sectors win:** as in Phase 6. The export prints which sectors are drawn and which generated, with a soil summary for each. A designer dot in a colour the soil doesn't know stops the export.
   - **Checked** in the built site (Firefox, 1920 × 1080): hogweed view at 2X in sector E with a patch open, and at 1X. Review screenshots (humans view above, hogweed view below, each sector at 2X; sector A also shows the generator's own version for comparison) were made outside the repo.
 
+### Phase 8. The redesigned home page (session J)
+Brings the home page up to the two home frames (`214:28275` humans signs open, `214:28969` hogweed signs open). Branch from Phase 7 (`home-redesign`).
+
+- ✅ **Built 2026-12-16, waiting for your review.** Notes:
+  - **Fetch:** `GET file` got a 429 again (Retry-After 44,007 s ≈ 12 h, Dev/Full seat); the Figma MCP allowed one screenshot of `214:28969` and its node list for the whole page before hitting the Starter-plan limit. So the export ran `--offline` on the cached 2026-12-13 file, and the live metadata was the reference for what changed: the intro text says "Every **cycle**" (was "circle"); the hogweed legend has 5 new signs (Humus Rich Soil, Chemicals Contaminated Soil, Strong Roots, Strong Stems, High Fertility), dots in Dry Soil and Waterlogged Soil, a new Strong Connection sign and soil captions without abbreviations; the humans legend has a new "Detour Recommended" (twice). **None of that needs code:** rerun `npm run figma:export` when the limit clears and check the "Home signs" lines it prints.
+  - **Legends are read, not listed:** `scripts/figma/legend.ts` (unit-tested) finds the open signs panel in each home frame, its section headings and every caption with the drawing above it, and the export writes the signs to `src/assets/svg/illustrations/sign-<group>-<caption>.svg` and their places to `src/data/home-signs.json` (generated). A drawing without a caption, or a caption without a drawing, stops the export. The frames are listed under `homeLegends` in `scripts/figma-frames.json`. The cached hogweed frame has no rectangle around its open panel (the live one has); the reader handles both.
+  - **Page:** the 3 circles of `214:28969`, the intro (unchanged apart from "cycle"), the 6 nav tiles (grid lines now the accent green, as drawn), the two sign tiles as an accordion (`src/pages/home/Signs.tsx`: one open at a time, the open one's title closes it; the panel keeps the design's positions, scaled with `--u`), "Artifacts" and the 4 × 4 grid ("A.NO 1" … "A.NO 16", cell 6 shows its net). The closing "Hogweed Paths" title is gone, as in the design.
+  - **Removed:** the signs switch (`SignsSwitch`) and its provisional selected style in `NavTile`, `TileGrid`'s `lines="dark"`, and the Phase 2 home illustrations (old motifs, 15 symbols, 16 grid patterns), whose nodes were gone from Figma.
+  - **Checked** in Firefox (scripted, BiDi) at 1920 and 1366, both legends open, against `214:28969` (live screenshot) and `214:28275` (drawn from the cache): every grid line within 1% of the frame. Open questions 8 and 9 (section 4) list the guesses.
+
 ---
 
 ## 7. Data model (first version)
@@ -532,14 +544,12 @@ Things in the Figma file that are wrong, unfinished or surprising, and how the s
 |---|---|---|---|
 | All page headers | "Ruropolis **S18**, Zone M34"; C21 is correct. | Says C21 (`src/content/header.ts`). | Change to C21. |
 | Home header | "The **M**emory from Solar Day 21:"; every other page has a lowercase "memory". | Lowercase everywhere (one shared header). | Make them match. |
-| Home | Frame is 20,616 px tall, but the content ends at about 18,230: roughly 2,400 px of empty canvas. No footer in the frame. | Ends after the closing title, then the shared footer. | Trim the frame; add a footer if wanted. |
-| Home | Hidden layers: a motif group (`214:14282`) and two "hogweed paths" titles in other trial fonts (Trois Mille, Visper). The atlas frame has the same two hidden titles. | Ignored. | Delete if no longer needed. |
+| Home | Hidden layers: a motif group (`214:28299`, `214:28992`), a grid of rectangles (`214:29553`) and two "hogweed paths" titles in other trial fonts (Trois Mille, Visper). The atlas frame has the same two hidden titles. | Ignored. | Delete if no longer needed. |
+| Home (2026-12-16) | The two home frames differ outside the legends: the circles under the header and the colour of the large text (open question 8). | The hogweed signs frame's circles; dark green text. | Make the frames match. |
 | Home text | The body text is split by hand into two text boxes. The first box ends in a stray "hjhk", covered by a background-coloured rectangle. | One text in two CSS columns, so the column break can fall a line differently. "hjhk" dropped. | Delete "hjhk". |
 | Home, Mother's Tales | The first line of the large green text is indented with runs of spaces. | CSS indent. | — |
-| Home, sign captions | "Followup Needed (**BL**)" repeats the abbreviation of "Biodiversity Lost (BL)". "Follow-up Location (**OL**)" may also be a typo. "Followup" and "Follow-up" are spelled differently. | Copied as written. | Check the abbreviations and spelling. |
-| Home, signs | Only human signs are drawn; no hogweed signs, and no selected state for the two sign tabs. | "Hogweed signs" shows "Signs in development"; the selected style is provisional (Phase 2 notes). | Draw both when ready. |
-| Home, artifacts grid | Layer order differs from the visual order in the first row, so the export names `home-grid-01` the third cell. | `src/content/home.ts` lists the cells in visual order. | Reorder the layers (then update that list). |
-| Home, artifacts grid | Labels read "ar.no 1, 2, 3, 4, **6, 7, 7**, 8, …": 5 is missing and 7 appears twice. Labels 13–16 are outlined shapes, not text. | Numbered 1–16. | Fix the labels; keep them as text. |
+| Home, sign captions (2026-12-16) | "Chemicals Contaminated **Sol**" (soil); "Waterlogged  Soil (WS)" has a double space; "Detour Recommended" appears twice in the humans legend. | Copied as written (the export reads the captions); the second sign is `sign-humans-detour-recommended-2`. | Check the spelling; say if both detour signs are meant. |
+| Home, artifacts grid | Only cell 6 shows a pattern, with a small "6" in place of "a.no 6" (open question 9). | As drawn. | — |
 | Mother's Tales | The page title is "Hogweed Atlas", not "Mother's Tales". | Same as the design; the browser tab says "Mother's Tales". | Confirm this is intended. |
 | Mother's Tales, Artifacts | A copy of the loop illustration sits far below the frame (y ≈ 5,700), outside the visible area. | Ignored. | Delete. |
 | Atlas | The tile label "Mother's Tales" is two text layers ("mother s tales" plus a separate comma used as the apostrophe). | One label with a real apostrophe. | Use one text layer with ’. |
@@ -558,7 +568,7 @@ Things in the Figma file that are wrong, unfinished or surprising, and how the s
 | Map, "super patch" | A filled circle with a dot (home humans signs legend) looks like an active patch to the export. | Drawn as a plain active patch ring. | Say if it needs its own look. |
 | Canvas above the whole map | Loose texts `RF`, `CF`, `WC`, `SPC`, `M`, `AA`, `RP`, `CI` (`294:72405` … `294:72448`), top level, just above sector B. | Ignored (`ignoredTopLevel`). | Delete or move into a frame. |
 | Hogweed signs legend | Grey and white soil dots are both labelled "Fair Soil (FS)". Grey is **Weak Soil**. | Weak Soil (section 14). | Being fixed by the designer. |
-| Sign legends | The hogweed legend says "**Died** Patch (DP)", the humans legend "**Dried** Patch (DP)". The humans legend runs two captions together: "Facility (CLF)Residential Facility (RF)". | Not used by the site yet (home not redone). | Check the spelling; split the caption. |
+| Sign legends | The hogweed legend says "**Died** Patch (DP)", the humans legend "**Dried** Patch (DP)". | Copied as written (Phase 8). | Check the spelling. |
 | Hogweed view frame | No "©hogweed paths" in the footer. | Shared footer, unchanged. | Add it back. |
 | File (2026-12-13) | The old home, the legend frame and every node the home illustrations and icons were exported from are gone. | Committed SVGs kept (Phase 6 makes the export keep them). | — |
 | Map, add patch | The 4 patch colours exist only as palette swatches; no coloured patch is drawn on the map. | Ring and dot in the colour (open question 5). | Draw one. |

@@ -70,19 +70,13 @@
   margin-bottom: var(--leading-note);
 }
 
-/* "Artifacts" title: caps at y 15578, 83 px under the symbol panel; grid at y 15733. */
+/* "Artifacts" title: text box at y 10412, 40 px under the humans signs tile; grid at y 10604. */
 .artifactsTitle {
-  padding-top: calc(66 * var(--u));
+  padding-top: calc(60 * var(--u));
   padding-bottom: calc(42 * var(--u));
 }
 
 .titleLink {
   display: block;
   text-decoration: none;
-}
-
-/* Closing title: caps at y 18109, 76 px under the grid. */
-.closingTitle {
-  padding-top: calc(59 * var(--u));
-  padding-bottom: calc(40 * var(--u));
 }

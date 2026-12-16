@@ -9,8 +9,6 @@ interface Props extends Pick<HTMLAttributes<HTMLElement>, 'role' | 'aria-label' 
   rowHeight?: number
   /** Label size: `large` (60 px in Figma, nav tiles) or `small` (40 px, content tiles). */
   labelSize?: 'large' | 'small'
-  /** Grid line colour: the green accent, or its darker shade (home page nav tiles). */
-  lines?: 'accent' | 'dark'
   /** `nav` for navigation tiles, `div` for anything else. */
   as?: 'nav' | 'div'
 }
@@ -21,7 +19,6 @@ export function TileGrid({
   columns = 1,
   rowHeight = 475,
   labelSize = 'large',
-  lines = 'accent',
   as: Element = 'nav',
   className,
   ...rest
@@ -31,7 +28,6 @@ export function TileGrid({
     '--tile-columns': columns,
     '--tile-aspect': `${1918 / columns} / ${rowHeight}`,
     ...(labelSize === 'small' && { '--tile-label-size': 'var(--text-tile-small)' }),
-    ...(lines === 'dark' && { '--color-grid': 'var(--color-accent-dark)' }),
   } as CSSProperties
 
   return (

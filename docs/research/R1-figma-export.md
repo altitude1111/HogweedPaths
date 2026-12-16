@@ -64,6 +64,10 @@ The file has two pages. **Page 1** is the live design. **"arch"** holds the olde
 
 The legend frame and the icon set are gone from Figma and from the export. The old home frame `214:14255` is gone too: 34 home illustrations (motifs, symbol column, grid cells) keep their committed files. The 8 conditions-strip signs are exported as illustrations (`strip-*.svg`). Loose texts next to the map frames are listed in `ignoredTopLevel`.
 
+## Home sign legends (since Phase 8)
+
+The two home frames each show one signs panel open. `scripts/figma/legend.ts` reads it by type, size and position, since nothing is named consistently: the two sign tile titles are the only 50–100 px texts alone in their row; the open one is followed by 32 px section headings; every 18 px text in its panel is a caption, and every other visible node belongs to the nearest caption under it in the same column (a sign may be several loose nodes; a group that holds text is opened up, one without text stays one drawing). A drawing without a caption or a caption without a drawing stops the export. Each sign is drawn through a stand-in frame (`signRoot()`) so that its painted bounds start at (0, 0).
+
 ## Map structure
 
 "The whole map" is 3 columns × 2 rows of 1920×960 tiles. Each tile is a **sector**:
@@ -115,17 +119,18 @@ The export prints, per sector, whether it was drawn or generated, a census of th
 
 ## Outputs (all generated, never edit by hand)
 
-| File                                           | What                                                                                                                   |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `public/map/base.svg`                          | Humans view base layer, without patches, info boxes and labels. 97 KB, 854 elements, 5761×1920 viewBox.                |
-| `public/map/hogweed.svg`                       | Hogweed view base layer, with soil in every sector. 183 KB, 1087 elements.                                             |
-| `src/data/patches.geometry.json`               | Map size, sectors, patches (id, figmaId, centre, diameter, size, status, kind, zone, sector), place labels with boxes. |
-| `src/assets/svg/illustrations/*.svg`           | 43 illustrations: home motifs, symbol column, home grid cells, Mother's Tales loop, 8 conditions-strip signs.          |
-| `src/styles/tokens.css`                        | `--figma-color-*` and `--figma-text-<role>-*` read from specific nodes (see `tokens` in the config).                   |
-| `design/figma/nodes/*.json`                    | Pruned node JSON per frame (6.1 MB). Instances of map components and copies of whole-map tiles keep only what differs. |
-| `design/figma/screens/*.jpg`                   | Page screenshots, when the render endpoint allows (the committed ones are from 2026-12-12).                            |
-| `design/figma/text-styles.json`, `colors.json` | Every text style and colour in use, with counts and sample node ids.                                                   |
-| `design/figma/manifest.json`                   | File revision, frame hashes, asset hashes, patch count: the baseline for the next change summary.                      |
+| File                                           | What                                                                                                                    |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `public/map/base.svg`                          | Humans view base layer, without patches, info boxes and labels. 97 KB, 854 elements, 5761×1920 viewBox.                 |
+| `public/map/hogweed.svg`                       | Hogweed view base layer, with soil in every sector. 183 KB, 1087 elements.                                              |
+| `src/data/patches.geometry.json`               | Map size, sectors, patches (id, figmaId, centre, diameter, size, status, kind, zone, sector), place labels with boxes.  |
+| `src/assets/svg/illustrations/*.svg`           | 67 illustrations: 3 home motifs, the cell 6 artifact net, Mother's Tales loop, 8 strip signs, 54 home signs (`sign-*`). |
+| `src/data/home-signs.json`                     | The two home sign legends: title, panel height, section headings, each sign's caption and place (Phase 8).              |
+| `src/styles/tokens.css`                        | `--figma-color-*` and `--figma-text-<role>-*` read from specific nodes (see `tokens` in the config).                    |
+| `design/figma/nodes/*.json`                    | Pruned node JSON per frame (6.1 MB). Instances of map components and copies of whole-map tiles keep only what differs.  |
+| `design/figma/screens/*.jpg`                   | Page screenshots, when the render endpoint allows (the committed ones are from 2026-12-12).                             |
+| `design/figma/text-styles.json`, `colors.json` | Every text style and colour in use, with counts and sample node ids.                                                    |
+| `design/figma/manifest.json`                   | File revision, frame hashes, asset hashes, patch count: the baseline for the next change summary.                       |
 
 Raw API responses live in `.figma-cache/` (gitignored, about 30 MB).
 

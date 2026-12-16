@@ -6,8 +6,10 @@ import { loopIllustration } from './mothersTales.ts'
 
 const used = [
   ...motifs,
-  ...Object.values(signGroups).flatMap((group) => group.signs.map((sign) => sign.illustration)),
-  ...artifactCells.map((cell) => cell.illustration),
+  ...signGroups.flatMap((group) =>
+    group.sections.flatMap((section) => section.signs.map((sign) => sign.illustration)),
+  ),
+  ...artifactCells.flatMap((cell) => (cell.illustration ? [cell.illustration] : [])),
   loopIllustration,
   ...[...conditionsStrip.humans, ...conditionsStrip.hogweed].map((cell) => cell.sign),
 ]
@@ -17,10 +19,17 @@ describe('illustrations', () => {
     for (const name of used) expect(illustrations, name).toHaveProperty(name)
   })
 
-  it('fill the home artifacts grid with 16 different patterns', () => {
-    const names = artifactCells.map((cell) => cell.illustration)
-    expect(names).toHaveLength(16)
-    expect(new Set(names).size).toBe(16)
+  it('label the home artifacts grid a.no 1 to 16', () => {
+    expect(artifactCells.map((cell) => cell.label)).toEqual(
+      Array.from({ length: 16 }, (_, i) => `a.no ${i + 1}`),
+    )
+  })
+
+  it('give both home sign groups their signs, each drawn once', () => {
+    expect(signGroups.map((group) => group.id)).toEqual(['hogweed', 'humans'])
+    const names = signGroups.flatMap((g) => g.sections.flatMap((sec) => sec.signs))
+    expect(names.length).toBeGreaterThan(0)
+    expect(new Set(names.map((sign) => sign.illustration)).size).toBe(names.length)
   })
 
   it('have a design size', () => {

@@ -7,21 +7,15 @@ interface Props {
   label: string
   /** Where the tile leads. */
   to?: string
-  /** Makes the tile a toggle button instead of a link (used by tile switches). */
-  onSelect?: () => void
-  /** For a toggle button: whether it is the selected one. */
-  selected?: boolean
-  /** For a toggle button: the id of the element it changes. */
-  controls?: string
   /** Extra content inside the stadium, above the label (illustrations). */
   children?: ReactNode
 }
 
 /**
  * A stadium-shaped tile with a centred display-font label. Sits in a TileGrid cell.
- * Without `to` or `onSelect` it is visual only.
+ * Without `to` it is visual only.
  */
-export function NavTile({ label, to, onSelect, selected = false, controls, children }: Props) {
+export function NavTile({ label, to, children }: Props) {
   const content = (
     <>
       {children}
@@ -30,20 +24,6 @@ export function NavTile({ label, to, onSelect, selected = false, controls, child
       </span>
     </>
   )
-
-  if (onSelect) {
-    return (
-      <button
-        type="button"
-        aria-pressed={selected}
-        aria-controls={controls}
-        className={`${s.tile} ${s.link} ${selected ? s.selected : ''}`}
-        onClick={onSelect}
-      >
-        {content}
-      </button>
-    )
-  }
 
   if (!to) {
     return (

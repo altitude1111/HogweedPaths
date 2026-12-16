@@ -9,16 +9,6 @@
   text-decoration: none;
 }
 
-/* Reset for the button form (tile switches). */
-button.tile {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
-}
-
 /* The stadium outline, touching the grid lines of its cell. */
 .tile::before {
   content: '';
@@ -35,19 +25,6 @@ button.tile {
 
 .link:focus-visible {
   outline-offset: -8px;
-}
-
-/*
- * Selected tab of a tile switch. PROVISIONAL: Figma doesn't show a selected state yet.
- * Change it here once the designer draws one.
- */
-.selected::before {
-  border-color: var(--color-accent);
-  background-color: var(--color-tile-hover);
-}
-
-.selected .label {
-  color: var(--color-accent);
 }
 
 .label {
