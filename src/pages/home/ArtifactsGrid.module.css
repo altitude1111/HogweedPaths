@@ -1,7 +1,8 @@
-/* Figma: cells 480 wide, a 475 px stadium over a 100 px label strip. */
+/* Figma: cells 480 × 480, one stadium each, label in the middle (40 px display font). */
 .cell {
   display: grid;
-  grid-template-rows: calc(475 * var(--u)) calc(100 * var(--u));
+  place-items: center;
+  aspect-ratio: 1;
   color: var(--color-fg);
   text-decoration: none;
 }
@@ -10,41 +11,28 @@
   outline-offset: -8px;
 }
 
-.stadium {
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.stadium::before {
+/* The stadium outline, its straight edges under the grid lines (as in NavTile). */
+.cell::before {
   content: '';
   position: absolute;
-  /* Top and sides under the grid lines, bottom under the label line (see .label). */
-  inset: calc(-1 * var(--line-grid)) calc(-1 * var(--line-grid)) calc(-2 * var(--line-grid));
+  inset: calc(-1 * var(--line-grid));
   border: var(--line-art) solid var(--color-line);
   border-radius: var(--tile-radius);
   transition: background-color 150ms ease;
 }
 
-.cell:hover .stadium::before {
+.cell:hover::before {
   background-color: var(--color-tile-hover);
 }
 
-.stadium > * {
-  position: relative; /* above the outline's hover fill */
-}
-
 .label {
-  position: relative;
-  z-index: 1; /* the line above the stadium outline, like the grid lines */
-  display: grid;
-  place-items: center;
-  border-top: calc(2 * var(--line-grid)) solid var(--color-grid);
+  position: relative; /* above the outline's hover fill */
   font-family: var(--font-display);
   font-style: var(--font-display-style);
   font-weight: var(--font-display-weight);
   font-stretch: var(--font-display-stretch);
-  font-size: var(--tile-label-size);
+  font-size: var(--text-tile-small);
+  line-height: 1.2;
   letter-spacing: var(--tracking-tile);
   text-transform: uppercase;
 }
@@ -53,4 +41,23 @@
   display: inline-block;
   margin-right: calc(-1 * var(--tracking-tile));
   transform: skewX(var(--font-display-skew));
+}
+
+/* The pattern: 320 px square at (80, 80); its number in a 20 px box at (229, 430). */
+.pattern {
+  position: absolute;
+  top: calc(80 * var(--u));
+  left: calc(80 * var(--u));
+}
+
+.number {
+  position: absolute;
+  top: calc(430 * var(--u));
+  left: calc(229 * var(--u));
+  width: calc(20 * var(--u));
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: calc(20 * var(--u));
+  letter-spacing: 0.08em;
+  text-align: center;
 }

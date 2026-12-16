@@ -6,14 +6,16 @@ interface Props {
   /** File name in src/assets/svg/illustrations, without `.svg`. */
   name: string
   className?: string
+  /** Extra custom properties, e.g. a position for the className to use. */
+  style?: CSSProperties
 }
 
 /** An exported Figma illustration at its design size, scaled with the page (--u). */
-export function Illustration({ name, className }: Props) {
+export function Illustration({ name, className, style: extra }: Props) {
   const data = illustrations[name]
   if (!data) throw new Error(`Unknown illustration "${name}": rerun npm run figma:export?`)
 
-  const style = { '--w': data.width, '--h': data.height } as CSSProperties
+  const style = { ...extra, '--w': data.width, '--h': data.height } as CSSProperties
   return (
     <span
       className={`${s.illustration} ${className ?? ''}`}
