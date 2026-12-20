@@ -8,12 +8,13 @@ import type { Memory, Message, Patch, PatchGeneral, PatchKind, PatchSize } from 
 import { areaAt } from './zoom.ts'
 
 export const PATCH_SIZES = ['1x', '4x', '8x'] as const satisfies readonly PatchSize[]
-export const PATCH_KINDS = [
-  'white',
-  'beige',
-  'mint',
-  'lavender',
-] as const satisfies readonly PatchKind[]
+export const PATCH_KINDS = ['white', 'yellow', 'antimonea'] as const satisfies readonly PatchKind[]
+
+/**
+ * Types the palette offered before 2026-12-20 (mint, lavender; beige is now the pale yellow).
+ * An exported file that has them still imports, with the nearest type of today.
+ */
+const OLD_KINDS: Record<string, PatchKind> = { beige: 'yellow', mint: 'white', lavender: 'white' }
 
 /** Diameter of each size in map units, as the "add a patch" palette and the map draw them. */
 export const PATCH_DIAMETER: Record<PatchSize, number> = { '1x': 40, '4x': 80, '8x': 160 }
@@ -158,7 +159,8 @@ function isPatch(v: unknown): v is Patch {
     isNumber(v.d) &&
     v.d > 0 &&
     (PATCH_SIZES as readonly unknown[]).includes(v.size) &&
-    (PATCH_KINDS as readonly unknown[]).includes(v.kind) &&
+    ((PATCH_KINDS as readonly unknown[]).includes(v.kind) ||
+      (isString(v.kind) && v.kind in OLD_KINDS)) &&
     (v.status === 'active' || v.status === 'cleaned') &&
     isString(v.zone) &&
     isString(v.sector) &&
@@ -185,7 +187,9 @@ export function parseExport(text: string): Patch[] {
   }
   const bad = data.patches.findIndex((p) => !isPatch(p))
   if (bad >= 0) throw new Error(`Patch number ${bad + 1} in the file is incomplete.`)
-  const patches = data.patches as Patch[]
+  const patches = (data.patches as Patch[]).map((p) =>
+    p.kind in OLD_KINDS ? { ...p, kind: OLD_KINDS[p.kind]! } : p,
+  )
   if (new Set(patches.map((p) => p.id)).size !== patches.length) {
     throw new Error('The file has two patches with the same id.')
   }

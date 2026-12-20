@@ -1,4 +1,5 @@
 import { paletteText as t } from '../content/map.ts'
+import { AntimoneaSign } from './AntimoneaSign.tsx'
 import { PATCH_DIAMETER, PATCH_KINDS, PATCH_SIZES } from './edit.ts'
 import { patchColor } from './patchColor.ts'
 import type { PatchKind, PatchSize } from './types.ts'
@@ -18,8 +19,9 @@ interface Props {
 }
 
 /**
- * "Add a patch" mode: the side panel becomes a palette of the 3 patch sizes and 4 patch types
- * (Figma frame "add a patch"). The patch is placed by clicking on the map.
+ * "Add a patch" mode: the side panel becomes a palette of the 3 patch sizes and 3 patch types,
+ * two colours and the Antimonea sign (Figma "tools" 366:31571). The patch is placed by clicking
+ * on the map.
  */
 export function AddPatchPalette({ value, onChange }: Props) {
   return (
@@ -58,8 +60,21 @@ export function AddPatchPalette({ value, onChange }: Props) {
               checked={value.kind === kind}
               onChange={() => onChange({ ...value, kind })}
             />
-            <span className={s.swatch} />
-            <span className="visually-hidden">{t.kind[kind]}</span>
+            {kind === 'antimonea' ? (
+              <>
+                <span className={`${s.swatch} ${s.signSwatch}`}>
+                  <svg className={s.icon} width={80} height={80} viewBox="0 0 80 80">
+                    <AntimoneaSign x={40} y={40} d={80} />
+                  </svg>
+                </span>
+                <span className={s.sizeLabel}>{t.kind[kind]}</span>
+              </>
+            ) : (
+              <>
+                <span className={s.swatch} />
+                <span className="visually-hidden">{t.kind[kind]}</span>
+              </>
+            )}
           </label>
         ))}
       </fieldset>

@@ -10,10 +10,10 @@ describe('patch store', () => {
   beforeEach(() => store.getState().reset())
 
   it('adds a patch and returns its id', () => {
-    const id = store.getState().addPatch({ x: 500, y: 500, size: '1x', kind: 'beige' })
+    const id = store.getState().addPatch({ x: 500, y: 500, size: '1x', kind: 'yellow' })
     const p = findPatch(store.getState().patches, id)
     expect(store.getState().patches).toHaveLength(seedCount + 1)
-    expect(p).toMatchObject({ x: 500, y: 500, kind: 'beige', source: 'user' })
+    expect(p).toMatchObject({ x: 500, y: 500, kind: 'yellow', source: 'user' })
   })
 
   it('moves and deletes patches', () => {
@@ -44,7 +44,7 @@ describe('patch store', () => {
   })
 
   it('saves edits to storage under the versioned key', async () => {
-    store.getState().addPatch({ x: 300, y: 300, size: '8x', kind: 'lavender' })
+    store.getState().addPatch({ x: 300, y: 300, size: '8x', kind: 'antimonea' })
     const saved = await mapStorage!.getItem(STORAGE_KEY)
     expect(saved!.version).toBe(SEED_VERSION)
     expect((saved!.state as { patches: unknown[] }).patches).toHaveLength(seedCount + 1)

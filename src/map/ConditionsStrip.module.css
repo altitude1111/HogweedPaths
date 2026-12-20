@@ -1,7 +1,7 @@
 /*
- * Conditions strip (Figma map frames): four 480 × 480 cells from the map's bottom line to the
- * footer, outlined by 2 px white lines centred on the cell edges, so the outer edges show 1 px
- * and the lines between cells 2 px. Each sign is 320 × 320, centred.
+ * Conditions strip (Figma map frames): rows of four 480 × 480 cells from the map's bottom line
+ * to the footer, outlined by 2 px white lines centred on the cell edges, so the outer edges show
+ * 1 px and the lines between cells 2 px. Each sign is 320 × 320, centred.
  */
 .strip {
   display: grid;
@@ -20,6 +20,10 @@
   height: calc(480 * var(--u));
 }
 
-.cell + .cell {
+.cell:not(:nth-child(4n + 1)) {
   border-left: 2px solid var(--color-line);
+}
+
+.cell:nth-child(n + 5) {
+  border-top: 2px solid var(--color-line);
 }
