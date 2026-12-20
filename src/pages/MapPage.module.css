@@ -1,5 +1,5 @@
 /*
- * Action bar and map together fill the screen less a footer-high band, so once the page is
+ * Action bar and map together fill the screen less a narrow band (--map-peek), so once the page is
  * scrolled to the map (opening a patch does that) the whole map and the side panel are in view:
  * only the panel scrolls then. At 1920 × 1080 this gives the design's 960 px map, and the top of
  * the conditions strip shows in the band, hinting that the page goes on.
@@ -8,7 +8,7 @@
 .stage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - var(--footer-height));
+  min-height: calc(100dvh - var(--map-peek));
 }
 
 .map {

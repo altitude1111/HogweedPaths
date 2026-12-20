@@ -1,13 +1,26 @@
-/* From the Figma "atlas" frame: items at x 30 and 240, credit right-aligned to x 1884. */
+/*
+ * From the Figma page frames (footer 376:40314, 1840 × 185): the large title in a box at the
+ * footer's top, the same size and placement as the header title; the small print starts 30 px
+ * above the bottom, items at x 40 and 216, the credit right-aligned to x 1880.
+ */
 .footer {
+  padding-bottom: 15px;
+}
+
+.title {
+  padding: calc(13 * var(--u)) var(--title-gutter) 0;
+}
+
+.line {
   display: grid;
-  grid-template-columns: calc(210 * var(--u)) auto 1fr auto;
+  grid-template-columns: calc(176 * var(--u)) auto 1fr auto;
   align-items: center;
-  min-height: var(--footer-height);
-  padding: 0 calc(36 * var(--u)) 0 var(--title-gutter);
-  font-size: var(--text-small);
-  line-height: 1;
-  letter-spacing: 0;
+  margin-top: calc(12 * var(--u));
+  padding: 0 var(--page-gutter);
+  font-size: var(--text-footer);
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: var(--tracking-footer);
   text-transform: uppercase;
 }
 

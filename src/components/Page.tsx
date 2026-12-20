@@ -1,30 +1,32 @@
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
-import { siteTitle } from '../content/pages.ts'
+import { pages, siteTitle, type PageId } from '../content/pages.ts'
 import { Footer } from './Footer.tsx'
-import { PageHeader, type BackLink } from './PageHeader.tsx'
+import { MainMenu } from './MainMenu.tsx'
+import { PageHeader } from './PageHeader.tsx'
 
 interface Props {
-  /** The page's name, used for the browser tab and, without `heading`, the header title. */
-  title: string
-  /** Header title when it differs from the page's name. */
-  heading?: string
-  /** Where the header title leads. Default: home. */
-  back?: BackLink
+  /** Which page this is: its title, and the menu leaves it out. */
+  id: PageId
   children?: ReactNode
-  /** The home page doesn't link its own title back to itself. */
-  isHome?: boolean
 }
 
-/** Page frame shared by every page: header with title and info strip, content, footer. */
-export function Page({ title, heading, back, children, isHome = false }: Props) {
+/**
+ * Page frame shared by every page: header with title and info strip, the "main menu" band
+ * (except on the landing, whose nav tiles do that job), content, footer.
+ */
+export function Page({ id, children }: Props) {
+  const { title } = pages[id]
+  const isHome = id === 'home'
+
   useEffect(() => {
     document.title = isHome ? siteTitle : `${title} · ${siteTitle}`
   }, [title, isHome])
 
   return (
     <>
-      <PageHeader title={heading ?? title} back={isHome ? null : back} />
+      <PageHeader title={title} linkHome={!isHome} />
+      {!isHome && <MainMenu current={id} />}
       <main>{children}</main>
       <Footer />
     </>

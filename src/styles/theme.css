@@ -65,6 +65,10 @@
   --tracking-body: 0;
   --leading-body: 22px;
   --text-small: 12px;
+  --text-strip-label: 16px; /* header strip labels: Figma 16, bold, uppercase */
+  --tracking-strip-label: 0.08em;
+  --text-footer: 12px; /* footer line: Figma 12, medium, uppercase */
+  --tracking-footer: 0.03em;
 
   /* Lines */
   --line-grid: 1px; /* per side: shared edges add up to 2 px */
@@ -75,5 +79,5 @@
   --title-gutter: calc(30 * var(--u));
   --tile-aspect: 1918 / 475; /* one full-width row of the atlas page */
   --tile-radius: calc(150 * var(--u)); /* stadium corners: circular, r 150 in every Figma frame */
-  --footer-height: 46px; /* one line; the map page fills the screen above it */
+  --map-peek: 46px; /* the map page fills the screen less this band, so the strip below peeks in */
 }

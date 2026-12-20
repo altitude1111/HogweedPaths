@@ -1,11 +1,15 @@
-/* Geometry from the Figma "atlas" frame: title caps at y 45–137, strip at y 185, grid at y 393. */
+/*
+ * Geometry from the Figma header component (364:26368, 1840 × 321 at x 40): title box at y 0–155,
+ * strip labels at y 172, values at y 211, the memory text ends at y 321; the next block starts
+ * 40 px lower (the menu band at y 361).
+ */
 
 .header {
-  padding-bottom: calc(66 * var(--u));
+  padding-bottom: calc(40 * var(--u));
 }
 
 .heading {
-  padding: calc(28 * var(--u)) var(--title-gutter) 0;
+  padding: calc(13 * var(--u)) var(--title-gutter) 0;
   font-weight: inherit;
 }
 
@@ -16,32 +20,43 @@
 
 .strip {
   display: grid;
-  /* Column starts at x 40, 634 and 1121; the counter is right-aligned to x 1880. */
-  grid-template-columns: 594fr 487fr 379fr 380fr;
-  margin-top: calc(27 * var(--u));
+  /*
+   * Columns start at x 40, 641 and 1281; the counter column takes its label's width and is
+   * right-aligned to x 1880. At 1920 the fr columns come out at the design's 601, 640, 352.
+   */
+  grid-template-columns: 601fr 640fr 352fr auto;
+  margin-top: calc(33 * var(--u));
   padding: 0 var(--page-gutter);
+  font-weight: 500;
 }
 
 .strip section {
   display: flex;
+  padding-right: 16px; /* in the column, so the columns start where the design has them */
   flex-direction: column;
   align-items: flex-start;
 }
 
 .label {
-  margin-bottom: 10px;
-  font-size: var(--text-body);
+  margin-bottom: 19px;
+  font-size: var(--text-strip-label);
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: var(--tracking-strip-label);
+  text-transform: uppercase;
+}
+
+.zone {
+  color: var(--color-accent);
   font-weight: 600;
 }
 
 .value {
   color: var(--color-accent);
-  font-weight: 600;
 }
 
 .text {
   max-width: min(400px, 100%); /* never wider than its column on narrow screens */
-  font-weight: 400;
 }
 
 /* The design's hand-placed line breaks only fit when the columns are near their design width. */
@@ -51,11 +66,20 @@
   }
 }
 
+/* "correspond to the expected / seasonal range" wraps in the design. */
+.growth {
+  max-width: 240px;
+  line-height: 1.1;
+}
+
 .link {
   color: var(--color-accent);
-  font-weight: 600;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
+}
+
+.zone + .link {
+  font-weight: 600;
 }
 
 .link:hover {
@@ -63,25 +87,16 @@
 }
 
 .strip .counter {
+  padding-right: 0;
   align-items: flex-end;
   text-align: right;
 }
 
 .counterValue {
+  margin-top: -6px; /* Figma: the 40 px digits start at y 206, above the other values */
   color: var(--color-accent);
   font-size: var(--text-counter);
-  line-height: 1;
-  font-weight: 400;
+  line-height: 1.2;
   letter-spacing: var(--tracking-counter);
   font-variant-numeric: tabular-nums; /* the running clock keeps its width as digits change */
-}
-
-.counterText {
-  margin-top: 0;
-  font-weight: 600;
-}
-
-/* "correspond to the expected / seasonal range" wraps in the design. */
-.narrow {
-  max-width: 240px;
 }

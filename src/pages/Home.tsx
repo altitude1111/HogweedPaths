@@ -19,7 +19,7 @@ export function Home() {
   const beside = useEndsBefore(leadRef, columnsRef, 24)
 
   return (
-    <Page title={pages.home.title} isHome>
+    <Page id="home">
       <div className={s.motifs}>
         {motifs.map((name) => (
           <Illustration key={name} name={name} className={s.motif} />

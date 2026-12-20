@@ -1,0 +1,23 @@
+/*
+ * "Page in development", 60 px in the display font, centred between the menu band (ends at
+ * y 761) and the footer (starts at y 1201): text box at y 945–1018 in the zone status frame.
+ */
+.text {
+  padding: calc(184 * var(--u)) var(--page-gutter) calc(183 * var(--u));
+  font-family: var(--font-display);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-stretch: var(--font-display-stretch);
+  font-size: var(--text-tile);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tile);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.inner {
+  display: inline-block;
+  /* letter-spacing also follows the last letter; take it back so the text stays centred */
+  margin-right: calc(-1 * var(--tracking-tile));
+  transform: skewX(var(--font-display-skew));
+}

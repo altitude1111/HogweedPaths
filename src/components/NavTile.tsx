@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 import { Link } from 'react-router'
 import { mapActions } from '../content/map.ts'
 import s from './NavTile.module.css'
@@ -8,15 +8,17 @@ interface Props {
   label: string
   /** Where the tile leads. */
   to?: string
+  /** Makes the tile a button instead of a link (the "main menu" band). */
+  button?: ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }
   /** Extra content inside the stadium, above the label (illustrations). */
   children?: ReactNode
 }
 
 /**
  * A stadium-shaped tile with a centred display-font label. Sits in a TileGrid cell.
- * Without `to` it is visual only.
+ * Without `to` or `button` it is visual only.
  */
-export function NavTile({ label, to, children }: Props) {
+export function NavTile({ label, to, button, children }: Props) {
   const content = (
     <>
       {children}
@@ -25,6 +27,14 @@ export function NavTile({ label, to, children }: Props) {
       </span>
     </>
   )
+
+  if (button) {
+    return (
+      <button type="button" {...button} className={`${s.tile} ${s.link} ${s.button}`}>
+        {content}
+      </button>
+    )
+  }
 
   if (!to) {
     return (

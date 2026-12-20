@@ -1,6 +1,6 @@
 # Hogweed Paths v2: redesign plan
 
-Status: planned 2026-12-20. Nothing built yet. **Next: session V1** (step 0 done).
+Status: planned 2026-12-20. **V1 half done** (2026-12-20, branch `v2-foundation`, not pushed yet): shared UI, accordion, routes and the 1280 width are built and checked; the Figma re-sync waits for the REST rate limit (until about **2026-12-22 00:25**), and the font waits for **your decision on its licence** (open question 1). **Next: V1 part 2** (V1, "Left for part 2"), then the PR into `v2`.
 Branch: `v2` (from `main` at `f58d494`). Figma: `Hodweed Paths`, file key `gIJqQXiwLHUeCPnY0vCZRn`, Page 1.
 
 The first version of the site (Phases 0–8) is described in `PLAN.md`. That file stays as the record of v1. Its section 13 (Figma quirks) and section 14 (hogweed view rules) still apply unless this plan says otherwise. Each session reads this file first and, before it ends, ticks what it finished and updates the status line.
@@ -39,6 +39,14 @@ Out of scope, as in v1: mobile layouts, accounts, uploads, search.
 ## 2. What changed in Figma
 
 Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes only, no fonts or colours). The REST token had expired then (replaced the same day), so `.figma-cache/file.json` is still the 2026-12-13 file. **V1 re-checks everything here once the REST export runs.**
+
+**V1, 2026-12-20:** the REST `GET file` answered 429 (`Retry-After` 95,487 s, Starter plan), and the Figma MCP's Starter limit (20 read calls a month) ran out after one more read. So section 2 is not re-checked yet. What that one read (the zone status frame `376:40300`) showed:
+
+- **The display font is still Constrictor** (Frere-Jones Type, by Frederick Shallcrass): "Constrictor Var TRIAL", X-Wide Light, for titles, the band and "page in development"; the footer title uses "Constrictor TRIAL" X-Wide Light. There is no other new family. The local trial file says: "Licensed solely for evaluation purposes, only with valid trial license from Frere-Jones Type." Body text is still Inter Display.
+- **Header component:** title box y 0–155 (129.49 px); strip labels at y 172, now **16 px bold, uppercase, 8 % tracking**; values at y 211 in 18 px medium; columns at x 40, 641, 1281; the counter now has its label "Time since the last visit:" above it like the others. Texts: "New added memory (SD21)" (was "The memory from Solar Day 21:"); the zone says **C21** now (PLAN.md section 13, first row, is fixed).
+- **Main menu band:** a stadium in a 2 px green grid cell, 1918 × 400 at y 361, "main menu" 60 px.
+- **Footer** (185 px): "hogweed paths" 129 px spread across the width, then 12 px medium uppercase text at x 40, 216 and right-aligned to 1880, 30 px above the bottom.
+- **In development:** "page in development" 60 px at y 945, centred between the band (ends y 761) and the footer (starts y 1201).
 
 ### Frames on Page 1
 
@@ -99,6 +107,9 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
 | Landing gallery           | The circles **drift slowly and continuously from left to right**. Circles at the page edges are clipped until they have moved out completely, and new ones enter on the left. The extra symbols join the loop.                                                                                                       | You             |
 | Generated vs hand-written | As in v1: generated files are never edited by hand; text lives in `src/content/`; on a merge conflict in a generated file, rerun the export instead of merging by hand.                                                                                                                                              | v1              |
 | Figma calls               | Only V1, V5 and V6 call the Figma REST API. V1 commits screenshots of every frame, so V2–V4 compare against those and run the export `--offline` from a copied cache. Figma MCP calls are few: the Starter plan limit is low.                                                                                        | Plan            |
+| Figma limits (V1)         | The MCP allows 20 read calls a month on Starter and is used up for December. Don't plan on it: screenshots come from the REST render endpoint (one call), and everything else from the cached file.                                                                                                                  | V1, 2026-12-20  |
+| Menu overlay              | A modal `<dialog>` (`src/components/MainMenu.tsx`): the browser traps focus and closes it on Esc; a click outside and a followed link close it too; focus returns to the band. It lists every page but the current one (`src/content/menu.ts`). **Its look is provisional** until the frame can be read.             | V1              |
+| Atlas sections            | Ids `mothers-tales`, `leaves-stems-and-flowers`, `book-of-cycles`, opened by the URL hash (`/#/atlas#book-of-cycles`). Mother's Tales is open when there is no hash. The v1 section pages, the six chapters and `/atlas/book-of-circles` redirect there (`atlasRedirects` in `src/content/pages.ts`).                | V1              |
 
 ---
 
@@ -106,7 +117,13 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
 
 Each has a default that the session uses unless you say otherwise.
 
-1. **Font licence.** If the new font may not be committed to a public repo, what then? Default: V1 keeps the current stand-in and lists the options (web licence, a hosted font service, the closest free font). You choose.
+1. **Font licence. ⚠ Needs your answer (V1 is waiting on it).** The design font is still Constrictor (trial files, "solely for evaluation"), so it can't go into the public repo or onto the live site as it is. Options:
+   - **(a) Buy a Constrictor web licence** from Frere-Jones Type (frerejones.com/licensing; the site refuses automated reading, so price and terms must be checked in a browser). Then the licensed WOFF2 goes in `public/fonts/` and one block of `--font-display*` variables in `src/styles/theme.css` changes. Check whether the licence allows the file in a **public** repo; if not, the repo could go private (GitHub Pages on a private repo needs a paid plan) or the file could be added at deploy time from a secret.
+   - **(b) Keep the stand-in** (Roboto Serif Italic, open licence) for the prototype, as v1 did. Costs nothing; looks close but not the same.
+   - **(c) Another free font** closer to Constrictor's very wide, light, slanted serif. Phase 1 of v1 compared five (`PLAN.md`, Phase 1) and Roboto Serif was the closest.
+
+   Until you choose, the site keeps (b).
+
 2. **Atlas on load.** Default: Mother's Tales open, as drawn; one section open at a time, as on the landing.
 3. **Old atlas URLs** (`/atlas/mothers-tales` and its six sub-pages, `/atlas/leaves-stems-and-flowers`, `/atlas/book-of-circles`). Default: redirect to `/atlas` with that section open.
 4. **Menu overlay.** Default: it lists every page except the current one, as the map-page frame does. The landing keeps its 6 tiles and has no "main menu" band (its frame has none).
@@ -129,30 +146,46 @@ Each has a default that the session uses unless you say otherwise.
 
 Branch `v2-foundation`. Everything else builds on it, so nothing runs alongside it. **Touches** `scripts/`, `design/`, `src/styles/`, `src/components/`, `src/content/pages.ts`, `src/routes.tsx`, `public/fonts/`.
 
-1. **Figma re-sync.**
+1. ⬜ **Figma re-sync.** Blocked on 2026-12-20 by the rate limits (section 2); part 2.
    - One `GET file` with `geometry=paths`. Check section 2 against it and correct this plan.
    - Update `scripts/figma-frames.json`: the new page ids, `homeLegends` (`364:16492` hogweed, `364:12562` humans), the 8 artifact symbols, the 8 extra gallery symbols, the 4 new hogweed strip signs, and tokens re-pointed where their nodes are gone (report changed values, don't hide them).
    - Add an export switch (e.g. `--only pages` / `--only map`) so V1 refreshes pages, tokens and illustrations and leaves `public/map/*` and `patches.geometry.json` alone. The map moves in V5.
    - Save screenshots of every frame in section 2 to `design/figma/screens/` (render endpoint, or the MCP if renders are rate-limited), so later sessions needn't call Figma.
-2. **Font.**
+2. ◐ **Font.** Found and licence read (section 2, open question 1): stopped for your decision; part 2 switches it if you choose (a).
    - Find which font each text role uses (headings, body, the signs area's heading and content).
    - Read the licence and record what it allows: self-hosting, putting the file in a **public** repo, web embedding.
    - If allowed: WOFF2 into the repo and the `--font-display*` variables switched (and body, if it changed).
    - If not allowed: stop and ask you (open question 1). Write the outcome into section 3.
-3. **Width.** Make 1280 px work: the `--u` scaling in `src/styles/theme.css`, and anything that assumed 1366 as the minimum.
-4. **Shared UI** from the new frames:
+3. ✅ **Width.** Make 1280 px work: the `--u` scaling in `src/styles/theme.css`, and anything that assumed 1366 as the minimum.
+4. ✅ **Shared UI** from the new frames (from the zone status frame; the overlay's look is provisional until part 2):
    - The header: diff it against the component.
    - The **main menu band** on every page except the landing.
    - The **menu overlay**: opens from the band; closes on Esc, on a click outside or after a link is followed; focus moves into it and back. Its list is open question 4.
    - The **new footer** on every page, landing included. The hidden "Demo data" controls stay in it.
    - The **in-development template**: plain "page in development" text.
-5. **Shared accordion.** Pull a generic accordion (one open at a time, the open title closes it) out of `src/pages/home/Signs.tsx`. V2 and V3 both use it. The landing must look and behave as before.
-6. **Routes and page list.**
+5. ✅ **Shared accordion.** Pull a generic accordion (one open at a time, the open title closes it) out of `src/pages/home/Signs.tsx`. V2 and V3 both use it. The landing must look and behave as before.
+6. ✅ **Routes and page list.**
    - "Book of Circles" becomes "Book of Cycles".
    - The atlas sub-pages turn into redirects to `/atlas#section` (open question 3).
    - The menu list lives in `src/content/`.
    - The Atlas page body itself stays for V3.
-7. **First Figma pass:** add every new inconsistency found to section 7.
+7. ◐ **First Figma pass:** add every new inconsistency found to section 7. Done for the zone status frame only; the rest in part 2.
+
+**Done in part 1 (2026-12-20):**
+
+- Header from the new component (`src/components/PageHeader.*`, text in `src/content/header.ts`); "main menu" band and menu overlay (`src/components/MainMenu.*`, list in `src/content/menu.ts`); new footer with the large title (`src/components/Footer.*`); "page in development" as plain text (`src/pages/InDevelopment.*`). `Page` now takes the page id and adds the band on every page but the landing.
+- `src/components/Accordion.*`: one item open at a time; an item either has a fixed open height with absolutely placed content (the landing's legends) or grows to flowing content (the atlas). `Signs.tsx` uses it; the landing behaves as before (checked: humans open on load at 8,162 design px, switching, closing).
+- The page list has no atlas sub-pages any more; `atlasSections` and `atlasRedirects` replace them (section 3). The atlas page already runs on the accordion with "page in development" in each section, so the redirects land somewhere real. `src/pages/MothersTales.*` is deleted (it would no longer compile); `src/content/mothersTales.ts` stays for V3.
+- `--footer-height` is now `--map-peek` (it only ever sized the band under the map).
+- 1280: the body's minimum width was already 1280 and `--u` scales from it; nothing in the code assumed 1366. The header strip's counter column now takes its label's width, so the columns never overlap.
+- **Checked** in Firefox (scripted, BiDi) at 1920 × 1080 and 1280 × 720: the overlay opens from the band, takes focus, lists the 6 other pages, closes on Esc, a click outside and a followed link, and gives focus back to the band; the four old atlas URLs open the right section; the landing has no band and has the footer. Zone status at 1920 matches the MCP render of `376:40300` (title, strip columns, band at y 361, "page in development" at y 980, footer). Lint, format, 106 tests and the build pass.
+
+**Left for part 2** (after the REST limit clears, about 2026-12-22 00:25; the branch is not pushed until then):
+
+- Step 1 in full, with one `GET file` and one render call. Then re-check the header, band, footer and in-development numbers above against the file, and give the overlay its real look (`376:40391`; see the comment in `MainMenu.module.css`).
+- Step 2: the font, as you decide (open question 1).
+- Step 7 for every frame.
+- Push `v2` and `v2-foundation`, open the PR into `v2`.
 
 - **Done when:** every page shows the new header, menu band, overlay and footer in the new font; the in-development pages match their frames at 1920 and 1280; lint, format, tests and build pass; PR merged into `v2`.
 
@@ -170,14 +203,14 @@ Branch `v2-landing`, after V1. **Runs alongside V3 and V4.** **Touches** `src/pa
 
 ### V3. Atlas
 
-Branch `v2-atlas`, after V1. **Runs alongside V2 and V4.** **Touches** `src/pages/Atlas*`, a new `src/content/atlas.ts`, `src/assets/` (photos), and removes `src/pages/MothersTales*` and `src/content/mothersTales.ts`.
+Branch `v2-atlas`, after V1. **Runs alongside V2 and V4.** **Touches** `src/pages/Atlas*`, a new `src/content/atlas.ts`, `src/assets/` (photos), and removes `src/content/mothersTales.ts` (V1 already removed `src/pages/MothersTales*`).
 
-1. **The page:** the three sections on the V1 accordion. Mother's Tales open on load (open question 2). The other two show "page in development" when open.
+1. **The page:** the three sections on the V1 accordion. Mother's Tales open on load (open question 2). The other two show "page in development" when open. _V1 built this much already (`src/pages/Atlas.tsx`, with "page in development" in all three); V3 fills Mother's Tales._
 2. **Mother's Tales content:**
    - The text [1]–[10] goes into `src/content/atlas.ts`, joined back into whole paragraphs and laid out in CSS columns (as on the landing), not as Figma's hand-split boxes.
    - The taxonomy box and the signs.
    - The 3 photos: get the originals (`GET /v1/files/:key/images`, or from the designer). Check the Pexels licence on the photo's page and record it. Commit optimised copies.
-3. **Clean-up:** the old Mother's Tales page and its six sub-pages go; their URLs keep working through V1's redirects.
+3. **Clean-up:** the old Mother's Tales content goes (the page and its six sub-pages went in V1; their URLs keep working through V1's redirects).
 
 - **Done when:** the atlas matches its frame at 1920 and 1280 with each section open; old URLs land on the right section; PR merged into `v2`.
 
@@ -273,6 +306,8 @@ Found 2026-12-20 (V1 and V6 add to this list). The older ones are in `PLAN.md` s
 | The whole map | Two `right up` components at the same place (`377:45026`, `336:80706`).                                                                                                                       | One drawn (V5).      |
 | Atlas         | Mother's Tales text is split across text boxes mid-sentence ("…in the Caucasus where" / "where it grows…").                                                                                   | Joined; CSS columns. |
 | Atlas         | "book of cycles" (was "Book of Circles").                                                                                                                                                     | Renamed.             |
+| Footer        | The footer title uses "Constrictor TRIAL" X-Wide Light (`376:40315`); every other display text uses "Constrictor Var TRIAL". (V1)                                                             | One display font.    |
+| Menu band     | The band (`376:40305`) draws its green grid line as a separate rectangle (`376:40308`) on top of the stadium, not as part of a grid. (V1)                                                     | Drawn as the grid.   |
 
 ---
 

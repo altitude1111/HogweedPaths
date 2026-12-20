@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { atlasTiles, homeTiles, pageFrame, pages, talesTiles, type PageId } from './pages.ts'
+import { menu, menuItems } from './menu.ts'
+import { atlasRedirects, atlasSections, homeTiles, pages, type PageId } from './pages.ts'
 
 const ids = Object.keys(pages) as PageId[]
 
@@ -18,33 +19,36 @@ describe('page list', () => {
     expect(new Set(homeTiles).size).toBe(6)
     expect(homeTiles).not.toContain('home')
   })
+})
 
-  it('has the 3 atlas tiles under /atlas', () => {
-    expect(atlasTiles).toHaveLength(3)
-    for (const id of atlasTiles) expect(pages[id].path.startsWith('/atlas/')).toBe(true)
+describe('atlas', () => {
+  it('has 3 sections with unique ids usable as URL hashes', () => {
+    expect(atlasSections).toHaveLength(3)
+    const sectionIds = atlasSections.map((s) => s.id)
+    expect(new Set(sectionIds).size).toBe(3)
+    for (const id of sectionIds) expect(id).toMatch(/^[a-z0-9-]+$/)
   })
 
-  it('has the 6 Mother’s Tales tiles under its path, each leading back to it', () => {
-    expect(talesTiles).toHaveLength(6)
-    for (const id of talesTiles) {
-      expect(pages[id].path.startsWith(`${pages.mothersTales.path}/`)).toBe(true)
-      expect(pageFrame(id).back?.to).toBe(pages.mothersTales.path)
+  it('redirects the v1 section pages to atlas sections that exist, not to other pages', () => {
+    const paths = new Set<string>(ids.map((id) => pages[id].path))
+    for (const r of atlasRedirects) {
+      expect(r.from.startsWith(`${pages.atlas.path}/`)).toBe(true)
+      expect(paths.has(r.from)).toBe(false)
+      expect(atlasSections.map((s) => s.id)).toContain(r.section)
     }
   })
+})
 
-  it('gives every parent an existing page', () => {
+describe('menu', () => {
+  it('lists every page once', () => {
+    expect(menu.items.map((i) => i.id).sort()).toEqual([...ids].sort())
+  })
+
+  it('leaves out the page it is opened on', () => {
     for (const id of ids) {
-      const parent = (pages[id] as { parent?: string }).parent
-      if (parent) expect(ids).toContain(parent)
+      const items = menuItems(id).map((i) => i.id)
+      expect(items).not.toContain(id)
+      expect(items).toHaveLength(ids.length - 1)
     }
-  })
-
-  it('links header titles home unless a parent is set', () => {
-    expect(pageFrame('cleaning').back).toBeUndefined()
-    expect(pageFrame('mothersTales')).toMatchObject({
-      title: 'Mother’s Tales',
-      heading: 'Hogweed Atlas',
-      back: { to: '/atlas' },
-    })
   })
 })

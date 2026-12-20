@@ -1,73 +1,8 @@
 /*
- * Geometry from the two Figma home frames, in design pixels × --u. Closed tiles are 476 tall
- * with the title centred; the open panel keeps the title in the same place and grows to the
- * height of its legend. Signs and captions sit where the export found them (home-signs.json).
+ * The legend inside an open sign group (the tile itself is the shared Accordion). Geometry in
+ * design pixels × --u, from the top of the open panel: signs and captions sit where the export
+ * found them (home-signs.json).
  */
-.group {
-  height: calc(var(--height) * var(--u));
-}
-
-/* The stadium outline, its straight edges under the grid lines (as in NavTile). */
-.group::before {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--line-grid));
-  border: var(--line-art) solid var(--color-line);
-  border-radius: var(--tile-radius);
-  transition: background-color 150ms ease;
-  pointer-events: none;
-}
-
-.group:not(.open):has(.toggle:hover)::before {
-  background-color: var(--color-tile-hover);
-}
-
-.heading {
-  margin: 0;
-  font-weight: inherit;
-}
-
-/* Covers the closed tile, so the whole tile opens it; on an open panel, the title area closes it. */
-.toggle {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  height: calc(var(--closed-height) * var(--u));
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-fg);
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
-}
-
-.toggle:focus-visible {
-  outline-offset: -8px;
-}
-
-.title {
-  display: inline-block;
-  /* letter-spacing also follows the last letter; take it back so the title stays centred */
-  margin-right: calc(-1 * var(--tracking-tile));
-  font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-weight: var(--font-display-weight);
-  font-stretch: var(--font-display-stretch);
-  font-size: var(--text-tile);
-  line-height: 1.2;
-  letter-spacing: var(--tracking-tile);
-  text-transform: uppercase;
-  transform: skewX(var(--font-display-skew));
-}
-
-.panel {
-  position: absolute;
-  inset: 0;
-}
 
 .sectionHeading {
   position: absolute;

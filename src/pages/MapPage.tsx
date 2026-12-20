@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Page } from '../components/Page.tsx'
 import { mapActions } from '../content/map.ts'
-import { pages } from '../content/pages.ts'
 import { AddPatchPalette, PALETTE_WIDTH, type PaletteChoice } from '../map/AddPatchPalette.tsx'
 import { ConditionsStrip } from '../map/ConditionsStrip.tsx'
 import { MapView } from '../map/MapView.tsx'
@@ -90,7 +89,7 @@ export function MapPage() {
   }, [selected, adding, select])
 
   return (
-    <Page title={pages.map.title}>
+    <Page id="map">
       <div ref={stageRef} className={s.stage}>
         <div className={s.actions}>
           <button type="button" className={s.action} aria-pressed={adding} onClick={toggleAddMode}>

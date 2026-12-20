@@ -1,0 +1,86 @@
+/*
+ * The menu overlay. PROVISIONAL LOOK: the Figma frame (376:40329, panel 376:40391) could not be
+ * read on 2026-12-20 (API limits), only its outline was known: a 730 px panel listing the pages.
+ * Match it to the frame once the export has the file (PLAN-v2.md, V1).
+ */
+
+.dialog {
+  /* Full screen; the panel sits at the right, the rest is the click-outside area. */
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.25);
+}
+
+.panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: max(calc(730 * var(--u)), 420px);
+  overflow-y: auto;
+  border-left: 2px solid var(--color-grid);
+  background: var(--color-bg);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item,
+.close {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: max(calc(120 * var(--u)), 72px);
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 2px solid var(--color-grid);
+  background: none;
+  color: inherit;
+  font-family: var(--font-display);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-stretch: var(--font-display-stretch);
+  font-size: max(var(--text-tile-small), 24px);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tile);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.item:hover,
+.close:hover {
+  background: var(--color-tile-hover);
+}
+
+.item:focus-visible,
+.close:focus-visible {
+  outline-offset: -6px;
+}
+
+.close {
+  color: var(--color-accent);
+}
+
+.itemText,
+.closeText {
+  display: inline-block;
+  /* letter-spacing also follows the last letter; take it back so the label stays centred */
+  margin-right: calc(-1 * var(--tracking-tile));
+  transform: skewX(var(--font-display-skew));
+}
