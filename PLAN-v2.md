@@ -1,6 +1,6 @@
 # Hogweed Paths v2: redesign plan
 
-Status: planned 2026-12-20. **VP done** (2026-12-20): the plugin and `npm run figma:import` export the file without the API; fast-forwarded into `v2-foundation` locally, so V1's PR into `v2` carries it. **V1 done** (2026-12-20, branch `v2-foundation`, not pushed yet): shared UI, accordion, routes, the 1280 width, and part 2 from the plugin export of 2026-12-20 22:00 (section 2 re-checked, config re-pointed, screenshots of every frame, the menu's real look, the first Figma pass). The display font stays Roboto Serif (section 3, "Display font"). **Next:** push `v2` and `v2-foundation` and open the PR into `v2`; then V2, V3, V4 side by side. The REST cross-check (VP step 4) is still open, for when the API allows (about 2026-12-22); it blocks nothing.
+Status: planned 2026-12-20. **VP done** (2026-12-20): the plugin and `npm run figma:import` export the file without the API; fast-forwarded into `v2-foundation`, so V1's PR into `v2` carried it. **V1 done** (2026-12-20, branch `v2-foundation`, merged into `v2` as PR #13; the green-line fix after your review follows in its own PR): shared UI, accordion, routes, the 1280 width, and part 2 from the plugin export of 2026-12-20 22:00 (section 2 re-checked, config re-pointed, screenshots of every frame, the menu's real look, the first Figma pass). The display font stays Roboto Serif (section 3, "Display font"). **Next:** V2, V3, V4 side by side, from `v2` once the fix is merged. The REST cross-check (VP step 4) is still open, for when the API allows (about 2026-12-22); it blocks nothing.
 Branch: `v2` (from `main` at `f58d494`). Figma: `Hodweed Paths`, file key `gIJqQXiwLHUeCPnY0vCZRn`, Page 1.
 
 The first version of the site (Phases 0–8) is described in `PLAN.md`. That file stays as the record of v1. Its section 13 (Figma quirks) and section 14 (hogweed view rules) still apply unless this plan says otherwise. Each session reads this file first and, before it ends, ticks what it finished and updates the status line.
@@ -201,7 +201,7 @@ Branch `v2-foundation`. Everything else builds on it, so nothing runs alongside 
 
 **Fixed after your review (2026-12-20):** the band and the content below it each drew a green line, so most pages showed a 4 px double line under the band (the `.grid + .grid` rule that merges two grids' lines doesn't reach across the band's wrapper into `<main>`). The band now has a −2 px bottom margin, so the first grid, or the map's action bar, sits on the band's line, as the frames draw it at y 761. The in-development text gets those 2 px back. The artifacts page also lost v1's 19 px gap between the band and its grid: the new frame starts the grid on the band's line. **Checked** in Firefox at 1920 and 1280: atlas, artifacts, both map views and cleaning each show one 2 px line at the band's bottom. Lint, format and the 145 tests pass.
 
-**Left:** push `v2` and `v2-foundation`, open the PR into `v2` (your go-ahead first).
+**Merged** into `v2` as PR #13 (2026-12-20); the fix above follows in its own PR.
 
 - **Done when:** every page shows the new header, menu band, overlay and footer, display text in Roboto Serif; the in-development pages match their frames at 1920 and 1280; lint, format, tests and build pass; PR merged into `v2`.
 
