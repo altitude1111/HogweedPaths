@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font:
+          12px/1.45 Inter,
+          system-ui,
+          sans-serif;
+        color: var(--figma-color-text, #222);
+        background: var(--figma-color-bg, #fff);
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 12px;
+        color: var(--figma-color-text-secondary, #666);
+      }
+      fieldset {
+        margin: 0 0 12px;
+        padding: 0;
+        border: 0;
+      }
+      label {
+        display: block;
+        margin: 4px 0;
+      }
+      select {
+        margin-left: 20px;
+        max-width: 360px;
+      }
+      button {
+        padding: 6px 14px;
+        border: 0;
+        border-radius: 6px;
+        font: inherit;
+        font-weight: 600;
+        color: var(--figma-color-text-onbrand, #fff);
+        background: var(--figma-color-bg-brand, #0d99ff);
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #status {
+        margin: 12px 0 6px;
+        font-weight: 600;
+      }
+      #log {
+        height: 150px;
+        margin: 0;
+        padding: 6px 8px;
+        overflow: auto;
+        white-space: pre-wrap;
+        font:
+          11px/1.4 ui-monospace,
+          monospace;
+        background: var(--figma-color-bg-secondary, #f5f5f5);
+        border-radius: 4px;
+      }
+      #save {
+        display: none;
+        margin-left: 10px;
+        color: var(--figma-color-text-brand, #0d99ff);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hogweed Paths export</h1>
+    <p id="file">Reads this file and saves it as one zip. Changes nothing.</p>
+
+    <fieldset>
+      <label><input type="radio" name="scope" value="page" checked /> Whole page</label>
+      <select id="page"></select>
+      <label
+        ><input type="radio" name="scope" value="selection" /> Selected layers only (test run,
+        <span id="selection">0</span> selected)</label
+      >
+    </fieldset>
+    <fieldset>
+      <label><input type="checkbox" id="screens" checked /> Screenshots of top-level frames</label>
+      <label><input type="checkbox" id="images" checked /> Original image fills</label>
+    </fieldset>
+
+    <button id="run">Export</button>
+    <a id="save" href="#">Save the zip again</a>
+    <div id="status">Ready.</div>
+    <pre id="log"></pre>
+
+    <script>
+      /* zip:start (tested by scripts/figma/zip.test.ts) */
+      // A minimal ZIP writer: deflate where it helps (CompressionStream), stored otherwise.
+      const CRC_TABLE = (() => {
+        const t = new Uint32Array(256)
+        for (let n = 0; n < 256; n++) {
+          let c = n
+          for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+          t[n] = c >>> 0
+        }
+        return t
+      })()
+
+      function crc32(bytes) {
+        let c = 0xffffffff
+        for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8)
+        return (c ^ 0xffffffff) >>> 0
+      }
+
+      async function deflateRaw(bytes) {
+        if (typeof CompressionStream === 'undefined') return null
+        const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))
+        return new Uint8Array(await new Response(stream).arrayBuffer())
+      }
+
+      /** entries: [{ path, data: Uint8Array }] -> the zip as an array of byte chunks. */
+      async function makeZip(entries, date = new Date()) {
+        const time = (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1)
+        const day =
+          ((date.getFullYear() - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate()
+        const chunks = []
+        const central = []
+        let offset = 0
+        for (const entry of entries) {
+          const name = new TextEncoder().encode(entry.path)
+          const crc = crc32(entry.data)
+          const packed = /\.(jpe?g|png|gif|webp)$/i.test(entry.path)
+            ? null
+            : await deflateRaw(entry.data)
+          const useDeflate = packed !== null && packed.length < entry.data.length
+          const body = useDeflate ? packed : entry.data
+          const head = new DataView(new ArrayBuffer(30))
+          head.setUint32(0, 0x04034b50, true)
+          head.setUint16(4, 20, true)
+          head.setUint16(6, 0x0800, true) // UTF-8 names
+          head.setUint16(8, useDeflate ? 8 : 0, true)
+          head.setUint16(10, time, true)
+          head.setUint16(12, day, true)
+          head.setUint32(14, crc, true)
+          head.setUint32(18, body.length, true)
+          head.setUint32(22, entry.data.length, true)
+          head.setUint16(26, name.length, true)
+          head.setUint16(28, 0, true)
+          chunks.push(new Uint8Array(head.buffer), name, body)
+
+          const dir = new DataView(new ArrayBuffer(46))
+          dir.setUint32(0, 0x02014b50, true)
+          dir.setUint16(4, 20, true)
+          dir.setUint16(6, 20, true)
+          dir.setUint16(8, 0x0800, true)
+          dir.setUint16(10, useDeflate ? 8 : 0, true)
+          dir.setUint16(12, time, true)
+          dir.setUint16(14, day, true)
+          dir.setUint32(16, crc, true)
+          dir.setUint32(20, body.length, true)
+          dir.setUint32(24, entry.data.length, true)
+          dir.setUint16(28, name.length, true)
+          dir.setUint32(42, offset, true)
+          central.push(new Uint8Array(dir.buffer), name)
+          offset += 30 + name.length + body.length
+        }
+        const centralSize = central.reduce((sum, c) => sum + c.length, 0)
+        const end = new DataView(new ArrayBuffer(22))
+        end.setUint32(0, 0x06054b50, true)
+        end.setUint16(8, entries.length, true)
+        end.setUint16(10, entries.length, true)
+        end.setUint32(12, centralSize, true)
+        end.setUint32(16, offset, true)
+        return [...chunks, ...central, new Uint8Array(end.buffer)]
+      }
+      /* zip:end */
+
+      const $ = (id) => document.getElementById(id)
+      const encoder = new TextEncoder()
+      let files = []
+      let zipUrl = null
+      let zipName = ''
+
+      function log(text) {
+        $('log').textContent += text + '\n'
+        $('log').scrollTop = $('log').scrollHeight
+      }
+
+      function status(text) {
+        $('status').textContent = text
+      }
+
+      function stamp(date) {
+        const p = (n) => String(n).padStart(2, '0')
+        return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}`
+      }
+
+      function save() {
+        const a = document.createElement('a')
+        a.href = zipUrl
+        a.download = zipName
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+      }
+
+      async function finish(meta) {
+        status('Packing the zip...')
+        files.push({ path: 'export.json', data: encoder.encode(JSON.stringify(meta, null, 1)) })
+        const chunks = await makeZip(files)
+        const blob = new Blob(chunks, { type: 'application/zip' })
+        if (zipUrl) URL.revokeObjectURL(zipUrl)
+        zipUrl = URL.createObjectURL(blob)
+        zipName =
+          `hogweed-figma-${stamp(new Date(meta.exportedAt))}` +
+          (meta.scope === 'selection' ? '-test' : '') +
+          '.zip'
+        save()
+        status(`Saved ${zipName} (${(blob.size / 1048576).toFixed(1)} MB).`)
+        log('Next: npm run figma:import -- <path to the zip>')
+        $('save').style.display = 'inline'
+        $('run').disabled = false
+        files = []
+      }
+
+      window.onmessage = (event) => {
+        const msg = event.data.pluginMessage
+        if (!msg) return
+        if (msg.type === 'init') {
+          $('file').textContent = `"${msg.fileName}": saved as one zip. Changes nothing.`
+          for (const page of msg.pages) {
+            const option = document.createElement('option')
+            option.value = page.id
+            option.textContent = `${page.name} (${page.id})`
+            $('page').appendChild(option)
+          }
+          // The site's export reads Page 1 (0:1).
+          $('page').value = msg.pages.some((p) => p.id === '0:1') ? '0:1' : msg.currentPageId
+          $('selection').textContent = msg.selection
+        } else if (msg.type === 'selection') {
+          $('selection').textContent = msg.selection
+        } else if (msg.type === 'log') {
+          log(msg.text)
+        } else if (msg.type === 'progress') {
+          status(msg.text)
+        } else if (msg.type === 'file') {
+          files.push({ path: msg.path, data: msg.bytes || encoder.encode(msg.text) })
+        } else if (msg.type === 'done') {
+          finish(msg.meta).catch((err) => {
+            status('Packing failed.')
+            log(String(err))
+            $('run').disabled = false
+          })
+        } else if (msg.type === 'error') {
+          status('Export failed.')
+          log(msg.text)
+          $('run').disabled = false
+          files = []
+        }
+      }
+
+      $('run').onclick = () => {
+        $('run').disabled = true
+        $('save').style.display = 'none'
+        $('log').textContent = ''
+        files = []
+        status('Exporting...')
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: 'export',
+              scope: document.querySelector('input[name=scope]:checked').value,
+              pageId: $('page').value,
+              screens: $('screens').checked,
+              images: $('images').checked,
+            },
+          },
+          '*',
+        )
+      }
+
+      $('save').onclick = (event) => {
+        event.preventDefault()
+        if (zipUrl) save()
+      }
+    </script>
+  </body>
+</html>

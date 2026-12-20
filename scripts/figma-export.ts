@@ -1,5 +1,7 @@
 // Exports the Hogweed Paths design from Figma into committed, generated files.
 //
+//   npm run figma:import -- <zip>         the usual way: the Figma plugin's export (figma-plugin/),
+//                                         unpacked into .figma-cache/, then this script --offline
 //   npm run figma:export                  fetch the file from Figma, then generate everything
 //   npm run figma:export -- --offline     regenerate from .figma-cache/ only (no API calls)
 //   npm run figma:export -- --reuse-file  use the cached file; only try the screenshots again
@@ -18,6 +20,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { download, figmaGet, loadEnv, printCallSummary, RateLimitError } from './figma/api.ts'
+import { CACHE_FILE, revisionOf, screenshotPath } from './figma/cache.ts'
 import { drawSvg } from './figma/draw.ts'
 import { readLegend, signRoot, slug } from './figma/legend.ts'
 import { designedTiles, designedTileStrip, hogweedMap, type SymbolKind } from './figma/hogweed.ts'
@@ -64,7 +67,6 @@ interface Config {
   tokens: TokenConfig
 }
 
-const CACHE = '.figma-cache'
 const OUT = {
   manifest: 'design/figma/manifest.json',
   nodes: 'design/figma/nodes',
@@ -236,8 +238,7 @@ async function screenshots(
   revision: string,
   frames: FrameRef[],
 ): Promise<Map<string, Buffer> | string> {
-  const dir = join(CACHE, 'renders', revision, 'jpg')
-  const file = (id: string) => join(dir, id.replace(/[^0-9a-z]+/gi, '-') + '.jpg')
+  const file = (id: string) => screenshotPath(revision, id)
   const need = frames.filter((f) => !existsSync(file(f.id)))
   if (need.length > 0) {
     if (noScreens) return 'not asked for (--no-screens or --offline)'
@@ -375,20 +376,18 @@ async function main(): Promise<void> {
   // 1. The whole file with vector geometry, one call.
   let file: FigmaFile
   if (offline || reuseFile) {
-    if (!existsSync(join(CACHE, 'file.json')))
+    if (!existsSync(CACHE_FILE))
       throw new Error(
-        '.figma-cache/file.json does not exist yet: run without --offline/--reuse-file first',
+        '.figma-cache/file.json does not exist yet: import a plugin export (npm run figma:import -- <zip>) or run without --offline/--reuse-file first',
       )
-    file = readJson<FigmaFile>(join(CACHE, 'file.json'))!
+    file = readJson<FigmaFile>(CACHE_FILE)!
     console.log(`Using cached file version ${file.version} (${file.lastModified})`)
   } else {
     console.log('Fetching the Figma file...')
     file = await figmaGet<FigmaFile>(env.token, `/v1/files/${env.fileKey}?geometry=paths`, 1)
-    writeFile(join(CACHE, 'file.json'), JSON.stringify(file))
+    writeFile(CACHE_FILE, JSON.stringify(file))
   }
-  // Figma's `version` only changes when a version is saved; lastModified changes on every
-  // edit. Screenshots are cached per edit, so key them on both.
-  const revision = `${file.version}-${file.lastModified.replace(/[^0-9]/g, '')}`
+  const revision = revisionOf(file)
   const fileKey = env.fileKey || readJson<Manifest>(OUT.manifest)?.fileKey || ''
   const index = indexNodes(file.document)
 
