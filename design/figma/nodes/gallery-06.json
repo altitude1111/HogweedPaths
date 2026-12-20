@@ -1,0 +1,152 @@
+{
+ "id": "367:337739",
+ "name": "hogweed S",
+ "type": "FRAME",
+ "rotation": -1.57,
+ "children": [
+  {
+   "id": "367:337740",
+   "name": "Vector 859",
+   "type": "VECTOR",
+   "rotation": 0,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6350.95,
+    "y": 12476.19,
+    "width": 76.63,
+    "height": 76.63
+   }
+  },
+  {
+   "id": "367:337741",
+   "name": "Vector 860",
+   "type": "VECTOR",
+   "rotation": 0,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6216.86,
+    "y": 12476.19,
+    "width": 76.63,
+    "height": 76.63
+   }
+  },
+  {
+   "id": "367:337742",
+   "name": "Vector 862",
+   "type": "VECTOR",
+   "rotation": 0,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6082.77,
+    "y": 12476.19,
+    "width": 76.63,
+    "height": 76.63
+   }
+  },
+  {
+   "id": "367:337743",
+   "name": "Vector 861",
+   "type": "VECTOR",
+   "rotation": 0,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -5948.67,
+    "y": 12476.19,
+    "width": 76.63,
+    "height": 76.63
+   }
+  }
+ ],
+ "clipsContent": true,
+ "strokes": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1,
+    "a": 1
+   }
+  }
+ ],
+ "cornerRadius": 306.67,
+ "cornerSmoothing": 0,
+ "strokeWeight": 2,
+ "strokeAlign": "CENTER",
+ "backgroundColor": {
+  "r": 0,
+  "g": 0,
+  "b": 0,
+  "a": 0
+ },
+ "styles": {
+  "strokes": "336:79903",
+  "stroke": "336:79903"
+ },
+ "absoluteBoundingBox": {
+  "x": -6418,
+  "y": 12208,
+  "width": 613,
+  "height": 613
+ }
+}

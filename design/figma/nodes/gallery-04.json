@@ -1,0 +1,152 @@
+{
+ "id": "377:45308",
+ "name": "hogweed S",
+ "type": "FRAME",
+ "rotation": -1.57,
+ "children": [
+  {
+   "id": "377:45309",
+   "name": "Vector 788",
+   "type": "VECTOR",
+   "rotation": -1.57,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -7644,
+    "y": 12514,
+    "width": 306.5,
+    "height": 0
+   }
+  },
+  {
+   "id": "377:45310",
+   "name": "Vector 791",
+   "type": "VECTOR",
+   "rotation": -1.57,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -7599.94,
+    "y": 12358.38,
+    "width": 262.44,
+    "height": 0
+   }
+  },
+  {
+   "id": "377:45311",
+   "name": "Vector 792",
+   "type": "VECTOR",
+   "rotation": -1.57,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -7599.94,
+    "y": 12668.71,
+    "width": 262.44,
+    "height": 0
+   }
+  },
+  {
+   "id": "377:45312",
+   "name": "Vector 795",
+   "type": "VECTOR",
+   "rotation": 3.14,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -7337.5,
+    "y": 12207.04,
+    "width": 0,
+    "height": 614.92
+   }
+  }
+ ],
+ "clipsContent": false,
+ "strokes": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1,
+    "a": 1
+   }
+  }
+ ],
+ "cornerRadius": 306.67,
+ "cornerSmoothing": 0,
+ "strokeWeight": 2,
+ "strokeAlign": "CENTER",
+ "backgroundColor": {
+  "r": 0,
+  "g": 0,
+  "b": 0,
+  "a": 0
+ },
+ "styles": {
+  "strokes": "336:79903",
+  "stroke": "336:79903"
+ },
+ "absoluteBoundingBox": {
+  "x": -7644,
+  "y": 12208,
+  "width": 613,
+  "height": 613
+ }
+}

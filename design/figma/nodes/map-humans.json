@@ -10,24 +10,269 @@
    "componentId": "294:73105",
    "absoluteBoundingBox": {
     "x": 1800,
-    "y": 12326,
+    "y": 12679,
     "width": 1920,
     "height": 960
    },
-   "$omitted": "instance of the map's component 294:73105 (567 nodes); only the children that differ from it are kept",
+   "$omitted": "instance of the map's component 294:73105 (571 nodes); only the children that differ from it are kept",
    "children": []
   },
   {
-   "id": "294:62449",
-   "name": "hogweed S",
-   "type": "FRAME",
-   "rotation": -1.57,
+   "id": "366:30256",
+   "name": "footer",
+   "type": "GROUP",
    "children": [
     {
-     "id": "294:62454",
-     "name": "8",
+     "id": "366:30257",
+     "name": "hogweed paths",
      "type": "TEXT",
-     "rotation": 1.57,
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 36.2,
+     "strokeAlign": "OUTSIDE",
+     "styles": {
+      "fill": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 1846,
+      "y": 14139,
+      "width": 1827,
+      "height": 155
+     },
+     "characters": "hogweed paths",
+     "style": {
+      "fontFamily": "Constrictor TRIAL",
+      "fontPostScriptName": "ConstrictorTRIAL-X-WideLight",
+      "fontStyle": "X-Wide Light",
+      "fontWeight": 300,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 129,
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 51.6,
+      "lineHeightPx": 154.8,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "366:30258",
+     "name": "Group 2087333431",
+     "type": "GROUP",
+     "children": [
+      {
+       "id": "366:30259",
+       "name": "©hogweed paths",
+       "type": "TEXT",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 6.37,
+       "strokeAlign": "OUTSIDE",
+       "styles": {
+        "fill": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 1840,
+        "y": 14294,
+        "width": 116,
+        "height": 30
+       },
+       "characters": "©hogweed paths",
+       "style": {
+        "fontFamily": "Inter Display",
+        "fontPostScriptName": "InterDisplay-Medium",
+        "fontStyle": "Medium",
+        "fontWeight": 500,
+        "textCase": "UPPER",
+        "fontSize": 12,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.36,
+        "lineHeightPx": 14.52,
+        "lineHeightPercent": 100,
+        "lineHeightUnit": "INTRINSIC_%"
+       },
+       "layoutVersion": 5
+      },
+      {
+       "id": "366:30260",
+       "name": "design of social innovation. cyprus",
+       "type": "TEXT",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 6.37,
+       "strokeAlign": "OUTSIDE",
+       "styles": {
+        "fill": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 3434,
+        "y": 14294,
+        "width": 246,
+        "height": 30
+       },
+       "characters": "design of social innovation. cyprus",
+       "style": {
+        "fontFamily": "Inter Display",
+        "fontPostScriptName": "InterDisplay-Medium",
+        "fontStyle": "Medium",
+        "fontWeight": 500,
+        "textCase": "UPPER",
+        "fontSize": 12,
+        "textAlignHorizontal": "RIGHT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.36,
+        "lineHeightPx": 14.52,
+        "lineHeightPercent": 100,
+        "lineHeightUnit": "INTRINSIC_%"
+       },
+       "layoutVersion": 5
+      },
+      {
+       "id": "366:30261",
+       "name": "series of speculative projects about feral species",
+       "type": "TEXT",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 6.37,
+       "strokeAlign": "OUTSIDE",
+       "styles": {
+        "fill": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 2016,
+        "y": 14294,
+        "width": 355,
+        "height": 30
+       },
+       "characters": "series of speculative projects about feral species",
+       "style": {
+        "fontFamily": "Inter Display",
+        "fontPostScriptName": "InterDisplay-Medium",
+        "fontStyle": "Medium",
+        "fontWeight": 500,
+        "textCase": "UPPER",
+        "fontSize": 12,
+        "textAlignHorizontal": "RIGHT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 0.36,
+        "lineHeightPx": 14.52,
+        "lineHeightPercent": 100,
+        "lineHeightUnit": "INTRINSIC_%"
+       },
+       "layoutVersion": 5
+      }
+     ],
+     "clipsContent": false,
+     "rectangleCornerRadii": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "cornerSmoothing": 0,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 1840,
+      "y": 14294,
+      "width": 1840,
+      "height": 30
+     }
+    }
+   ],
+   "clipsContent": false,
+   "rectangleCornerRadii": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cornerSmoothing": 0,
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "backgroundColor": {
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "a": 0
+   },
+   "absoluteBoundingBox": {
+    "x": 1840,
+    "y": 14139,
+    "width": 1840,
+    "height": 185
+   }
+  },
+  {
+   "id": "366:30198",
+   "name": "Group 2087333499",
+   "type": "INSTANCE",
+   "componentId": "364:26368",
+   "overrides": [
+    {
+     "id": "I366:30198;364:26365",
+     "overriddenFields": [
+      "characterStyleOverrides",
+      "characters",
+      "fills",
+      "inheritFillStyleId",
+      "letterSpacing",
+      "lineIndentations",
+      "lineTypes",
+      "styleOverrideTable"
+     ]
+    }
+   ],
+   "children": [
+    {
+     "id": "I366:30198;364:18344",
+     "name": "Selected zone:",
+     "type": "TEXT",
      "fills": [
       {
        "type": "SOLID",
@@ -41,1083 +286,465 @@
      ],
      "strokeWeight": 6.37,
      "strokeAlign": "OUTSIDE",
-     "absoluteBoundingBox": {
-      "x": 2001,
-      "y": 13435,
-      "width": 78,
-      "height": 181
+     "styles": {
+      "fill": "336:79903"
      },
-     "characters": "8",
+     "absoluteBoundingBox": {
+      "x": 1840,
+      "y": 12000,
+      "width": 298,
+      "height": 19
+     },
+     "characters": "Selected zone:",
      "style": {
       "fontFamily": "Inter Display",
-      "fontPostScriptName": "InterDisplay-Thin",
-      "fontStyle": "Thin",
-      "fontWeight": 100,
+      "fontPostScriptName": "InterDisplay-Bold",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
       "textCase": "UPPER",
-      "textAutoResize": "WIDTH_AND_HEIGHT",
-      "fontSize": 150,
-      "textAlignHorizontal": "CENTER",
+      "textAutoResize": "HEIGHT",
+      "fontSize": 16,
+      "textAlignHorizontal": "LEFT",
       "textAlignVertical": "TOP",
-      "letterSpacing": 4.5,
-      "lineHeightPx": 181.49,
+      "letterSpacing": 1.28,
+      "lineHeightPx": 19.36,
       "lineHeightPercent": 100,
       "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:18345",
+     "name": "Zone growth:",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "styles": {
+      "fill": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 3081,
+      "y": 12000,
+      "width": 298,
+      "height": 19
+     },
+     "characters": "Zone growth:",
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Bold",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "textCase": "UPPER",
+      "textAutoResize": "HEIGHT",
+      "fontSize": 16,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 1.28,
+      "lineHeightPx": 19.36,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:18346",
+     "name": "↑ 567 m² correspond to the expected seasonal range",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "styles": {
+      "fill": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 3081,
+      "y": 12039,
+      "width": 257,
+      "height": 60
+     },
+     "characters": "↑ 567 m²\ncorrespond to the expected seasonal range",
+     "styleOverrideTable": {
+      "82": {
+       "fontFamily": "Inter Display",
+       "fontPostScriptName": "InterDisplay-Medium",
+       "fontStyle": "Medium",
+       "fontWeight": 500,
+       "lineHeightPx": 19.8,
+       "lineHeightPercent": 90.91,
+       "lineHeightPercentFontSize": 110,
+       "lineHeightUnit": "FONT_SIZE_%"
+      },
+      "83": {
+       "fontFamily": "Inter Display",
+       "fontPostScriptName": "InterDisplay-Medium",
+       "fontStyle": "Medium",
+       "fontWeight": 500,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "lineHeightPx": 19.8,
+       "lineHeightPercent": 90.91,
+       "lineHeightPercentFontSize": 110,
+       "lineHeightUnit": "FONT_SIZE_%"
+      }
+     },
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-SemiBold",
+      "fontStyle": "SemiBold",
+      "fontWeight": 600,
+      "textAutoResize": "HEIGHT",
+      "fontSize": 18,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 0,
+      "lineHeightPx": 19.8,
+      "lineHeightPercent": 90.91,
+      "lineHeightPercentFontSize": 110,
+      "lineHeightUnit": "FONT_SIZE_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:18347",
+     "name": "887:56",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "absoluteBoundingBox": {
+      "x": 3550,
+      "y": 12034,
+      "width": 130,
+      "height": 48
+     },
+     "characters": "887:56",
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Medium",
+      "fontStyle": "Medium",
+      "fontWeight": 500,
+      "textCase": "UPPER",
+      "textAutoResize": "HEIGHT",
+      "fontSize": 40,
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 1.2,
+      "lineHeightPx": 48.4,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:18348",
+     "name": "Time since the last visit:",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "styles": {
+      "fill": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 3433,
+      "y": 12000,
+      "width": 247,
+      "height": 19
+     },
+     "characters": "Time since the last visit:",
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Bold",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "textCase": "UPPER",
+      "textAutoResize": "HEIGHT",
+      "fontSize": 16,
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 1.28,
+      "lineHeightPx": 19.36,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:18663",
+     "name": "Ruropolis C21, Zone M34 Open the path map →",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "absoluteBoundingBox": {
+      "x": 1840,
+      "y": 12039,
+      "width": 298,
+      "height": 44
+     },
+     "characters": "Ruropolis C21, Zone M34\nOpen the path map →",
+     "styleOverrideTable": {
+      "108": {
+       "fontFamily": "Inter Display",
+       "fontPostScriptName": "InterDisplay-SemiBold",
+       "fontStyle": "SemiBold",
+       "fontWeight": 600,
+       "textDecoration": "UNDERLINE",
+       "fontSize": 18,
+       "letterSpacing": 0,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "lineHeightPx": 21.78,
+       "lineHeightPercent": 100,
+       "lineHeightUnit": "INTRINSIC_%"
+      }
+     },
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-SemiBold",
+      "fontStyle": "SemiBold",
+      "fontWeight": 600,
+      "textAutoResize": "HEIGHT",
+      "fontSize": 18,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 0,
+      "lineHeightPx": 21.78,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:20163",
+     "name": "We used to count the taller stems on our way to the Study Centre. My sister started at the corner of SPC 3. I started where the path turned. We never got the same number. See the memory →",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "styles": {
+      "fill": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 2441,
+      "y": 12039,
+      "width": 398,
+      "height": 110
+     },
+     "characters": "We used to count the taller stems on our way \nto the Study Centre. My sister started at the corner of SPC 3. I started where the path turned. We never got the same number.\nSee the memory →",
+     "styleOverrideTable": {
+      "56": {
+       "fontFamily": "Inter Display",
+       "fontPostScriptName": "InterDisplay-Medium",
+       "fontStyle": "Medium",
+       "fontWeight": 500
+      },
+      "57": {
+       "fontFamily": "Inter Display",
+       "fontPostScriptName": "InterDisplay-Medium",
+       "fontStyle": "Medium",
+       "fontWeight": 500,
+       "textDecoration": "UNDERLINE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ]
+      }
+     },
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Regular",
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "textAutoResize": "HEIGHT",
+      "fontSize": 18,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 0,
+      "lineHeightPx": 21.78,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:20164",
+     "name": "New added memory (SD21)",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 6.37,
+     "strokeAlign": "OUTSIDE",
+     "styles": {
+      "fill": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 2441,
+      "y": 12000,
+      "width": 298,
+      "height": 19
+     },
+     "characters": "New added memory (SD21)",
+     "style": {
+      "fontFamily": "Inter Display",
+      "fontPostScriptName": "InterDisplay-Bold",
+      "fontStyle": "Bold",
+      "fontWeight": 700,
+      "textCase": "UPPER",
+      "textAutoResize": "HEIGHT",
+      "fontSize": 16,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 1.28,
+      "lineHeightPx": 19.36,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "I366:30198;364:26365",
+     "name": "hogweed paths",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 36.2,
+     "strokeAlign": "OUTSIDE",
+     "styles": {
+      "fill": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 1854,
+      "y": 11828,
+      "width": 1810,
+      "height": 155
+     },
+     "characters": "map of paths",
+     "style": {
+      "fontFamily": "Constrictor TRIAL",
+      "fontPostScriptName": "ConstrictorTRIAL-X-WideLight",
+      "fontStyle": "X-Wide Light",
+      "fontWeight": 300,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 129,
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 73.53,
+      "lineHeightPx": 154.8,
+      "lineHeightPercent": 100,
+      "lineHeightPercentFontSize": 120,
+      "lineHeightUnit": "FONT_SIZE_%"
      },
      "layoutVersion": 5
     }
    ],
    "clipsContent": false,
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "cornerRadius": 160.09,
-   "cornerSmoothing": 0,
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "backgroundColor": {
-    "r": 0,
-    "g": 0,
-    "b": 0,
-    "a": 0
-   },
-   "absoluteBoundingBox": {
-    "x": 1880,
-    "y": 13366,
-    "width": 320,
-    "height": 320
-   }
-  },
-  {
-   "id": "294:58735",
-   "name": "Rectangle 149485583",
-   "type": "RECTANGLE",
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 1800,
-    "y": 13286,
-    "width": 480,
-    "height": 480
-   }
-  },
-  {
-   "id": "294:58737",
-   "name": "Rectangle 149485585",
-   "type": "RECTANGLE",
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 2760,
-    "y": 13286,
-    "width": 480,
-    "height": 480
-   }
-  },
-  {
-   "id": "294:58736",
-   "name": "Rectangle 149485584",
-   "type": "RECTANGLE",
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 2280,
-    "y": 13286,
-    "width": 480,
-    "height": 480
-   }
-  },
-  {
-   "id": "294:58738",
-   "name": "Rectangle 149485586",
-   "type": "RECTANGLE",
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 3240,
-    "y": 13286,
-    "width": 480,
-    "height": 480
-   }
-  },
-  {
-   "id": "214:20989",
-   "name": "map of paths",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 36.2,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 1840,
-    "y": 11843,
-    "width": 1831,
-    "height": 155
-   },
-   "characters": "map of paths",
-   "style": {
-    "fontFamily": "Constrictor Var TRIAL",
-    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
-    "fontStyle": "X-Wide Light",
-    "fontWeight": 300,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 129.49,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 75.11,
-    "lineHeightPx": 155.39,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24118",
-   "name": "We used to count the taller stems on our way to the Study Centre. My sister started at the corner of SPC 3. I started where the path turned. We never got the same number. See the memory →",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 2434,
-    "y": 12041,
-    "width": 398,
-    "height": 110
-   },
-   "characters": "We used to count the taller stems on our way \nto the Study Centre. My sister started at the corner of SPC 3. I started where the path turned. We never got the same number.\nSee the memory →",
-   "styleOverrideTable": {
-    "55": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-SemiBold",
-     "fontStyle": "SemiBold",
-     "fontWeight": 600,
-     "textDecoration": "UNDERLINE",
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 0.28,
-        "g": 0.7,
-        "b": 0.45,
-        "a": 1
-       }
-      }
-     ]
-    }
-   },
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Regular",
-    "fontStyle": "Regular",
-    "fontWeight": 400,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24119",
-   "name": "Selected zone:",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 1840,
-    "y": 12009,
-    "width": 298,
-    "height": 22
-   },
-   "characters": "Selected zone:",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-SemiBold",
-    "fontStyle": "SemiBold",
-    "fontWeight": 600,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24121",
-   "name": "Zone growth:",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 2921,
-    "y": 12009,
-    "width": 298,
-    "height": 22
-   },
-   "characters": "Zone growth:",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-SemiBold",
-    "fontStyle": "SemiBold",
-    "fontWeight": 600,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24122",
-   "name": "↑ 567 m² correspond to the expected seasonal range",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 2921,
-    "y": 12041,
-    "width": 257,
-    "height": 60
-   },
-   "characters": "↑ 567 m²\ncorrespond to the expected seasonal range",
-   "styleOverrideTable": {
-    "82": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-Medium",
-     "fontStyle": "Medium",
-     "fontWeight": 500,
-     "lineHeightPx": 19.8,
-     "lineHeightPercent": 90.91,
-     "lineHeightPercentFontSize": 110,
-     "lineHeightUnit": "FONT_SIZE_%"
-    },
-    "83": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-Medium",
-     "fontStyle": "Medium",
-     "fontWeight": 500,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 0.28,
-        "g": 0.7,
-        "b": 0.45,
-        "a": 1
-       }
-      }
-     ],
-     "lineHeightPx": 19.8,
-     "lineHeightPercent": 90.91,
-     "lineHeightPercentFontSize": 110,
-     "lineHeightUnit": "FONT_SIZE_%"
-    }
-   },
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-SemiBold",
-    "fontStyle": "SemiBold",
-    "fontWeight": 600,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 19.8,
-    "lineHeightPercent": 90.91,
-    "lineHeightPercentFontSize": 110,
-    "lineHeightUnit": "FONT_SIZE_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24123",
-   "name": "The memory from Solar Day 21:",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 2434,
-    "y": 12009,
-    "width": 298,
-    "height": 22
-   },
-   "characters": "The memory from Solar Day 21:",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-SemiBold",
-    "fontStyle": "SemiBold",
-    "fontWeight": 600,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24124",
-   "name": "887:56",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 0.28,
-      "g": 0.7,
-      "b": 0.45,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 3552,
-    "y": 12004,
-    "width": 128,
-    "height": 48
-   },
-   "characters": "887:56",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Regular",
-    "fontStyle": "Regular",
-    "fontWeight": 400,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 40,
-    "textAlignHorizontal": "RIGHT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 1.2,
-    "lineHeightPx": 48.4,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24125",
-   "name": "Since the last recorded visit",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 3293,
-    "y": 12053,
-    "width": 387,
-    "height": 22
-   },
-   "characters": "Since the last recorded visit",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-SemiBold",
-    "fontStyle": "SemiBold",
-    "fontWeight": 600,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "RIGHT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24126",
-   "name": "©hogweed paths",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 1830,
-    "y": 13786,
-    "width": 116,
-    "height": 15
-   },
-   "characters": "©hogweed paths",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Medium",
-    "fontStyle": "Medium",
-    "fontWeight": 500,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 12,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0.36,
-    "lineHeightPx": 14.52,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24127",
-   "name": "design of social innovation. cyprus",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 3438,
-    "y": 13786,
-    "width": 246,
-    "height": 15
-   },
-   "characters": "design of social innovation. cyprus",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Medium",
-    "fontStyle": "Medium",
-    "fontWeight": 500,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 12,
-    "textAlignHorizontal": "RIGHT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0.36,
-    "lineHeightPx": 14.52,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24128",
-   "name": "series of speculative projects about feral species",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 2039,
-    "y": 13786,
-    "width": 355,
-    "height": 15
-   },
-   "characters": "series of speculative projects about feral species",
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-Medium",
-    "fontStyle": "Medium",
-    "fontWeight": 500,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 12,
-    "textAlignHorizontal": "RIGHT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0.36,
-    "lineHeightPx": 14.52,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24152",
-   "name": "Ruropolis C21, Zone M34 Open the path map →",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 0.28,
-      "g": 0.7,
-      "b": 0.45,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 6.37,
-   "strokeAlign": "OUTSIDE",
-   "absoluteBoundingBox": {
-    "x": 1840,
-    "y": 12041,
-    "width": 298,
-    "height": 44
-   },
-   "characters": "Ruropolis C21, Zone M34\nOpen the path map →",
-   "styleOverrideTable": {
-    "108": {
-     "fontFamily": "Inter Display",
-     "fontPostScriptName": "InterDisplay-SemiBold",
-     "fontStyle": "SemiBold",
-     "fontWeight": 600,
-     "textDecoration": "UNDERLINE",
-     "fontSize": 18,
-     "letterSpacing": 0,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 0.28,
-        "g": 0.7,
-        "b": 0.45,
-        "a": 1
-       }
-      }
-     ],
-     "lineHeightPx": 21.78,
-     "lineHeightPercent": 100,
-     "lineHeightUnit": "INTRINSIC_%"
-    }
-   },
-   "style": {
-    "fontFamily": "Inter Display",
-    "fontPostScriptName": "InterDisplay-SemiBold",
-    "fontStyle": "SemiBold",
-    "fontWeight": 600,
-    "textAutoResize": "HEIGHT",
-    "fontSize": 18,
-    "textAlignHorizontal": "LEFT",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 0,
-    "lineHeightPx": 21.78,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24117",
-   "name": "Vector 791",
-   "type": "VECTOR",
-   "rotation": 0,
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 1800,
-    "y": 13286,
-    "width": 1922,
-    "height": 0
-   }
-  },
-  {
-   "id": "214:24113",
-   "name": "add a patch",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 0.8,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 2065,
-    "y": 12257,
-    "width": 411,
-    "height": 48
-   },
-   "characters": "add a patch",
-   "style": {
-    "fontFamily": "Constrictor Var TRIAL",
-    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
-    "fontStyle": "X-Wide Light",
-    "fontWeight": 300,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 40,
-    "textAlignHorizontal": "CENTER",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 12,
-    "lineHeightPx": 48,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24114",
-   "name": "to hogweed view",
-   "type": "TEXT",
-   "fills": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 0.8,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 2944,
-    "y": 12257,
-    "width": 595,
-    "height": 48
-   },
-   "characters": "to hogweed view",
-   "style": {
-    "fontFamily": "Constrictor Var TRIAL",
-    "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
-    "fontStyle": "X-Wide Light",
-    "fontWeight": 300,
-    "textCase": "UPPER",
-    "textAutoResize": "WIDTH_AND_HEIGHT",
-    "fontSize": 40,
-    "textAlignHorizontal": "CENTER",
-    "textAlignVertical": "TOP",
-    "letterSpacing": 12,
-    "lineHeightPx": 48,
-    "lineHeightPercent": 100,
-    "lineHeightUnit": "INTRINSIC_%"
-   },
-   "layoutVersion": 5
-  },
-  {
-   "id": "214:24115",
-   "name": "Rectangle 149485491",
-   "type": "RECTANGLE",
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 0.28,
-      "g": 0.7,
-      "b": 0.45,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 1798,
-    "y": 12236,
-    "width": 963,
-    "height": 90
-   }
-  },
-  {
-   "id": "214:24116",
-   "name": "Rectangle 149485582",
-   "type": "RECTANGLE",
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 0.28,
-      "g": 0.7,
-      "b": 0.45,
-      "a": 1
-     }
-    }
-   ],
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "absoluteBoundingBox": {
-    "x": 2761,
-    "y": 12236,
-    "width": 960,
-    "height": 90
-   }
-  },
-  {
-   "id": "294:62443",
-   "name": "hogweed S",
-   "type": "FRAME",
-   "rotation": -1.57,
-   "children": [
-    {
-     "id": "294:62444",
-     "name": "Vector 788",
-     "type": "VECTOR",
-     "rotation": -1.57,
-     "strokes": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 2,
-     "strokeAlign": "CENTER",
-     "absoluteBoundingBox": {
-      "x": 2360,
-      "y": 13525.74,
-      "width": 160,
-      "height": 0
-     }
-    },
-    {
-     "id": "294:62445",
-     "name": "Vector 791",
-     "type": "VECTOR",
-     "rotation": -1.57,
-     "strokes": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 2,
-     "strokeAlign": "CENTER",
-     "absoluteBoundingBox": {
-      "x": 2383,
-      "y": 13444.5,
-      "width": 137,
-      "height": 0
-     }
-    },
-    {
-     "id": "294:62446",
-     "name": "Vector 792",
-     "type": "VECTOR",
-     "rotation": -1.57,
-     "strokes": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 2,
-     "strokeAlign": "CENTER",
-     "absoluteBoundingBox": {
-      "x": 2383,
-      "y": 13606.5,
-      "width": 137,
-      "height": 0
-     }
-    },
-    {
-     "id": "294:62447",
-     "name": "Vector 795",
-     "type": "VECTOR",
-     "rotation": 3.14,
-     "strokes": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 2,
-     "strokeAlign": "CENTER",
-     "absoluteBoundingBox": {
-      "x": 2520,
-      "y": 13365.5,
-      "width": 0,
-      "height": 321
-     }
-    }
-   ],
-   "clipsContent": false,
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "cornerRadius": 160.09,
-   "cornerSmoothing": 0,
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
-   "backgroundColor": {
-    "r": 0,
-    "g": 0,
-    "b": 0,
-    "a": 0
-   },
-   "absoluteBoundingBox": {
-    "x": 2360,
-    "y": 13366,
-    "width": 320,
-    "height": 320
-   }
-  },
-  {
-   "id": "294:62441",
-   "name": "hogweed M",
-   "type": "FRAME",
-   "children": [
-    {
-     "id": "294:62442",
-     "name": "Ellipse 7214",
-     "type": "ELLIPSE",
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 2870,
-      "y": 13396,
-      "width": 260,
-      "height": 260
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    }
-   ],
-   "clipsContent": false,
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "cornerRadius": 1000,
-   "cornerSmoothing": 0,
-   "strokeWeight": 2,
+   "strokeWeight": 1,
    "strokeAlign": "INSIDE",
    "backgroundColor": {
     "r": 0,
@@ -1126,391 +753,957 @@
     "a": 0
    },
    "absoluteBoundingBox": {
-    "x": 2840,
-    "y": 13366,
-    "width": 320,
-    "height": 320
+    "x": 1840,
+    "y": 11828,
+    "width": 1840,
+    "height": 321
    }
   },
   {
-   "id": "294:62428",
-   "name": "hogweed S",
-   "type": "FRAME",
-   "rotation": -1.57,
+   "id": "366:30216",
+   "name": "Group 2087333507",
+   "type": "GROUP",
    "children": [
     {
-     "id": "294:62429",
-     "name": "Ellipse 7198",
-     "type": "ELLIPSE",
-     "fills": [
+     "id": "366:30197",
+     "name": "Frame 2087333101",
+     "type": "FRAME",
+     "children": [
       {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+       "id": "294:62449",
+       "name": "hogweed S",
+       "type": "FRAME",
+       "rotation": -1.57,
+       "children": [
+        {
+         "id": "294:62454",
+         "name": "18",
+         "type": "TEXT",
+         "rotation": 1.57,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 6.37,
+         "strokeAlign": "OUTSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 1976,
+          "y": 13788,
+          "width": 128,
+          "height": 181
+         },
+         "characters": "18",
+         "style": {
+          "fontFamily": "Inter Display",
+          "fontPostScriptName": "InterDisplay-Thin",
+          "fontStyle": "Thin",
+          "fontWeight": 100,
+          "textCase": "UPPER",
+          "textAutoResize": "WIDTH_AND_HEIGHT",
+          "fontSize": 150,
+          "textAlignHorizontal": "CENTER",
+          "textAlignVertical": "TOP",
+          "letterSpacing": 4.5,
+          "lineHeightPx": 181.49,
+          "lineHeightPercent": 100,
+          "lineHeightUnit": "INTRINSIC_%"
+         },
+         "layoutVersion": 5
+        }
+       ],
+       "clipsContent": false,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "cornerRadius": 160.09,
+       "cornerSmoothing": 0,
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "styles": {
+        "strokes": "336:79903",
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 1880,
+        "y": 13719,
+        "width": 320,
+        "height": 320
+       }
+      },
+      {
+       "id": "294:58735",
+       "name": "Rectangle 149485583",
+       "type": "RECTANGLE",
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "styles": {
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 1800,
+        "y": 13639,
+        "width": 480,
+        "height": 480
        }
       }
      ],
+     "clipsContent": false,
      "strokeWeight": 1,
      "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3475,
-      "y": 13401,
-      "width": 10,
-      "height": 10
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
      },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
+     "absoluteBoundingBox": {
+      "x": 1800,
+      "y": 13639,
+      "width": 480,
+      "height": 480
      }
     },
     {
-     "id": "294:62430",
-     "name": "Ellipse 7200",
-     "type": "ELLIPSE",
-     "fills": [
+     "id": "366:30196",
+     "name": "Frame 2087333100",
+     "type": "FRAME",
+     "children": [
       {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+       "id": "294:58736",
+       "name": "Rectangle 149485584",
+       "type": "RECTANGLE",
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "styles": {
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 2280,
+        "y": 13639,
+        "width": 480,
+        "height": 480
+       }
+      },
+      {
+       "id": "294:62443",
+       "name": "hogweed S",
+       "type": "FRAME",
+       "rotation": -1.57,
+       "children": [
+        {
+         "id": "294:62444",
+         "name": "Vector 788",
+         "type": "VECTOR",
+         "rotation": -1.57,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "styles": {
+          "stroke": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 2360,
+          "y": 13878.74,
+          "width": 160,
+          "height": 0
+         }
+        },
+        {
+         "id": "294:62445",
+         "name": "Vector 791",
+         "type": "VECTOR",
+         "rotation": -1.57,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "styles": {
+          "stroke": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 2383,
+          "y": 13797.5,
+          "width": 137,
+          "height": 0
+         }
+        },
+        {
+         "id": "294:62446",
+         "name": "Vector 792",
+         "type": "VECTOR",
+         "rotation": -1.57,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "styles": {
+          "stroke": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 2383,
+          "y": 13959.5,
+          "width": 137,
+          "height": 0
+         }
+        },
+        {
+         "id": "294:62447",
+         "name": "Vector 795",
+         "type": "VECTOR",
+         "rotation": 3.14,
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 2,
+         "strokeAlign": "CENTER",
+         "styles": {
+          "stroke": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 2520,
+          "y": 13718.5,
+          "width": 0,
+          "height": 321
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "cornerRadius": 160.09,
+       "cornerSmoothing": 0,
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "styles": {
+        "strokes": "336:79903",
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 2360,
+        "y": 13719,
+        "width": 320,
+        "height": 320
        }
       }
      ],
+     "clipsContent": false,
      "strokeWeight": 1,
      "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3475,
-      "y": 13481,
-      "width": 10,
-      "height": 10
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
      },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
+     "absoluteBoundingBox": {
+      "x": 2280,
+      "y": 13639,
+      "width": 480,
+      "height": 480
      }
     },
     {
-     "id": "294:62431",
-     "name": "Ellipse 7201",
-     "type": "ELLIPSE",
-     "fills": [
+     "id": "366:30195",
+     "name": "Frame 2087333099",
+     "type": "FRAME",
+     "children": [
       {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+       "id": "294:58737",
+       "name": "Rectangle 149485585",
+       "type": "RECTANGLE",
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "styles": {
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 2760,
+        "y": 13639,
+        "width": 480,
+        "height": 480
+       }
+      },
+      {
+       "id": "294:62441",
+       "name": "hogweed M",
+       "type": "FRAME",
+       "children": [
+        {
+         "id": "294:62442",
+         "name": "Ellipse 7214",
+         "type": "ELLIPSE",
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 2870,
+          "y": 13749,
+          "width": 260,
+          "height": 260
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        }
+       ],
+       "clipsContent": false,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "cornerRadius": 1000,
+       "cornerSmoothing": 0,
+       "strokeWeight": 2,
+       "strokeAlign": "INSIDE",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "styles": {
+        "strokes": "336:79903",
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 2840,
+        "y": 13719,
+        "width": 320,
+        "height": 320
        }
       }
      ],
+     "clipsContent": false,
      "strokeWeight": 1,
      "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3475,
-      "y": 13561,
-      "width": 10,
-      "height": 10
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
      },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
+     "absoluteBoundingBox": {
+      "x": 2760,
+      "y": 13639,
+      "width": 480,
+      "height": 480
      }
     },
     {
-     "id": "294:62432",
-     "name": "Ellipse 7199",
-     "type": "ELLIPSE",
-     "fills": [
+     "id": "366:30194",
+     "name": "Frame 2087333098",
+     "type": "FRAME",
+     "children": [
       {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+       "id": "294:58738",
+       "name": "Rectangle 149485586",
+       "type": "RECTANGLE",
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "styles": {
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 3240,
+        "y": 13639,
+        "width": 480,
+        "height": 480
+       }
+      },
+      {
+       "id": "294:62428",
+       "name": "hogweed S",
+       "type": "FRAME",
+       "rotation": -1.57,
+       "children": [
+        {
+         "id": "294:62429",
+         "name": "Ellipse 7198",
+         "type": "ELLIPSE",
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3475,
+          "y": 13754,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62430",
+         "name": "Ellipse 7200",
+         "type": "ELLIPSE",
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3475,
+          "y": 13834,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62431",
+         "name": "Ellipse 7201",
+         "type": "ELLIPSE",
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3475,
+          "y": 13914,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62432",
+         "name": "Ellipse 7199",
+         "type": "ELLIPSE",
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3475,
+          "y": 13994,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62433",
+         "name": "Ellipse 7202",
+         "type": "ELLIPSE",
+         "rotation": -1.57,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3355,
+          "y": 13874,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62434",
+         "name": "Ellipse 7203",
+         "type": "ELLIPSE",
+         "rotation": -1.57,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3435,
+          "y": 13874,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62435",
+         "name": "Ellipse 7204",
+         "type": "ELLIPSE",
+         "rotation": -1.57,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3515,
+          "y": 13874,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62436",
+         "name": "Ellipse 7205",
+         "type": "ELLIPSE",
+         "rotation": -1.57,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3595,
+          "y": 13874,
+          "width": 10,
+          "height": 10
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62437",
+         "name": "Ellipse 7206",
+         "type": "ELLIPSE",
+         "rotation": -2.36,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3388.08,
+          "y": 13956.78,
+          "width": 14.14,
+          "height": 14.14
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62438",
+         "name": "Ellipse 7209",
+         "type": "ELLIPSE",
+         "rotation": -2.36,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3557.78,
+          "y": 13787.08,
+          "width": 14.14,
+          "height": 14.14
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62439",
+         "name": "Ellipse 7210",
+         "type": "ELLIPSE",
+         "rotation": -0.79,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3388.08,
+          "y": 13787.08,
+          "width": 14.14,
+          "height": 14.14
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        },
+        {
+         "id": "294:62440",
+         "name": "Ellipse 7213",
+         "type": "ELLIPSE",
+         "rotation": -0.79,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+           }
+          }
+         ],
+         "strokeWeight": 1,
+         "strokeAlign": "INSIDE",
+         "styles": {
+          "fill": "336:79903"
+         },
+         "absoluteBoundingBox": {
+          "x": 3557.78,
+          "y": 13956.78,
+          "width": 14.14,
+          "height": 14.14
+         },
+         "arcData": {
+          "startingAngle": 0,
+          "endingAngle": 6.28,
+          "innerRadius": 0
+         }
+        }
+       ],
+       "clipsContent": true,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "cornerRadius": 160.09,
+       "cornerSmoothing": 0,
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "backgroundColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+       },
+       "styles": {
+        "strokes": "336:79903",
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 3320,
+        "y": 13719,
+        "width": 320,
+        "height": 320
        }
       }
      ],
+     "clipsContent": false,
      "strokeWeight": 1,
      "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3475,
-      "y": 13641,
-      "width": 10,
-      "height": 10
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
      },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62433",
-     "name": "Ellipse 7202",
-     "type": "ELLIPSE",
-     "rotation": -1.57,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
      "absoluteBoundingBox": {
-      "x": 3355,
-      "y": 13521,
-      "width": 10,
-      "height": 10
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62434",
-     "name": "Ellipse 7203",
-     "type": "ELLIPSE",
-     "rotation": -1.57,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3435,
-      "y": 13521,
-      "width": 10,
-      "height": 10
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62435",
-     "name": "Ellipse 7204",
-     "type": "ELLIPSE",
-     "rotation": -1.57,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3515,
-      "y": 13521,
-      "width": 10,
-      "height": 10
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62436",
-     "name": "Ellipse 7205",
-     "type": "ELLIPSE",
-     "rotation": -1.57,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3595,
-      "y": 13521,
-      "width": 10,
-      "height": 10
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62437",
-     "name": "Ellipse 7206",
-     "type": "ELLIPSE",
-     "rotation": -2.36,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3388.08,
-      "y": 13603.78,
-      "width": 14.14,
-      "height": 14.14
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62438",
-     "name": "Ellipse 7209",
-     "type": "ELLIPSE",
-     "rotation": -2.36,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3557.78,
-      "y": 13434.08,
-      "width": 14.14,
-      "height": 14.14
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62439",
-     "name": "Ellipse 7210",
-     "type": "ELLIPSE",
-     "rotation": -0.79,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3388.08,
-      "y": 13434.08,
-      "width": 14.14,
-      "height": 14.14
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
-     }
-    },
-    {
-     "id": "294:62440",
-     "name": "Ellipse 7213",
-     "type": "ELLIPSE",
-     "rotation": -0.79,
-     "fills": [
-      {
-       "type": "SOLID",
-       "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-       }
-      }
-     ],
-     "strokeWeight": 1,
-     "strokeAlign": "INSIDE",
-     "absoluteBoundingBox": {
-      "x": 3557.78,
-      "y": 13603.78,
-      "width": 14.14,
-      "height": 14.14
-     },
-     "arcData": {
-      "startingAngle": 0,
-      "endingAngle": 6.28,
-      "innerRadius": 0
+      "x": 3240,
+      "y": 13639,
+      "width": 480,
+      "height": 480
      }
     }
    ],
-   "clipsContent": true,
-   "strokes": [
-    {
-     "type": "SOLID",
-     "color": {
-      "r": 1,
-      "g": 1,
-      "b": 1,
-      "a": 1
-     }
-    }
-   ],
-   "cornerRadius": 160.09,
-   "cornerSmoothing": 0,
-   "strokeWeight": 2,
-   "strokeAlign": "CENTER",
+   "clipsContent": false,
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
    "backgroundColor": {
     "r": 0,
     "g": 0,
@@ -1518,10 +1711,403 @@
     "a": 0
    },
    "absoluteBoundingBox": {
-    "x": 3320,
-    "y": 13366,
-    "width": 320,
-    "height": 320
+    "x": 1800,
+    "y": 13639,
+    "width": 1920,
+    "height": 480
+   }
+  },
+  {
+   "id": "373:8427",
+   "name": "Group 2087333518",
+   "type": "GROUP",
+   "children": [
+    {
+     "id": "366:31675",
+     "name": "add a patch",
+     "type": "FRAME",
+     "children": [
+      {
+       "id": "366:31676",
+       "name": "add a patch",
+       "type": "TEXT",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.8,
+       "strokeAlign": "CENTER",
+       "styles": {
+        "fill": "336:79903",
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 2074,
+        "y": 12610,
+        "width": 411,
+        "height": 48
+       },
+       "characters": "add a patch",
+       "style": {
+        "fontFamily": "Constrictor Var TRIAL",
+        "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+        "fontStyle": "X-Wide Light",
+        "fontWeight": 300,
+        "textCase": "UPPER",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "fontSize": 40,
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 12,
+        "lineHeightPx": 48,
+        "lineHeightPercent": 100,
+        "lineHeightUnit": "INTRINSIC_%"
+       },
+       "layoutVersion": 5
+      },
+      {
+       "id": "366:31677",
+       "name": "Rectangle 149485491",
+       "type": "RECTANGLE",
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "absoluteBoundingBox": {
+        "x": 1801,
+        "y": 12589,
+        "width": 960,
+        "height": 90
+       }
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 1800,
+      "y": 12589,
+      "width": 961,
+      "height": 90
+     }
+    },
+    {
+     "id": "366:31678",
+     "name": "to humans view",
+     "type": "FRAME",
+     "children": [
+      {
+       "id": "366:31679",
+       "name": "Rectangle 149485582",
+       "type": "RECTANGLE",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.76,
+          "g": 0.78,
+          "b": 0.8,
+          "a": 1
+         }
+        }
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 0.28,
+          "g": 0.7,
+          "b": 0.45,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 2,
+       "strokeAlign": "CENTER",
+       "styles": {
+        "fill": "336:79897"
+       },
+       "absoluteBoundingBox": {
+        "x": 2761,
+        "y": 12589,
+        "width": 958,
+        "height": 90
+       }
+      },
+      {
+       "id": "366:31680",
+       "name": "to hogweed view",
+       "type": "TEXT",
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+         }
+        }
+       ],
+       "strokeWeight": 0.8,
+       "strokeAlign": "CENTER",
+       "styles": {
+        "fill": "336:79903",
+        "stroke": "336:79903"
+       },
+       "absoluteBoundingBox": {
+        "x": 2944,
+        "y": 12610,
+        "width": 595,
+        "height": 48
+       },
+       "characters": "to hogweed view",
+       "style": {
+        "fontFamily": "Constrictor Var TRIAL",
+        "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+        "fontStyle": "X-Wide Light",
+        "fontWeight": 300,
+        "textCase": "UPPER",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "fontSize": 40,
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "letterSpacing": 12,
+        "lineHeightPx": 48,
+        "lineHeightPercent": 100,
+        "lineHeightUnit": "INTRINSIC_%"
+       },
+       "layoutVersion": 5
+      }
+     ],
+     "clipsContent": false,
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+     },
+     "absoluteBoundingBox": {
+      "x": 2761,
+      "y": 12589,
+      "width": 959,
+      "height": 90
+     }
+    }
+   ],
+   "clipsContent": false,
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "backgroundColor": {
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "a": 0
+   },
+   "absoluteBoundingBox": {
+    "x": 1800,
+    "y": 12589,
+    "width": 1920,
+    "height": 90
+   }
+  },
+  {
+   "id": "373:8410",
+   "name": "menu",
+   "type": "FRAME",
+   "children": [
+    {
+     "id": "373:8411",
+     "name": "main menu",
+     "type": "TEXT",
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 0.5,
+     "strokeAlign": "CENTER",
+     "styles": {
+      "fill": "336:79903",
+      "stroke": "336:79903"
+     },
+     "absoluteBoundingBox": {
+      "x": 2496,
+      "y": 12353,
+      "width": 528,
+      "height": 72
+     },
+     "characters": "main menu",
+     "style": {
+      "fontFamily": "Constrictor Var TRIAL",
+      "fontPostScriptName": "ConstrictorVarTRIAL-X-WideLight",
+      "fontStyle": "X-Wide Light",
+      "fontWeight": 300,
+      "textCase": "UPPER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 60,
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "letterSpacing": 18,
+      "lineHeightPx": 72,
+      "lineHeightPercent": 100,
+      "lineHeightUnit": "INTRINSIC_%"
+     },
+     "layoutVersion": 5
+    },
+    {
+     "id": "373:8412",
+     "name": "Rectangle 149485458",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "styles": {
+      "stroke": "336:79903"
+     },
+     "cornerRadius": 150,
+     "cornerSmoothing": 0,
+     "absoluteBoundingBox": {
+      "x": 1801,
+      "y": 12189,
+      "width": 1918,
+      "height": 400
+     }
+    },
+    {
+     "id": "373:8413",
+     "name": "Rectangle 149485454",
+     "type": "RECTANGLE",
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": {
+        "r": 0.28,
+        "g": 0.7,
+        "b": 0.45,
+        "a": 1
+       }
+      }
+     ],
+     "strokeWeight": 2,
+     "strokeAlign": "CENTER",
+     "absoluteBoundingBox": {
+      "x": 1801,
+      "y": 12189,
+      "width": 1918,
+      "height": 400
+     }
+    }
+   ],
+   "clipsContent": false,
+   "background": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.76,
+      "g": 0.78,
+      "b": 0.8,
+      "a": 1
+     }
+    }
+   ],
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 0.76,
+      "g": 0.78,
+      "b": 0.8,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "backgroundColor": {
+    "r": 0.76,
+    "g": 0.78,
+    "b": 0.8,
+    "a": 1
+   },
+   "absoluteBoundingBox": {
+    "x": 1801,
+    "y": 12189,
+    "width": 1918,
+    "height": 400
    }
   }
  ],
@@ -1577,6 +2163,6 @@
   "x": 1800,
   "y": 11828,
   "width": 1920,
-  "height": 1988
+  "height": 2496
  }
 }
