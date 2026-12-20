@@ -1,9 +1,10 @@
 /*
  * "Page in development", 60 px in the display font, centred between the menu band (ends at
  * y 761) and the footer (starts at y 1201): text box at y 945–1018 in the zone status frame.
+ * The top padding adds back the 2 px of the band's bottom line, which the page content overlaps.
  */
 .text {
-  padding: calc(184 * var(--u)) var(--page-gutter) calc(183 * var(--u));
+  padding: calc(184 * var(--u) + 2 * var(--line-grid)) var(--page-gutter) calc(183 * var(--u));
   font-family: var(--font-display);
   font-style: var(--font-display-style);
   font-weight: var(--font-display-weight);

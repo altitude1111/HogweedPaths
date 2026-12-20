@@ -4,8 +4,14 @@
  * (1918 × 1130 at y 361) laid over the page below. No green line between the band and the links.
  */
 
+/*
+ * The page's content starts on the band's 2 px bottom line (y 761 in every frame), so a grid or
+ * the map's action bar below it shares that line instead of drawing a second one under it, as
+ * `.grid + .grid` does for two grids side by side.
+ */
 .menu {
   position: relative;
+  margin-bottom: calc(-2 * var(--line-grid));
 }
 
 .panel {

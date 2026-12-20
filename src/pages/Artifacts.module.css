@@ -1,4 +1,0 @@
-/* The grid starts at y 412 in this frame, 19 px lower than on the other pages. */
-.grid {
-  margin-top: calc(19 * var(--u));
-}
