@@ -1,0 +1,137 @@
+{
+ "id": "367:337872",
+ "name": "Frame 2087333060",
+ "type": "FRAME",
+ "children": [
+  {
+   "id": "367:337873",
+   "name": "Vector",
+   "type": "VECTOR",
+   "fillOverrideTable": {
+    "1": null
+   },
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "INSIDE",
+   "absoluteBoundingBox": {
+    "x": -5775,
+    "y": 12208,
+    "width": 552,
+    "height": 452
+   }
+  },
+  {
+   "id": "367:337875",
+   "name": "Vector 867",
+   "type": "VECTOR",
+   "rotation": 0,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": -5772.43,
+    "y": 12660.09,
+    "width": 545.95,
+    "height": 0
+   }
+  },
+  {
+   "id": "367:337878",
+   "name": "Vector 868",
+   "type": "VECTOR",
+   "rotation": 1.57,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": -5499,
+    "y": 12210,
+    "width": 0,
+    "height": 611
+   }
+  },
+  {
+   "id": "367:337876",
+   "name": "Vector 864",
+   "type": "VECTOR",
+   "rotation": 0,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "absoluteBoundingBox": {
+    "x": -5614,
+    "y": 12385,
+    "width": 230,
+    "height": 123
+   }
+  }
+ ],
+ "clipsContent": false,
+ "strokes": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1,
+    "a": 1
+   }
+  }
+ ],
+ "cornerRadius": 1915.63,
+ "cornerSmoothing": 0,
+ "strokeWeight": 2,
+ "strokeAlign": "CENTER",
+ "backgroundColor": {
+  "r": 0,
+  "g": 0,
+  "b": 0,
+  "a": 0
+ },
+ "absoluteBoundingBox": {
+  "x": -5805,
+  "y": 12208,
+  "width": 613,
+  "height": 613
+ }
+}

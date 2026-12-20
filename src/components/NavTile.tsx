@@ -8,6 +8,8 @@ interface Props {
   label: string
   /** Where the tile leads. */
   to?: string
+  /** Called when the link is followed (the menu closes itself). */
+  onClick?: () => void
   /** Makes the tile a button instead of a link (the "main menu" band). */
   button?: ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }
   /** Extra content inside the stadium, above the label (illustrations). */
@@ -18,7 +20,7 @@ interface Props {
  * A stadium-shaped tile with a centred display-font label. Sits in a TileGrid cell.
  * Without `to` or `button` it is visual only.
  */
-export function NavTile({ label, to, button, children }: Props) {
+export function NavTile({ label, to, onClick, button, children }: Props) {
   const content = (
     <>
       {children}
@@ -45,7 +47,7 @@ export function NavTile({ label, to, button, children }: Props) {
   }
 
   return (
-    <Link className={`${s.tile} ${s.link}`} to={to}>
+    <Link className={`${s.tile} ${s.link}`} to={to} onClick={onClick}>
       {content}
     </Link>
   )

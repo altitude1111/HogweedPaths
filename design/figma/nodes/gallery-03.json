@@ -1,0 +1,68 @@
+{
+ "id": "377:45313",
+ "name": "hogweed M",
+ "type": "FRAME",
+ "rotation": 1.57,
+ "children": [
+  {
+   "id": "377:45314",
+   "name": "Vector 890",
+   "type": "VECTOR",
+   "rotation": -1.57,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -8214.28,
+    "y": 12208,
+    "width": 527.56,
+    "height": 611.08
+   }
+  }
+ ],
+ "clipsContent": false,
+ "strokes": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1,
+    "a": 1
+   }
+  }
+ ],
+ "cornerRadius": 1915.63,
+ "cornerSmoothing": 0,
+ "strokeWeight": 2,
+ "strokeAlign": "INSIDE",
+ "backgroundColor": {
+  "r": 0,
+  "g": 0,
+  "b": 0,
+  "a": 0
+ },
+ "styles": {
+  "strokes": "336:79903",
+  "stroke": "336:79903"
+ },
+ "absoluteBoundingBox": {
+  "x": -8257,
+  "y": 12208,
+  "width": 613,
+  "height": 613
+ }
+}

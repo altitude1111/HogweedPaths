@@ -1,6 +1,6 @@
 # Hogweed Paths v2: redesign plan
 
-Status: planned 2026-12-20. **V1 half done** (2026-12-20, branch `v2-foundation`, not pushed yet): shared UI, accordion, routes and the 1280 width are built and checked. The Figma re-sync was blocked by rate limits, so a new session **VP** (a Figma plugin that exports the file without the API) comes first. The display font stays Roboto Serif: the Constrictor web licence rules out the public repo and GitHub Pages (section 3, "Display font"). **VP built and tried on the real file** (2026-12-20, branch `v2-figma-plugin`): the plugin and `npm run figma:import` work; the first export draws the same as REST wherever the design hasn't changed. **Next:** V1 part 2 from a fresh plugin export (which also brings the PNG symbol screenshots); the REST cross-check once the API allows (about 2026-12-22); the VP PR; then the PR into `v2`.
+Status: planned 2026-12-20. **VP done** (2026-12-20): the plugin and `npm run figma:import` export the file without the API; fast-forwarded into `v2-foundation` locally, so V1's PR into `v2` carries it. **V1 done** (2026-12-20, branch `v2-foundation`, not pushed yet): shared UI, accordion, routes, the 1280 width, and part 2 from the plugin export of 2026-12-20 22:00 (section 2 re-checked, config re-pointed, screenshots of every frame, the menu's real look, the first Figma pass). The display font stays Roboto Serif (section 3, "Display font"). **Next:** push `v2` and `v2-foundation` and open the PR into `v2`; then V2, V3, V4 side by side. The REST cross-check (VP step 4) is still open, for when the API allows (about 2026-12-22); it blocks nothing.
 Branch: `v2` (from `main` at `f58d494`). Figma: `Hodweed Paths`, file key `gIJqQXiwLHUeCPnY0vCZRn`, Page 1.
 
 The first version of the site (Phases 0–8) is described in `PLAN.md`. That file stays as the record of v1. Its section 13 (Figma quirks) and section 14 (hogweed view rules) still apply unless this plan says otherwise. Each session reads this file first and, before it ends, ticks what it finished and updates the status line.
@@ -39,7 +39,7 @@ Out of scope, as in v1: mobile layouts, accounts, uploads, search.
 
 ## 2. What changed in Figma
 
-Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes only, no fonts or colours). The REST token had expired then (replaced the same day), so `.figma-cache/file.json` is still the 2026-12-13 file. **V1 re-checks everything here once the REST export runs.**
+Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes only, no fonts or colours). The REST token had expired then (replaced the same day), so `.figma-cache/file.json` is still the 2026-12-13 file. ~~V1 re-checks everything here once the REST export runs.~~ **Re-checked by V1 part 2** against the plugin export (file last modified 2026-12-20T22:00:42Z); see "Checked against the file" at the end of this section. The frame table and the page-by-page notes held, except where that list says otherwise.
 
 **V1, 2026-12-20:** the REST `GET file` answered 429 (`Retry-After` 95,487 s, Starter plan), and the Figma MCP's Starter limit (20 read calls a month) ran out after one more read. So section 2 is not re-checked yet. What that one read (the zone status frame `376:40300`) showed:
 
@@ -79,7 +79,7 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
 
 - **Header:** now a Figma component (`364:26368`, "Group 2087333499", 1840×321 at y 0–5). V1 compares it with the site's header.
 - **Main menu:** a full-width band under the header, 1918×400 at y 361, reading "main menu" (e.g. `373:8410`). The landing has no band: its 3 × 2 menu tiles (`365:29993`) take that role.
-- **Menu overlay** (`376:40329`, frame `376:40391`): a 730 px panel listing back home, hogweed atlas, artifacts, cleaning, answers, zone status. It has no "map of paths" because it is drawn over the map page.
+- **Menu overlay** (`376:40329`, frame `376:40391`): ~~a 730 px panel~~ (redrawn by 2026-12-20 22:00) the band itself turns into "close", and six full-width stadiums (121.67 px each) drop down below it: back home, hogweed atlas, artifacts, cleaning, answers, zone status, all in one green 2 px frame (1918 × 1130 at y 361) over the page. It has no "map of paths" because it is drawn over the map page.
 - **Footer:** 1840×185. A large "hogweed paths" title, then a line with "©hogweed paths", "series of speculative projects about feral species" and "design of social innovation. cyprus".
 - **In-development pages:** header, menu band, then "page in development" as plain text (e.g. `382:45365`), then the footer.
 
@@ -99,6 +99,18 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
   - The side panel is `366:30863` ("legend", 401 wide).
   - The whole map has 3 rows of tiles, each tile now a component. There are two `right up` components at the same place (`377:45026`, `336:80706`).
 
+### Checked against the file (V1 part 2, plugin export 2026-12-20 22:00)
+
+What the MCP read couldn't show, and what changed since:
+
+- **Page and frames.** The page is now named "work" (was "Page 1"). Every frame in the table above is there with the size given; `275:58450` is gone. The page has 32 top-level nodes; the 8 small text layers and `Group 378` stay ignored.
+- **Header** (`364:26368`): as V1 part 1 built it, run for run (weights 500 and 600, the green value, the underlined links). Its title uses "Constrictor TRIAL", 129 px, 0.4 em, like the footer title; all other display text uses "Constrictor Var TRIAL" (section 7).
+- **Fonts** (step 2): still only Constrictor (both files) and Inter Display. Body text is Inter Display 400, 20 / 24.2 px; the intro is 44 / 44 px, now in the accent green (`#47b274`), not the darker `#3d9964`. The signs area: titles "humans signs" / "hogweed signs" 80 px (were 60); group headings Inter Display 700, 24 px, uppercase, 8 % tracking (were 32 px); captions Inter Display 600, 16 px, uppercase, 8 % (were 400, 18 px). That is the "separate heading and content fonts": the same family in two styles.
+- **Map strips.** Humans (1 row): unchanged, but the day-of-cycle sign now reads "18" (was "8"). Hogweed (2 rows): Cycle Timeline, **Growth Status** (`365:30159`, new), Droughts, Carbon Dioxide / **Strong Connection** (`365:30170`, new), Strong Photosynthesis (moved here, now `365:30151`), **Strong Roots** (`365:30176`, new), **Strong Stems & Leaves** (`365:30179`, new; the same star-leaf drawing as the Antimoneia sign). Names from the hogweed legend, whose twins of these drawings carry the captions.
+- **Patches.** The whole map draws patches in white and `#ffffcc` only. The add-patch palette (`366:31571`) offers white, `#ffffcc` (was beige `#fef4e5`) and the Antimoneia sign in pink (`#fbe5ff`); mint and lavender are gone. A selected patch has no mark of its own in "map sidebar", and the add-patch mode gives the "add a patch" cell no fill. In the hogweed view the "add a patch" text is at 50 % opacity: that is the disabled look (V4).
+- **Artifacts.** Cells 1–8 of the symbols frame (`376:20998`) hold their symbol in a group next to a hidden label and a 20 px marker. On the artifacts page, cell n's (hidden) symbol is symbol ((n − 1) mod 8) + 1, as open question 6 assumed. The layer names of cells 9–24 restart at 1 and don't follow the labels; the labels are right.
+- **Atlas photos:** the plugin found no image fills on the page (0 images), as VP's first run did.
+
 ---
 
 ## 3. Decisions
@@ -112,7 +124,8 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
 | Generated vs hand-written | As in v1: generated files are never edited by hand; text lives in `src/content/`; on a merge conflict in a generated file, rerun the export instead of merging by hand.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | v1                   |
 | Figma calls               | **From VP on, the Figma data comes from the plugin** (section 5, VP): you run it in the Figma app, the export reads its output offline. The REST API is only a fallback and a one-time cross-check. V1 part 2 commits screenshots of every frame, so V2–V4 compare against those and run the export `--offline` from a copied cache.                                                                                                                                                                                                                                                                                                                                                                                        | Plan; VP, 2026-12-20 |
 | Figma limits (V1)         | The MCP allows 20 read calls a month on Starter and is used up for December. Don't plan on it. A downloaded `.fig` copy is no way round the limits either: it is an undocumented binary format, and turning it into the API's JSON (component instances, vector blobs, field names) would be a fragile project of its own.                                                                                                                                                                                                                                                                                                                                                                                                  | V1, 2026-12-20       |
-| Menu overlay              | A modal `<dialog>` (`src/components/MainMenu.tsx`): the browser traps focus and closes it on Esc; a click outside and a followed link close it too; focus returns to the band. It lists every page but the current one (`src/content/menu.ts`). **Its look is provisional** until the frame can be read.                                                                                                                                                                                                                                                                                                                                                                                                                    | V1                   |
+| Menu overlay              | A disclosure under the band (`src/components/MainMenu.tsx`), as the frame draws it: the band's button reads "close" (named "Close the main menu") and the six links drop down over the page. Esc closes it and gives focus back to the band; a click outside, tabbing out of it and a followed link close it too. It lists every page but the current one (`src/content/menu.ts`). Part 1's modal `<dialog>` went with the provisional look: a dropdown that leaves the page visible below isn't a modal.                                                                                                                                                                                                                   | V1                   |
+| Export until V5           | `npm run figma:import -- <zip> --only pages`: the map frame of the hogweed view is gone, so the map stays as committed until V5 re-points it. Colour tokens whose node is gone with nothing in its place (`accent-dark`, `selected`, `patch-mint`, `patch-lavender`) are fixed values with a reason, printed on every run, until the session that owns them (V2, V4) drops or replaces them. The home sign legends can't be read from the new frames: the export keeps `home-signs.json` and the `sign-*` drawings as committed, with a warning, until V2 fixes `legend.ts`.                                                                                                                                                | V1                   |
 | Display font              | **Roboto Serif stays** (the v1 stand-in, `--font-display*` in `src/styles/theme.css`); decided 2026-12-20. The Constrictor web licence (Frere-Jones Web Font EULA 3.1) forbids giving the file to third parties (4.5), so it can't be in the public repo. It also allows only self-hosting on the domain named in the order, which you must own (3.1, 3.4). GitHub Pages is third-party hosting on GitHub's domain, so adding the file at deploy time from a secret doesn't help. The bought files stay in the gitignored `fonts/`, used by nothing. Revisit only with written consent from Frere-Jones (licensing@frerejones.com) or a self-hosted domain of your own. Never feed the font files to an AI tool (EULA 4.4). |
 | Atlas sections            | Ids `mothers-tales`, `leaves-stems-and-flowers`, `book-of-cycles`, opened by the URL hash (`/#/atlas#book-of-cycles`). Mother's Tales is open when there is no hash. The v1 section pages, the six chapters and `/atlas/book-of-circles` redirect there (`atlasRedirects` in `src/content/pages.ts`).                                                                                                                                                                                                                                                                                                                                                                                                                       | V1                   |
 
@@ -126,11 +139,11 @@ Each has a default that the session uses unless you say otherwise.
 
 2. **Atlas on load.** Default: Mother's Tales open, as drawn; one section open at a time, as on the landing.
 3. **Old atlas URLs** (`/atlas/mothers-tales` and its six sub-pages, `/atlas/leaves-stems-and-flowers`, `/atlas/book-of-circles`). Default: redirect to `/atlas` with that section open.
-4. **Menu overlay.** Default: it lists every page except the current one, as the map-page frame does. The landing keeps its 6 tiles and has no "main menu" band (its frame has none).
+4. **Menu overlay.** Default: it lists every page except the current one, as the map-page frame does. The landing keeps its 6 tiles and has no "main menu" band (its frame has none). _Built so in V1._
 5. **Gallery speed.** Default: one circle width (613 design px) every 12 s. Stops for users who prefer reduced motion. Tuned at your review.
-6. **Artifact symbols.** Default: cell n shows symbol ((n − 1) mod 8) + 1, unless V2 finds the Figma cells say otherwise.
+6. **Artifact symbols.** ✅ The Figma cells say the same as the default (V1 part 2): cell n shows symbol ((n − 1) mod 8) + 1.
 7. **New map sectors.** Default: named by position, A B C / D E F / G H I. Rows 2 and 3 are new or moved, so V5 checks this against the info boxes.
-8. **"To humans view" on the humans view** (your Figma note). The humans map frames' right bar cell is _named_ "to humans view" but reads "to hogweed view". The "open menu" frame reads "to humans view" over a map whose strip has the hogweed view's 2 rows. Which frame did you mean? It's listed for the designer in section 7 either way; the site follows the view logic.
+8. **"To humans view" on the humans view** (your Figma note). The humans map frames' right bar cell is _named_ "to humans view" but reads "to hogweed view". The "open menu" frame reads "to humans view" over a map whose strip has the hogweed view's 2 rows. Which frame did you mean? It's listed for the designer in section 7 either way; the site follows the view logic. _V1 part 2:_ in the 2026-12-20 22:00 file every frame's text follows the view: the three humans frames read "to hogweed view", "map hogweed" and "open menu" (whose map is the hogweed variant of sector A) read "to humans view". Only the layer name is off.
 
 ---
 
@@ -147,12 +160,12 @@ Each has a default that the session uses unless you say otherwise.
 
 Branch `v2-foundation`. Everything else builds on it, so nothing runs alongside it. **Touches** `scripts/`, `design/`, `src/styles/`, `src/components/`, `src/content/pages.ts`, `src/routes.tsx`, `public/fonts/`.
 
-1. ⬜ **Figma re-sync.** Blocked on 2026-12-20 by the rate limits (section 2); part 2, from the plugin export (VP).
+1. ✅ **Figma re-sync.** Blocked on 2026-12-20 by the rate limits (section 2); done in part 2, from the plugin export (VP).
    - Read the file (plugin export; REST `GET file` only as the fallback). Check section 2 against it and correct this plan.
    - Update `scripts/figma-frames.json`: the new page ids, `homeLegends` (`364:16492` hogweed, `364:12562` humans), the 8 artifact symbols, the 8 extra gallery symbols, the 4 new hogweed strip signs, and tokens re-pointed where their nodes are gone (report changed values, don't hide them).
    - Add an export switch (e.g. `--only pages` / `--only map`) so V1 refreshes pages, tokens and illustrations and leaves `public/map/*` and `patches.geometry.json` alone. The map moves in V5.
    - Save screenshots of every frame in section 2 to `design/figma/screens/` (from the plugin export), so later sessions needn't open Figma.
-2. ◐ **Font.** Constrictor found, licence read, files bought (section 2); the display font stays Roboto Serif (section 3, "Display font"), so nothing switches. Part 2:
+2. ✅ **Font.** Constrictor found, licence read, files bought (section 2); the display font stays Roboto Serif (section 3, "Display font"), so nothing switches. Part 2 (done: no new family, nothing to switch; section 2, "Checked against the file"):
    - Find which font each other text role uses (body, the signs area's heading and content). If body changed, switch it only if its licence allows a public repo and GitHub Pages; otherwise ask you.
 3. ✅ **Width.** Make 1280 px work: the `--u` scaling in `src/styles/theme.css`, and anything that assumed 1366 as the minimum.
 4. ✅ **Shared UI** from the new frames (from the zone status frame; the overlay's look is provisional until part 2):
@@ -167,7 +180,7 @@ Branch `v2-foundation`. Everything else builds on it, so nothing runs alongside 
    - The atlas sub-pages turn into redirects to `/atlas#section` (open question 3).
    - The menu list lives in `src/content/`.
    - The Atlas page body itself stays for V3.
-7. ◐ **First Figma pass:** add every new inconsistency found to section 7. Done for the zone status frame only; the rest in part 2.
+7. ✅ **First Figma pass:** add every new inconsistency found to section 7. Zone status in part 1, every other frame in part 2.
 
 **Done in part 1 (2026-12-20):**
 
@@ -178,12 +191,15 @@ Branch `v2-foundation`. Everything else builds on it, so nothing runs alongside 
 - 1280: the body's minimum width was already 1280 and `--u` scales from it; nothing in the code assumed 1366. The header strip's counter column now takes its label's width, so the columns never overlap.
 - **Checked** in Firefox (scripted, BiDi) at 1920 × 1080 and 1280 × 720: the overlay opens from the band, takes focus, lists the 6 other pages, closes on Esc, a click outside and a followed link, and gives focus back to the band; the four old atlas URLs open the right section; the landing has no band and has the footer. Zone status at 1920 matches the MCP render of `376:40300` (title, strip columns, band at y 361, "page in development" at y 980, footer). Lint, format, 106 tests and the build pass.
 
-**Left for part 2** (after VP is merged into `v2-foundation`):
+**Done in part 2 (2026-12-20,** from `hogweed-figma-2026-12-20-2300.zip`, file last modified 22:00:42Z):
 
-- Step 1 in full, from the plugin export. Then re-check the header, band, footer and in-development numbers above against the file, and give the overlay its real look (`376:40391`; see the comment in `MainMenu.module.css`).
-- Step 2: the other text roles' fonts (the display font stays Roboto Serif).
-- Step 7 for every frame.
-- Push `v2` and `v2-foundation`, open the PR into `v2`.
+- `scripts/figma-frames.json`: the 12 page frames (the menu frame included), `frames` for what isn't a page (the artifact symbols, the 8 gallery frames, the sector A component set), `homeLegends` on the new home frames, the illustrations (8 artifact symbols `artifact-symbol-1…8`, 8 gallery symbols `gallery-01…08`, the 4 new hogweed strip signs, Strong Photosynthesis re-pointed), every token re-pointed. Changed token values: patch beige `#fef4e5` → `#ffffcc`; info label 600 18 px → 700 16 px uppercase 8 %; counter weight 400 → 500; section title 60 → 80 px; symbol caption 400 18 px → 600 16 px uppercase 8 %; page title now from the header component ("Constrictor TRIAL" 129 px). New roles: `nav-label`, `lead`, `note`, `sign-heading`. Four colours have no node left and are fixed values (section 3, "Export until V5").
+- The export: `--only pages` (also through the import), extra `frames`, PNG screenshots, instances of the sector A component stubbed in the map page frames, hidden layers' insides left out of the node JSON (the new artifacts page would be 3 MB with them, 0.2 MB without), the legend fallback. `scripts/figma/tokens.test.ts` covers fixed-value tokens. A second run reproduces every generated file byte for byte.
+- `design/figma/screens/`: a screenshot of every page and frame in the config (22 MB), so V2–V6 needn't open Figma.
+- The header, band, footer and in-development numbers above are confirmed by the file. The menu has its real look (section 2, "Shared parts"; section 3, "Menu overlay").
+- **Checked** in Firefox (scripted, BiDi) at 1920 × 1080 and 1280 × 720: the band opens the menu and reads "Close"; 6 links (every page but the current one); Esc closes it and gives focus back to the band; a second click on the band, a click outside, tabbing past the last link and a followed link close it; on `/map?view=hogweed` it lies over the map. At 1920 it matches `376:40329` (band 396 px tall at y 364, links to y 1486; the design, scaled to the 1904 px page, has 396 and 358–1478: the header's fixed-size text makes it 6 px taller). Lint, format, 145 tests and the build pass.
+
+**Left:** push `v2` and `v2-foundation`, open the PR into `v2` (your go-ahead first).
 
 - **Done when:** every page shows the new header, menu band, overlay and footer, display text in Roboto Serif; the in-development pages match their frames at 1920 and 1280; lint, format, tests and build pass; PR merged into `v2`.
 
@@ -210,7 +226,7 @@ Branch `v2-figma-plugin` from `v2-foundation`, stacked as v1 stacked Phases 6–
 
 **You, during VP:** in the Figma **desktop app**, Plugins → Development → Import plugin from manifest…, choose `figma-plugin/manifest.json` (once). Then run it on the file and give the session the downloaded file. The plugin only reads the file; it changes nothing.
 
-**Done (2026-12-20):** the plugin; `scripts/figma-import.ts`; `scripts/figma/plugin.ts` (conversion, comparison); `zip.ts`; `cache.ts` (cache paths shared with the export). Tests: `plugin.test.ts`, `plugin-code.test.ts` (runs `code.js` against a mock `figma`), `zip.test.ts`. 143 tests, lint, format and types pass. **First real run** checked the same evening; it led to PNG screenshots for transparent frames. **Left:** a new plugin run (for the PNG screenshots), the cross-check, and the PR into `v2-foundation`.
+**Done (2026-12-20):** the plugin; `scripts/figma-import.ts`; `scripts/figma/plugin.ts` (conversion, comparison); `zip.ts`; `cache.ts` (cache paths shared with the export). Tests: `plugin.test.ts`, `plugin-code.test.ts` (runs `code.js` against a mock `figma`), `zip.test.ts`. 143 tests, lint, format and types pass. **First real run** checked the same evening; it led to PNG screenshots for transparent frames. **Left:** a new plugin run (for the PNG screenshots), the cross-check, and the PR into `v2-foundation`. _V1 part 2:_ the new run came (`hogweed-figma-2026-12-20-2300.zip`, all 23 screenshots, the 10 transparent frames as PNG). `v2-figma-plugin` was fast-forwarded into `v2-foundation` locally instead of a PR, since neither branch was pushed; V1's PR into `v2` carries VP. The cross-check is still open (step 4).
 
 - **Done when:** one click in Figma and `npm run figma:import` reproduce the export with no API call; the cross-check has passed, or is scheduled with the reason it couldn't run yet; tests cover the conversion; PR merged into `v2-foundation`.
 
@@ -221,6 +237,9 @@ Branch `v2-landing`, after V1. **Runs alongside V3 and V4.** **Touches** `src/pa
 1. **Gallery.** The 4 circles drift left to right as one continuous strip, clipped at the page edges. The 8 extra symbol frames join the loop. Animate with a CSS transform, not React state per frame. Respect `prefers-reduced-motion`.
 2. **Text block:** the new circle above "from mother's stories"; any text changes.
 3. **Signs:** both frames (humans open `364:12562`, hogweed open `364:16492`) on the V1 accordion. Separate heading and content fonts in the signs area. Rerun the legend reader against the new signs frames, fixing `legend.ts` if the structure moved; `home-signs.json` is regenerated.
+   - _From V1:_ the structure moved. `readLegend` stops with "expected two sign tile titles, found 0": the signs area now sits in frames (`365:29969` / `365:30089`), and `items()` only opens groups. Until it's fixed the export keeps `home-signs.json` and the `sign-*` drawings as committed (a warning). The new sizes are in section 2 and in `tokens.css` (`sign-heading`, `symbol-caption`, `section-title`).
+   - _From V1:_ the intro (`lead`) is accent green now; `--color-accent-dark` (`#3d9964`) is only kept for it and the side panel hover. Drop it from the home.
+   - The gallery symbols are `gallery-01…08`, the artifact symbols `artifact-symbol-1…8` (illustrations). `home-motif-*` and `home-artifact-06` are v1 drawings whose nodes are gone: remove them from `figma-frames.json` once the home stops using them.
 4. **Artifacts strip:** 2 rows × 4, "A.NO n", not clickable (they are links today). On hover or keyboard focus the label hides and the cell's symbol shows (from `376:20998`).
 5. **Artifacts page** (`376:29328`): 24 cells, the same `ArtifactCell`, symbols reused per open question 6.
 
@@ -250,6 +269,8 @@ Branch `v2-map-ui`, after V1. **Runs alongside V2 and V3.** **Touches** `src/map
    - A URL with both `view=hogweed` and `patch=` ignores the patch.
    - The header's "See the memory" link opens the humans view.
 3. **New look:** the action bar, the zoom buttons (two 80 px cells beside the info box), the side panel (`366:30863`), and the strip (1 row in the humans view, 2 rows in the hogweed view, with the new signs from V1's export).
+   - _From V1:_ the hogweed strip, in order: `strip-cycle-timeline`, `strip-growth-status`, `strip-droughts`, `strip-carbon-dioxide` / `strip-strong-connection`, `strip-strong-photosynthesis`, `strip-strong-roots`, `strip-strong-stems-and-leaves` (names: section 2). `src/content/map.ts` still lists v1's 4.
+   - _From V1:_ the add-patch palette is white, `#ffffcc` (the `patch-beige` token, already the new value) and the Antimoneia sign; `patch-mint` and `patch-lavender` are fixed values with no node. Decide the kinds (and old browser data with mint or lavender patches). The `selected` colour has no node either: the frames mark neither a selected patch nor the pressed "add a patch" cell. The disabled "add a patch" is its text at 50 % opacity.
 4. **Page order:** header, menu band (V1), bar, map, strip, footer. The map still fills the screen height as before.
 
 - **Done when:** the bug is gone; the hogweed view follows section 3; the 4 map frames match at 1920 and 1280 (except the map art, which V5 brings); PR merged into `v2`.
@@ -258,7 +279,7 @@ Branch `v2-map-ui`, after V1. **Runs alongside V2 and V3.** **Touches** `src/map
 
 Branch `v2-map-data`, **after V4 is merged** (both touch the map code). **Touches** `scripts/`, `public/map/`, `src/data/patches.geometry.json`, `src/map/` (sizes, zoom, sectors).
 
-1. **Export** the file again (plugin, VP) and check the map ids in section 2.
+1. **Export** the file again (plugin, VP) and check the map ids in section 2. Until this session, the export runs with `--only pages` (V1); V5 runs it without, which needs `hogweedMap` re-pointed first (step 4). The sector A component set already has its node JSON and screenshot (`map-sector-a`), and the map page frames stub its instances.
 2. **Export:**
    - Tiles are now component instances: the SVG writer must draw a tile from its main component.
    - The map is 5760×2880 with 9 sectors (open question 7); skip the duplicate `right up`.
@@ -323,16 +344,22 @@ Step 0     Step 1 (one at a time)                    Step 2 (side by side)      
 
 Found 2026-12-20 (V1 and V6 add to this list). The older ones are in `PLAN.md` section 13; V6 checks which still apply.
 
-| Where         | What                                                                                                                                                                                          | Site                 |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| Map frames    | Your note: "to humans view" shown on the humans view (open question 8). In `214:20988`, `59:5778` and `120:21220` the right bar cell is _named_ "to humans view" but reads "to hogweed view". | Follows the view.    |
-| Cleaning page | The frame `376:35845` is named "artifacts".                                                                                                                                                   | Treated as cleaning. |
-| Menu overlay  | Three "back home" texts, two of them at the same position (`380:3920`, `380:3921`).                                                                                                           | One.                 |
-| The whole map | Two `right up` components at the same place (`377:45026`, `336:80706`).                                                                                                                       | One drawn (V5).      |
-| Atlas         | Mother's Tales text is split across text boxes mid-sentence ("…in the Caucasus where" / "where it grows…").                                                                                   | Joined; CSS columns. |
-| Atlas         | "book of cycles" (was "Book of Circles").                                                                                                                                                     | Renamed.             |
-| Footer        | The footer title uses "Constrictor TRIAL" X-Wide Light (`376:40315`); every other display text uses "Constrictor Var TRIAL". (V1)                                                             | One display font.    |
-| Menu band     | The band (`376:40305`) draws its green grid line as a separate rectangle (`376:40308`) on top of the stadium, not as part of a grid. (V1)                                                     | Drawn as the grid.   |
+| Where         | What                                                                                                                                                                                                                                                                                      | Site                        |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Map frames    | Your note: "to humans view" shown on the humans view (open question 8). In `214:20988`, `59:5778` and `120:21220` the right bar cell is _named_ "to humans view" but reads "to hogweed view".                                                                                             | Follows the view.           |
+| Cleaning page | The frame `376:35845` is named "artifacts".                                                                                                                                                                                                                                               | Treated as cleaning.        |
+| Menu overlay  | ~~Three "back home" texts, two of them at the same position (`380:3920`, `380:3921`).~~ Fixed by the redrawn overlay (one "back home", `376:41255`).                                                                                                                                      | One.                        |
+| The whole map | Two `right up` components at the same place (`377:45026`, `336:80706`).                                                                                                                                                                                                                   | One drawn (V5).             |
+| Atlas         | Mother's Tales text is split across text boxes mid-sentence ("…in the Caucasus where" / "where it grows…").                                                                                                                                                                               | Joined; CSS columns.        |
+| Atlas         | "book of cycles" (was "Book of Circles").                                                                                                                                                                                                                                                 | Renamed.                    |
+| Footer        | The footer title uses "Constrictor TRIAL" X-Wide Light (`376:40315`), and so does the header component's title (`364:26365`); every other display text uses "Constrictor Var TRIAL". (V1)                                                                                                 | One display font.           |
+| Menu band     | The band (`376:40305`) draws its green grid line as a separate rectangle (`376:40308`) on top of the stadium, not as part of a grid. (V1)                                                                                                                                                 | Drawn as the grid.          |
+| Artifacts     | The page's header instance (`376:29351`) sits at y 0, not y 5 like on every other page, so its strip is 5 px higher; its title is overridden to "Constrictor Var TRIAL" 129.49 px with 1 em tracking (others: 129 px, 0.4 em). The atlas title's tracking is 50.31 px (others 51.6). (V1) | Same header everywhere.     |
+| Artifacts     | On the artifacts page the cells of rows 3–6 are named "1"…"16" in an order unrelated to their labels ("a.no 23" is named "9"). Only the layer names; the labels are right. (V1)                                                                                                           | Follows the labels.         |
+| Home          | The intro text is split by hand across two boxes and the first box's last line is repeated at the start of the second ("…bridge builder’s hand."); a background-coloured rectangle (`365:30055`) covers the repeat. (V1)                                                                  | Joined (V2).                |
+| Home signs    | Caption "groth status" (`364:20412`'s caption, hogweed signs). (V1)                                                                                                                                                                                                                       | "Growth Status".            |
+| Map           | "map sidebar" (`59:5778`) shows patch P5's panel, but the map doesn't mark P5 (its sector instance has no overrides). (V1)                                                                                                                                                                | Keeps a selected look (V4). |
+| Map           | The tile info box reads "Ruropolis C21, Sector M34, Zone A"; the header reads "Ruropolis C21, Zone M34". Is M34 a sector or a zone? (V1)                                                                                                                                                  | As drawn, each.             |
 
 ---
 

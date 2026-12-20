@@ -3,9 +3,25 @@
 
 import { type FigmaFile, type FigmaNode, solidHex, visiblePaints, walk } from './types.ts'
 
+/**
+ * A colour read from a node, or a fixed value for a colour the design no longer has (its node is
+ * gone and nothing replaced it): `gone` says why, and the export warns on every run until the
+ * site stops using it.
+ */
+export type ColorToken =
+  { node: string; paint: 'fill' | 'stroke' } | { value: string; gone: string }
+
 export interface TokenConfig {
-  colors: Record<string, { node: string; paint: 'fill' | 'stroke' }>
+  colors: Record<string, ColorToken>
   text: Record<string, string>
+}
+
+/** A colour token's hex value, from its node or its fixed value. */
+export function colorOf(ref: ColorToken, index: Map<string, FigmaNode>): string | undefined {
+  if ('value' in ref) return ref.value
+  const node = index.get(ref.node)
+  if (!node) return undefined
+  return solidHex(visiblePaints(ref.paint === 'stroke' ? node.strokes : node.fills)[0])
 }
 
 const r = (v: number, digits = 2) => Number(v.toFixed(digits))
@@ -44,9 +60,11 @@ export function buildTokens(
   ]
   lines.push('  /* Colours */')
   for (const [name, ref] of Object.entries(config.colors)) {
-    const node = index.get(ref.node)!
-    const paint = visiblePaints(ref.paint === 'stroke' ? node.strokes : node.fills)[0]
-    const hex = solidHex(paint)
+    const hex = colorOf(ref, index)
+    if ('value' in ref) {
+      lines.push(`  --figma-color-${name}: ${hex}; /* not in Figma: ${ref.gone} */`)
+      continue
+    }
     if (!hex) throw new Error(`Colour token ${name}: node ${ref.node} has no solid ${ref.paint}`)
     lines.push(`  --figma-color-${name}: ${hex};`)
   }

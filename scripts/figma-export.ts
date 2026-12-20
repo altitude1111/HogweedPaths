@@ -6,6 +6,9 @@
 //   npm run figma:export -- --offline     regenerate from .figma-cache/ only (no API calls)
 //   npm run figma:export -- --reuse-file  use the cached file; only try the screenshots again
 //   npm run figma:export -- --no-screens  don't ask for page screenshots
+//   npm run figma:export -- --only pages  everything but the map: public/map/*, the patch
+//                                         geometry and the map's node JSON stay as committed
+//                                         (also with --offline: the import passes it through)
 //
 // API cost: 1 Tier 1 call (GET file, with vector geometry), plus 1 optional render call for the
 // page screenshots. Every SVG (map base layers, illustrations, strip signs) is drawn here from
@@ -22,7 +25,7 @@ import { dirname, join } from 'node:path'
 import { download, figmaGet, loadEnv, printCallSummary, RateLimitError } from './figma/api.ts'
 import { CACHE_FILE, revisionOf, screenshotPath } from './figma/cache.ts'
 import { drawSvg } from './figma/draw.ts'
-import { readLegend, signRoot, slug } from './figma/legend.ts'
+import { LegendError, readLegend, signRoot, slug } from './figma/legend.ts'
 import { designedTiles, designedTileStrip, hogweedMap, type SymbolKind } from './figma/hogweed.ts'
 import {
   assignIds,
@@ -36,11 +39,12 @@ import { formatStats } from './figma/soil.ts'
 import { optimizeSvg } from './figma/svg.ts'
 import {
   buildTokens,
+  colorOf,
   colorInventory,
   textStyleInventory,
   type TokenConfig,
 } from './figma/tokens.ts'
-import { countNodes, type FigmaFile, type FigmaNode, indexNodes, solidHex } from './figma/types.ts'
+import { countNodes, type FigmaFile, type FigmaNode, indexNodes } from './figma/types.ts'
 
 interface FrameRef {
   id: string
@@ -59,6 +63,8 @@ interface LegendRef {
 interface Config {
   page: string
   pages: FrameRef[]
+  /** Frames that aren't pages (symbol sets, components): node JSON and screenshot only. */
+  frames: FrameRef[]
   homeLegends: LegendRef[]
   map: { id: string }
   hogweedMap: { id: string }
@@ -81,10 +87,21 @@ const OUT = {
   tokens: 'src/styles/tokens.css',
 }
 
-const args = new Set(process.argv.slice(2))
+const argv = process.argv.slice(2)
+const args = new Set(argv)
 const offline = args.has('--offline')
 const reuseFile = args.has('--reuse-file')
 const noScreens = args.has('--no-screens') || offline
+const only = args.has('--only') ? argv[argv.indexOf('--only') + 1] : undefined
+if (only !== undefined && only !== 'pages') {
+  console.error(`--only takes "pages", not ${JSON.stringify(only)}`)
+  process.exit(1)
+}
+/** Leave the map alone: its base layers, patch geometry and node JSON stay as committed. */
+const pagesOnly = only === 'pages'
+
+/** The two committed node files that only the map export writes. */
+const MAP_NODE_FILES = ['the-whole-map.json', 'the-whole-map-hogweed.json']
 
 function writeFile(path: string, data: string | Buffer): void {
   mkdirSync(dirname(path), { recursive: true })
@@ -213,9 +230,16 @@ function prune(value: unknown, dedupe: Dedupe): unknown {
           $omitted: `identical to ${twin.id} "${twin.name}" (${countNodes(node)} nodes)`,
         }
     }
+    // A hidden layer is kept, but not what's inside it (the artifact cells each hide a whole
+    // 1920 px grid).
+    const hidden = node.visible === false && !!node.children?.length
     const out: Record<string, unknown> = {}
     for (const [k, v] of Object.entries(value)) {
       if (NOISE_KEYS.has(k)) continue
+      if (hidden && k === 'children') {
+        out.$omitted = `hidden, ${countNodes(node) - 1} nodes inside`
+        continue
+      }
       if (k === 'blendMode' && (v === 'PASS_THROUGH' || v === 'NORMAL')) continue
       if (Array.isArray(v) && v.length === 0) continue
       if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0) continue
@@ -238,7 +262,9 @@ async function screenshots(
   revision: string,
   frames: FrameRef[],
 ): Promise<Map<string, Buffer> | string> {
-  const file = (id: string) => screenshotPath(revision, id)
+  // The plugin saves frames without an opaque background as PNG; the render endpoint gives JPG.
+  const png = (id: string) => screenshotPath(revision, id, 'png')
+  const file = (id: string) => (existsSync(png(id)) ? png(id) : screenshotPath(revision, id))
   const need = frames.filter((f) => !existsSync(file(f.id)))
   if (need.length > 0) {
     if (noScreens) return 'not asked for (--no-screens or --offline)'
@@ -261,8 +287,10 @@ async function screenshots(
     }
   }
   const out = new Map<string, Buffer>()
-  for (const f of frames)
-    if (existsSync(file(f.id))) out.set(f.slug + '.jpg', readFileSync(file(f.id)))
+  for (const f of frames) {
+    const path = file(f.id)
+    if (existsSync(path)) out.set(f.slug + path.slice(path.lastIndexOf('.')), readFileSync(path))
+  }
   if (out.size < frames.length) return 'Figma did not render every frame'
   return out
 }
@@ -366,115 +394,21 @@ function summarize(
   return lines
 }
 
-// --- Main --------------------------------------------------------------------------------
+// --- The map (steps 4-6 of main) ------------------------------------------------------------
 
-async function main(): Promise<void> {
-  const config = readJson<Config>('scripts/figma-frames.json')!
-  const env = offline ? { token: '', fileKey: process.env.FIGMA_FILE_KEY ?? '' } : loadEnv()
-  const warnings: string[] = []
-
-  // 1. The whole file with vector geometry, one call.
-  let file: FigmaFile
-  if (offline || reuseFile) {
-    if (!existsSync(CACHE_FILE))
-      throw new Error(
-        '.figma-cache/file.json does not exist yet: import a plugin export (npm run figma:import -- <zip>) or run without --offline/--reuse-file first',
-      )
-    file = readJson<FigmaFile>(CACHE_FILE)!
-    console.log(`Using cached file version ${file.version} (${file.lastModified})`)
-  } else {
-    console.log('Fetching the Figma file...')
-    file = await figmaGet<FigmaFile>(env.token, `/v1/files/${env.fileKey}?geometry=paths`, 1)
-    writeFile(CACHE_FILE, JSON.stringify(file))
-  }
-  const revision = revisionOf(file)
-  const fileKey = env.fileKey || readJson<Manifest>(OUT.manifest)?.fileKey || ''
-  const index = indexNodes(file.document)
-
-  // 2. Check every configured id still exists. Illustrations are allowed to be gone: their
-  //    committed file is kept.
-  const listed = [
-    ...config.pages.map((p) => ({ id: p.id, what: `page ${p.slug}` })),
-    { id: config.map.id, what: 'map' },
-    { id: config.hogweedMap.id, what: 'hogweed map' },
-    ...Object.entries(config.tokens.colors).map(([k, v]) => ({
-      id: v.node,
-      what: `color token ${k}`,
-    })),
-    ...Object.entries(config.tokens.text).map(([k, v]) => ({ id: v, what: `text token ${k}` })),
-  ]
-  const missing = listed.filter((l) => !index.has(l.id))
-  if (missing.length) {
-    console.error('These node ids from scripts/figma-frames.json are no longer in the Figma file:')
-    for (const m of missing) console.error(`  ${m.id}  (${m.what})`)
-    console.error(
-      'Find the new ids (layer names are printed by the frame list below) and update the config.',
-    )
-    const page = index.get(config.page)
-    for (const c of page?.children ?? []) console.error(`  ${c.id}  ${c.type}  "${c.name}"`)
-    process.exitCode = 1
-    return
-  }
-  if ((file.document.children ?? []).every((p) => !p.children?.some((c) => c.fillGeometry))) {
-    throw new Error(
-      'The cached file has no vector geometry. Rerun without --offline/--reuse-file to fetch it again.',
-    )
-  }
-  const page = index.get(config.page)!
-  const known = new Set([
-    ...config.pages.map((p) => p.id),
-    config.map.id,
-    config.hogweedMap.id,
-    ...config.ignoredTopLevel,
-  ])
-  const unlistedTopLevel = (page.children ?? [])
-    .filter((c) => !known.has(c.id))
-    .map((c) => ({ id: c.id, name: c.name, type: c.type }))
-
-  // 3. Node JSON for each frame. Instances of a component that lives in the map are stubbed.
-  const mapNode = index.get(config.map.id)!
-  const hogweedNode = index.get(config.hogweedMap.id)!
-  const frames: { ref: FrameRef; node: FigmaNode }[] = [
-    ...config.pages.map((ref) => ({ ref, node: index.get(ref.id)! })),
-    { ref: { id: config.map.id, slug: 'the-whole-map' }, node: mapNode },
-    { ref: { id: config.hogweedMap.id, slug: 'the-whole-map-hogweed' }, node: hogweedNode },
-  ]
-  const dedupe: Dedupe = {
-    components: new Map(
-      (mapNode.children ?? []).filter((c) => c.type === 'COMPONENT').map((c) => [c.id, c]),
-    ),
-    tiles: new Map(),
-  }
-  // Humans tiles first, then the hogweed map's own tiles, then what its inner frames hold.
-  registerTiles(mapNode.children ?? [], dedupe)
-  registerTiles(hogweedNode.children ?? [], dedupe)
-  for (const c of hogweedNode.children ?? []) registerTiles(c.children ?? [], dedupe)
-  const nodeFiles = new Map<string, string>()
-  const manifestFrames: Manifest['frames'] = []
-  for (const { ref, node } of frames) {
-    const json = JSON.stringify(prune(node, dedupe), null, 1) + '\n'
-    nodeFiles.set(ref.slug + '.json', json)
-    const b = node.absoluteBoundingBox!
-    manifestFrames.push({
-      id: ref.id,
-      slug: ref.slug,
-      name: node.name,
-      width: Math.round(b.width),
-      height: Math.round(b.height),
-      nodes: countNodes(node),
-      hash: hash(json),
-    })
-  }
-
+/** Patches, place labels and both base layers. Skipped with --only pages. */
+function buildMap(
+  config: Config,
+  index: Map<string, FigmaNode>,
+  mapNode: FigmaNode,
+  hogweedNode: FigmaNode,
+  warnings: string[],
+) {
   // 4. Patches and place labels.
   const kindColors: Record<string, PatchKind> = {}
   for (const [token, ref] of Object.entries(config.tokens.colors)) {
     const m = /^patch-(white|beige|mint|lavender)$/.exec(token)
-    const node = index.get(ref.node)!
-    const paint = (ref.paint === 'stroke' ? node.strokes : node.fills)?.find(
-      (p) => p.visible !== false,
-    )
-    const hex = solidHex(paint)?.slice(0, 7)
+    const hex = colorOf(ref, index)?.slice(0, 7).toLowerCase()
     if (m && hex) kindColors[hex] = m[1] as PatchKind
   }
   const scan = scanMap(mapNode, kindColors)
@@ -547,13 +481,149 @@ async function main(): Promise<void> {
     drawSvg(hogweed.root, { text: 'error', skip: (n) => hogweedSkip.has(n.id) }).svg,
   )
 
+  return { scan, ids, patches, prevPatches, base, hogweed, hogweedSvg, designedReport, tuning }
+}
+
+// --- Main --------------------------------------------------------------------------------
+
+async function main(): Promise<void> {
+  const config = readJson<Config>('scripts/figma-frames.json')!
+  const env = offline ? { token: '', fileKey: process.env.FIGMA_FILE_KEY ?? '' } : loadEnv()
+  const warnings: string[] = []
+
+  // 1. The whole file with vector geometry, one call.
+  let file: FigmaFile
+  if (offline || reuseFile) {
+    if (!existsSync(CACHE_FILE))
+      throw new Error(
+        '.figma-cache/file.json does not exist yet: import a plugin export (npm run figma:import -- <zip>) or run without --offline/--reuse-file first',
+      )
+    file = readJson<FigmaFile>(CACHE_FILE)!
+    console.log(`Using cached file version ${file.version} (${file.lastModified})`)
+  } else {
+    console.log('Fetching the Figma file...')
+    file = await figmaGet<FigmaFile>(env.token, `/v1/files/${env.fileKey}?geometry=paths`, 1)
+    writeFile(CACHE_FILE, JSON.stringify(file))
+  }
+  const revision = revisionOf(file)
+  const fileKey = env.fileKey || readJson<Manifest>(OUT.manifest)?.fileKey || ''
+  const index = indexNodes(file.document)
+
+  // 2. Check every configured id still exists. Illustrations are allowed to be gone: their
+  //    committed file is kept.
+  //    With --only pages the map's ids aren't needed (the map moves in PLAN-v2 V5).
+  const listed = [
+    ...config.pages.map((p) => ({ id: p.id, what: `page ${p.slug}` })),
+    ...config.frames.map((f) => ({ id: f.id, what: `frame ${f.slug}` })),
+    ...(pagesOnly
+      ? []
+      : [
+          { id: config.map.id, what: 'map' },
+          { id: config.hogweedMap.id, what: 'hogweed map' },
+        ]),
+    ...Object.entries(config.tokens.colors).flatMap(([k, v]) =>
+      'node' in v ? [{ id: v.node, what: `color token ${k}` }] : [],
+    ),
+    ...Object.entries(config.tokens.text).map(([k, v]) => ({ id: v, what: `text token ${k}` })),
+  ]
+  const missing = listed.filter((l) => !index.has(l.id))
+  if (missing.length) {
+    console.error('These node ids from scripts/figma-frames.json are no longer in the Figma file:')
+    for (const m of missing) console.error(`  ${m.id}  (${m.what})`)
+    console.error(
+      'Find the new ids (layer names are printed by the frame list below) and update the config.',
+    )
+    const page = index.get(config.page)
+    for (const c of page?.children ?? []) console.error(`  ${c.id}  ${c.type}  "${c.name}"`)
+    process.exitCode = 1
+    return
+  }
+  if ((file.document.children ?? []).every((p) => !p.children?.some((c) => c.fillGeometry))) {
+    throw new Error(
+      'The cached file has no vector geometry. Rerun without --offline/--reuse-file to fetch it again.',
+    )
+  }
+  const page = index.get(config.page)!
+  const known = new Set([
+    ...config.pages.map((p) => p.id),
+    ...config.frames.map((f) => f.id),
+    config.map.id,
+    config.hogweedMap.id,
+    ...config.ignoredTopLevel,
+  ])
+  const unlistedTopLevel = (page.children ?? [])
+    .filter((c) => !known.has(c.id))
+    .map((c) => ({ id: c.id, name: c.name, type: c.type }))
+
+  // 3. Node JSON for each frame. Instances of a map sector component are stubbed: one that
+  //    lives in the map, or in a component set on the page (sector A since 2026-12-20).
+  const prevManifest = readJson<Manifest>(OUT.manifest)
+  const mapNode = index.get(config.map.id)
+  const hogweedNode = index.get(config.hogweedMap.id)
+  const frames: { ref: FrameRef; node: FigmaNode }[] = [
+    ...config.pages.map((ref) => ({ ref, node: index.get(ref.id)! })),
+    ...config.frames.map((ref) => ({ ref, node: index.get(ref.id)! })),
+  ]
+  if (!pagesOnly)
+    frames.push(
+      { ref: { id: config.map.id, slug: 'the-whole-map' }, node: mapNode! },
+      { ref: { id: config.hogweedMap.id, slug: 'the-whole-map-hogweed' }, node: hogweedNode! },
+    )
+  const componentSets = (page.children ?? []).filter((c) => c.type === 'COMPONENT_SET')
+  const dedupe: Dedupe = {
+    components: new Map(
+      [...(mapNode?.children ?? []), ...componentSets.flatMap((s) => s.children ?? [])]
+        .filter((c) => c.type === 'COMPONENT')
+        .map((c) => [c.id, c]),
+    ),
+    tiles: new Map(),
+  }
+  if (!pagesOnly) {
+    // Humans tiles first, then the hogweed map's own tiles, then what its inner frames hold.
+    registerTiles(mapNode!.children ?? [], dedupe)
+    registerTiles(hogweedNode!.children ?? [], dedupe)
+    for (const c of hogweedNode!.children ?? []) registerTiles(c.children ?? [], dedupe)
+  }
+  const nodeFiles = new Map<string, string>()
+  const manifestFrames: Manifest['frames'] = []
+  if (pagesOnly) {
+    // The map's node JSON and manifest entries stay as committed.
+    for (const name of MAP_NODE_FILES) {
+      const path = join(OUT.nodes, name)
+      if (existsSync(path)) nodeFiles.set(name, readFileSync(path, 'utf8'))
+    }
+    for (const f of prevManifest?.frames ?? [])
+      if (MAP_NODE_FILES.includes(f.slug + '.json')) manifestFrames.push(f)
+  }
+  for (const { ref, node } of frames) {
+    const json = JSON.stringify(prune(node, dedupe), null, 1) + '\n'
+    nodeFiles.set(ref.slug + '.json', json)
+    const b = node.absoluteBoundingBox!
+    manifestFrames.push({
+      id: ref.id,
+      slug: ref.slug,
+      name: node.name,
+      width: Math.round(b.width),
+      height: Math.round(b.height),
+      nodes: countNodes(node),
+      hash: hash(json),
+    })
+  }
+
+  // 4-6. The map: patches, labels, both base layers.
+  const map = pagesOnly ? undefined : buildMap(config, index, mapNode!, hogweedNode!, warnings)
+  const prevGeometry = readJson<{ patches: PatchGeometry[] }>(OUT.geometry)
+  const prevPatches = prevGeometry?.patches ?? []
+  const patches = map?.patches ?? prevPatches
+
   // 7. Illustrations and strip signs, drawn from the file. A node that no longer exists keeps
   //    its committed file, so the pages built from it keep working.
   const illustrationFiles = new Map<string, string>()
-  const assets: Record<string, string> = {
-    'map/base.svg': hash(base.svg),
-    'map/hogweed.svg': hash(hogweedSvg.svg),
-  }
+  const assets: Record<string, string> = map
+    ? { 'map/base.svg': hash(map.base.svg), 'map/hogweed.svg': hash(map.hogweedSvg.svg) }
+    : Object.fromEntries(
+        Object.entries(prevManifest?.assets ?? {}).filter(([name]) => name.startsWith('map/')),
+      )
   const keptIllustrations: string[] = []
   for (const a of config.illustrations) {
     const node = index.get(a.id)
@@ -573,55 +643,79 @@ async function main(): Promise<void> {
 
   // 7b. The home sign legends: every sign under its caption, read from the open panel of each
   //     home frame (scripts/figma/legend.ts). The signs go into the illustrations folder.
-  const legends = config.homeLegends.map((ref) => {
-    const legend = readLegend(index.get(ref.frame)!)
-    const used = new Set<string>()
-    const { panel } = legend
-    const sections = legend.sections.map((sec) => ({
-      heading: sec.heading,
-      top: sec.box.y - panel.y,
-      signs: sec.signs.map((sign) => {
-        let name = `sign-${ref.group}-${slug(sign.caption)}`
-        for (let i = 2; used.has(name); i++) name = `sign-${ref.group}-${slug(sign.caption)}-${i}`
-        used.add(name)
-        const svg = optimizeSvg(drawSvg(signRoot(sign), { text: 'svg' }).svg).svg
-        if (illustrationFiles.has(name + '.svg'))
-          throw new Error(`Sign ${name} clashes with an illustration`)
-        illustrationFiles.set(name + '.svg', svg)
-        assets['illustrations/' + name + '.svg'] = hash(svg)
-        return {
-          caption: sign.caption,
-          illustration: name,
-          x: sign.box.x,
-          y: sign.box.y - panel.y,
-          captionX: Math.round((sign.captionBox.x + sign.captionBox.width / 2) * 10) / 10,
-          captionTop: Math.round(sign.captionBox.y - panel.y),
-        }
-      }),
-    }))
-    return {
-      id: ref.group,
-      frame: ref.frame,
-      title: legend.title,
-      titleTop: Math.round(legend.titleBox.y - panel.y),
-      panelHeight: Math.round(panel.height),
-      closedHeight: Math.round(legend.closedHeight),
-      sections,
-    }
-  })
+  //     If a frame can't be read (its layout changed), home-signs.json and every committed sign
+  //     drawing stay as they are, with a warning, until legend.ts is fixed.
+  const signFiles = new Map<string, string>()
+  const readLegends = () =>
+    config.homeLegends.map((ref) => {
+      const legend = readLegend(index.get(ref.frame)!)
+      const used = new Set<string>()
+      const { panel } = legend
+      const sections = legend.sections.map((sec) => ({
+        heading: sec.heading,
+        top: sec.box.y - panel.y,
+        signs: sec.signs.map((sign) => {
+          let name = `sign-${ref.group}-${slug(sign.caption)}`
+          for (let i = 2; used.has(name); i++) name = `sign-${ref.group}-${slug(sign.caption)}-${i}`
+          used.add(name)
+          const svg = optimizeSvg(drawSvg(signRoot(sign), { text: 'svg' }).svg).svg
+          if (illustrationFiles.has(name + '.svg'))
+            throw new Error(`Sign ${name} clashes with an illustration`)
+          signFiles.set(name + '.svg', svg)
+          return {
+            caption: sign.caption,
+            illustration: name,
+            x: sign.box.x,
+            y: sign.box.y - panel.y,
+            captionX: Math.round((sign.captionBox.x + sign.captionBox.width / 2) * 10) / 10,
+            captionTop: Math.round(sign.captionBox.y - panel.y),
+          }
+        }),
+      }))
+      return {
+        id: ref.group,
+        frame: ref.frame,
+        title: legend.title,
+        titleTop: Math.round(legend.titleBox.y - panel.y),
+        panelHeight: Math.round(panel.height),
+        closedHeight: Math.round(legend.closedHeight),
+        sections,
+      }
+    })
+  let legends: ReturnType<typeof readLegends> | undefined
+  try {
+    legends = readLegends()
+  } catch (err) {
+    if (!(err instanceof LegendError)) throw err
+    warnings.push(
+      `home signs kept as committed (home-signs.json and the sign-* drawings): ${err.message}. Fix scripts/figma/legend.ts for the new layout (PLAN-v2 V2).`,
+    )
+    signFiles.clear()
+    for (const f of existsSync(OUT.illustrations) ? readdirSync(OUT.illustrations) : [])
+      if (f.startsWith('sign-')) signFiles.set(f, readFileSync(join(OUT.illustrations, f), 'utf8'))
+  }
+  for (const [name, svg] of signFiles) {
+    illustrationFiles.set(name, svg)
+    assets['illustrations/' + name] = hash(svg)
+  }
 
   // 8. Screenshots (optional).
-  const shotFrames = config.pages
-  const shots = await screenshots(env.token, fileKey, revision, shotFrames)
+  const shots = await screenshots(env.token, fileKey, revision, [...config.pages, ...config.frames])
 
   // 9. Tokens and inventories.
-  const pageNodes = config.pages.map((p) => index.get(p.id)!)
+  const pageNodes = [...config.pages, ...config.frames].map((p) => index.get(p.id)!)
   const tokens = buildTokens(config.tokens, index, file)
+  for (const [name, ref] of Object.entries(config.tokens.colors))
+    if ('value' in ref)
+      warnings.push(`colour token ${name} is a fixed value (${ref.value}): ${ref.gone}`)
   const textStyles = textStyleInventory(pageNodes)
-  const colors = colorInventory([...pageNodes, mapNode, hogweedNode])
+  const colors = colorInventory([
+    ...pageNodes,
+    ...(map ? [mapNode!, hogweedNode!] : [mapNode, hogweedNode].filter((n) => n !== undefined)),
+  ])
 
   // 10. Write everything.
-  const geometry = {
+  const geometry = map && {
     $comment:
       'Generated by scripts/figma-export.ts. Do not edit: hand-written patch content goes in patches.content.json.',
     source: {
@@ -630,8 +724,8 @@ async function main(): Promise<void> {
       lastModified: file.lastModified,
       mapNode: config.map.id,
     },
-    map: { width: scan.width, height: scan.height },
-    sectors: scan.tiles.map((t) => ({
+    map: { width: map.scan.width, height: map.scan.height },
+    sectors: map.scan.tiles.map((t) => ({
       sector: t.sector,
       zone: t.zone,
       x: Math.round(t.x),
@@ -641,7 +735,7 @@ async function main(): Promise<void> {
     })),
     patches,
     // Place labels on the map. patchId marks a label that names a patch ("p5").
-    labels: scan.labels.map(({ pinsPatch, ...l }) => ({
+    labels: map.scan.labels.map(({ pinsPatch, ...l }) => ({
       ...l,
       ...(pinsPatch ? { patchId: patches.find((p) => p.figmaId === pinsPatch)?.id } : {}),
     })),
@@ -656,28 +750,30 @@ async function main(): Promise<void> {
     patchCount: patches.length,
     unlistedTopLevel,
   }
-  const prevManifest = readJson<Manifest>(OUT.manifest)
   const summary = summarize(prevManifest, manifest, prevPatches, patches)
 
   writeFolder(OUT.nodes, nodeFiles)
   if (typeof shots !== 'string') writeFolder(OUT.screens, shots)
   writeFolder(OUT.illustrations, illustrationFiles)
-  writeFile(OUT.baseSvg, base.svg)
-  writeFile(
-    OUT.homeSigns,
-    JSON.stringify(
-      {
-        $comment:
-          'Generated by scripts/figma-export.ts (scripts/figma/legend.ts). Do not edit. Design pixels: x from the frame edge, y from the top of the open signs panel.',
-        source: { fileKey, version: file.version, lastModified: file.lastModified },
-        groups: legends,
-      },
-      null,
-      2,
-    ) + '\n',
-  )
-  writeFile(OUT.hogweedSvg, hogweedSvg.svg)
-  writeFile(OUT.geometry, JSON.stringify(geometry, null, 2) + '\n')
+  if (map) {
+    writeFile(OUT.baseSvg, map.base.svg)
+    writeFile(OUT.hogweedSvg, map.hogweedSvg.svg)
+    writeFile(OUT.geometry, JSON.stringify(geometry, null, 2) + '\n')
+  }
+  if (legends)
+    writeFile(
+      OUT.homeSigns,
+      JSON.stringify(
+        {
+          $comment:
+            'Generated by scripts/figma-export.ts (scripts/figma/legend.ts). Do not edit. Design pixels: x from the frame edge, y from the top of the open signs panel.',
+          source: { fileKey, version: file.version, lastModified: file.lastModified },
+          groups: legends,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
   writeFile(OUT.tokens, tokens)
   writeFile(OUT.textStyles, JSON.stringify(textStyles, null, 2) + '\n')
   writeFile(OUT.colors, JSON.stringify(colors, null, 2) + '\n')
@@ -686,43 +782,48 @@ async function main(): Promise<void> {
   // 11. Report.
   console.log('')
   for (const line of summary) console.log(line)
-  const counts = { active: 0, cleaned: 0 } as Record<string, number>
-  for (const p of patches) counts[p.status]++
-  const c = ids.counts
-  console.log(
-    `Map: ${scan.tiles.length} sectors, ${patches.length} patches (${counts.active} active, ${counts.cleaned} cleaned), ` +
-      `${scan.labels.length} place labels, base.svg ${(base.svg.length / 1024).toFixed(0)} KB, ${base.elements} elements`,
-  )
-  console.log(
-    `  Patch ids: ${c.node} kept by node id, ${c.position} kept by position, ${c.new} new` +
-      (c.name || c.label ? `, ${c.name} from layer names, ${c.label} from map labels` : ''),
-  )
-  for (const t of scan.skippedTiles) console.log(`  skipped tile ${t.name} (${t.id}): ${t.reason}`)
-  console.log(
-    `Hogweed map: hogweed.svg ${(hogweedSvg.svg.length / 1024).toFixed(0)} KB, ${hogweedSvg.elements} elements`,
-  )
-  for (const s of hogweed.sectors) {
-    if (s.source === 'designer') {
-      console.log(`  ${s.sector}: drawn by the designer`)
-    } else {
-      const k = s.census!.counts
-      const n = (kind: SymbolKind) => k[kind] ?? 0
-      console.log(
-        `  ${s.sector}: generated (${n('facility')} facilities -> obstruction squares, ` +
-          `${n('biomass or water')} biomass/water areas, ${n('agricultural area')} agricultural areas -> nutrient-rich, ` +
-          `${n('infertile patch')} infertile -> dried; removed ${n('cleaned patch')} cleaned patches, ` +
-          `${n('biodiversity recovery') + n('biodiversity loss')} biodiversity signs, ${n('observation spot')} observation spots, ` +
-          `${n('hogweed path')} paths, ${n('place label')} labels)`,
-      )
-    }
-    console.log(`    soil: ${formatStats(s.soil)}`)
-  }
-  for (const line of designedReport) console.log(`  designer tile ${line}`)
-  for (const s of tuning)
+  if (map) {
+    const counts = { active: 0, cleaned: 0 } as Record<string, number>
+    for (const p of patches) counts[p.status]++
+    const c = map.ids.counts
     console.log(
-      `  soil check, ${s.sector} generated from the humans tile (not used): ${formatStats(s.soil)}`,
+      `Map: ${map.scan.tiles.length} sectors, ${patches.length} patches (${counts.active} active, ${counts.cleaned} cleaned), ` +
+        `${map.scan.labels.length} place labels, base.svg ${(map.base.svg.length / 1024).toFixed(0)} KB, ${map.base.elements} elements`,
     )
-  for (const l of legends)
+    console.log(
+      `  Patch ids: ${c.node} kept by node id, ${c.position} kept by position, ${c.new} new` +
+        (c.name || c.label ? `, ${c.name} from layer names, ${c.label} from map labels` : ''),
+    )
+    for (const t of map.scan.skippedTiles)
+      console.log(`  skipped tile ${t.name} (${t.id}): ${t.reason}`)
+    console.log(
+      `Hogweed map: hogweed.svg ${(map.hogweedSvg.svg.length / 1024).toFixed(0)} KB, ${map.hogweedSvg.elements} elements`,
+    )
+    for (const s of map.hogweed.sectors) {
+      if (s.source === 'designer') {
+        console.log(`  ${s.sector}: drawn by the designer`)
+      } else {
+        const k = s.census!.counts
+        const n = (kind: SymbolKind) => k[kind] ?? 0
+        console.log(
+          `  ${s.sector}: generated (${n('facility')} facilities -> obstruction squares, ` +
+            `${n('biomass or water')} biomass/water areas, ${n('agricultural area')} agricultural areas -> nutrient-rich, ` +
+            `${n('infertile patch')} infertile -> dried; removed ${n('cleaned patch')} cleaned patches, ` +
+            `${n('biodiversity recovery') + n('biodiversity loss')} biodiversity signs, ${n('observation spot')} observation spots, ` +
+            `${n('hogweed path')} paths, ${n('place label')} labels)`,
+        )
+      }
+      console.log(`    soil: ${formatStats(s.soil)}`)
+    }
+    for (const line of map.designedReport) console.log(`  designer tile ${line}`)
+    for (const s of map.tuning)
+      console.log(
+        `  soil check, ${s.sector} generated from the humans tile (not used): ${formatStats(s.soil)}`,
+      )
+  } else {
+    console.log('Map: left as committed (--only pages)')
+  }
+  for (const l of legends ?? [])
     console.log(
       `Home signs, ${l.id} (frame ${l.frame}): ` +
         l.sections.map((sec) => `${sec.heading} ${sec.signs.length}`).join(', ') +

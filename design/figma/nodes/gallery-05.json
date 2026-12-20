@@ -1,0 +1,431 @@
+{
+ "id": "367:337744",
+ "name": "hogweed S",
+ "type": "FRAME",
+ "rotation": -1.57,
+ "children": [
+  {
+   "id": "367:337745",
+   "name": "Ellipse 7198",
+   "type": "ELLIPSE",
+   "rotation": 0,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6734.08,
+    "y": 12275.05,
+    "width": 19.16,
+    "height": 19.16
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337746",
+   "name": "Ellipse 7200",
+   "type": "ELLIPSE",
+   "rotation": 0,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6734.08,
+    "y": 12428.3,
+    "width": 19.16,
+    "height": 19.16
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337747",
+   "name": "Ellipse 7201",
+   "type": "ELLIPSE",
+   "rotation": 0,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6734.08,
+    "y": 12581.55,
+    "width": 19.16,
+    "height": 19.16
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337748",
+   "name": "Ellipse 7199",
+   "type": "ELLIPSE",
+   "rotation": 0,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6734.08,
+    "y": 12734.8,
+    "width": 19.16,
+    "height": 19.16
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337749",
+   "name": "Ellipse 7202",
+   "type": "ELLIPSE",
+   "rotation": -1.57,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6963.95,
+    "y": 12504.92,
+    "width": 19.16,
+    "height": 19.16
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337750",
+   "name": "Ellipse 7203",
+   "type": "ELLIPSE",
+   "rotation": -1.57,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6810.7,
+    "y": 12504.92,
+    "width": 19.16,
+    "height": 19.16
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "382:45357",
+   "name": "Ellipse 7204",
+   "type": "VECTOR",
+   "rotation": -1.57,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6657.45,
+    "y": 12504.92,
+    "width": 19.16,
+    "height": 19.16
+   }
+  },
+  {
+   "id": "367:337752",
+   "name": "Ellipse 7205",
+   "type": "ELLIPSE",
+   "rotation": -1.57,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6504.2,
+    "y": 12504.92,
+    "width": 19.16,
+    "height": 19.16
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337753",
+   "name": "Ellipse 7206",
+   "type": "ELLIPSE",
+   "rotation": -2.36,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6900.59,
+    "y": 12663.5,
+    "width": 27.09,
+    "height": 27.09
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337754",
+   "name": "Ellipse 7209",
+   "type": "ELLIPSE",
+   "rotation": -2.36,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6575.5,
+    "y": 12338.41,
+    "width": 27.09,
+    "height": 27.09
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337755",
+   "name": "Ellipse 7210",
+   "type": "ELLIPSE",
+   "rotation": -0.79,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6900.59,
+    "y": 12338.41,
+    "width": 27.09,
+    "height": 27.09
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  },
+  {
+   "id": "367:337756",
+   "name": "Ellipse 7213",
+   "type": "ELLIPSE",
+   "rotation": -0.79,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 1,
+   "strokeAlign": "INSIDE",
+   "styles": {
+    "fill": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -6575.5,
+    "y": 12663.5,
+    "width": 27.09,
+    "height": 27.09
+   },
+   "arcData": {
+    "startingAngle": 0,
+    "endingAngle": 6.28,
+    "innerRadius": 0
+   }
+  }
+ ],
+ "clipsContent": true,
+ "strokes": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1,
+    "a": 1
+   }
+  }
+ ],
+ "cornerRadius": 306.67,
+ "cornerSmoothing": 0,
+ "strokeWeight": 2,
+ "strokeAlign": "CENTER",
+ "backgroundColor": {
+  "r": 0,
+  "g": 0,
+  "b": 0,
+  "a": 0
+ },
+ "styles": {
+  "strokes": "336:79903",
+  "stroke": "336:79903"
+ },
+ "absoluteBoundingBox": {
+  "x": -7031,
+  "y": 12208,
+  "width": 613,
+  "height": 613
+ }
+}

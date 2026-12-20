@@ -3,6 +3,7 @@
 //
 //   npm run figma:import -- <zip>                 unpack into .figma-cache/, run the export --offline
 //   npm run figma:import -- <zip> --no-export     unpack only
+//   npm run figma:import -- <zip> --only pages    the same, but the export leaves the map alone
 //   npm run figma:import -- <zip> --raw           rebuild every node from the plugin's properties,
 //                                                 ignoring JSON_REST_V1 (to check the fallback)
 //   npm run figma:import -- <zip> --compare <file.json>
@@ -37,7 +38,7 @@ import { readZip } from './figma/zip.ts'
 
 function usage(): never {
   console.error(
-    'Usage: npm run figma:import -- <zip from the Figma plugin> [--no-export] [--raw] [--compare <file.json>]',
+    'Usage: npm run figma:import -- <zip from the Figma plugin> [--no-export] [--only pages] [--raw] [--compare <file.json>]',
   )
   process.exit(1)
 }
@@ -65,9 +66,13 @@ function main(): void {
   const flags = new Set<string>()
   const paths: string[] = []
   let compareWith: string | undefined
+  let only: string | undefined
   const args = process.argv.slice(2)
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--compare') {
+    if (args[i] === '--only') {
+      only = args[++i]
+      if (!only) usage()
+    } else if (args[i] === '--compare') {
       compareWith = args[++i]
       if (!compareWith) usage()
     } else if (args[i].startsWith('--')) flags.add(args[i])
@@ -145,9 +150,13 @@ function main(): void {
   if (flags.has('--no-export')) return
   console.log('')
   console.log('Running the export offline...')
-  const run = spawnSync(process.execPath, ['scripts/figma-export.ts', '--offline'], {
-    stdio: 'inherit',
-  })
+  const run = spawnSync(
+    process.execPath,
+    ['scripts/figma-export.ts', '--offline', ...(only ? ['--only', only] : [])],
+    {
+      stdio: 'inherit',
+    },
+  )
   process.exitCode = run.status ?? 1
 }
 

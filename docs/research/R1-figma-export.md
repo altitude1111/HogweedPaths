@@ -13,11 +13,14 @@ npm run figma:export                  # fetch the file, generate everything (1 T
 npm run figma:export -- --no-screens  # same, without asking for page screenshots (exactly 1 call)
 npm run figma:export -- --offline     # regenerate from .figma-cache/ only, no API calls
 npm run figma:export -- --reuse-file  # use the cached file; only try the screenshots again
+npm run figma:export -- --only pages  # everything but the map (with --offline too; the import passes it on)
 ```
 
 `figma:export` without `--offline` needs `FIGMA_TOKEN` and `FIGMA_FILE_KEY` in `.env.local`; the import needs neither. Node 22.18+ (runs the TypeScript directly). Afterwards, read the change summary it prints, look at `git diff --stat`, and commit.
 
-Node ids come from **`scripts/figma-frames.json`** (the only hand-edited file). If a frame is replaced in Figma, the export stops, lists the missing ids and every top-level node on Page 1, and writes nothing. Two exceptions: an illustration whose node is gone keeps its committed file (one warning line lists them), and screenshots that can't be rendered keep the committed ones. New top-level nodes that are not listed are reported so they can be added to `pages` or `ignoredTopLevel`.
+Node ids come from **`scripts/figma-frames.json`** (the only hand-edited file). If a frame is replaced in Figma, the export stops, lists the missing ids and every top-level node on the page, and writes nothing. Exceptions, each printed as a warning on every run: an illustration whose node is gone keeps its committed file; screenshots that can't be rendered keep the committed ones; a home frame whose sign legend can't be read keeps `home-signs.json` and every `sign-*` drawing as committed; and a colour token can be a fixed value with the reason it has no node (`{ "value", "gone" }`).
+
+`--only pages` (since PLAN-v2 V1, 2026-12-20) skips the map: `public/map/*`, `patches.geometry.json` and the map's two node files stay as committed, and the map's ids aren't checked. Needed until V5, because the hogweed map frame is gone. `frames` in the config lists frames that aren't pages (symbol sets, the sector A component set): they get node JSON and a screenshot. New top-level nodes that are not listed are reported so they can be added to `pages` or `ignoredTopLevel`.
 
 ## Plugin export (since VP, 2026-12-20)
 
@@ -166,18 +169,18 @@ The export prints, per sector, whether it was drawn or generated, a census of th
 
 ## Outputs (all generated, never edit by hand)
 
-| File                                           | What                                                                                                                    |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `public/map/base.svg`                          | Humans view base layer, without patches, info boxes and labels. 97 KB, 854 elements, 5761×1920 viewBox.                 |
-| `public/map/hogweed.svg`                       | Hogweed view base layer, with soil in every sector. 183 KB, 1087 elements.                                              |
-| `src/data/patches.geometry.json`               | Map size, sectors, patches (id, figmaId, centre, diameter, size, status, kind, zone, sector), place labels with boxes.  |
-| `src/assets/svg/illustrations/*.svg`           | 67 illustrations: 3 home motifs, the cell 6 artifact net, Mother's Tales loop, 8 strip signs, 54 home signs (`sign-*`). |
-| `src/data/home-signs.json`                     | The two home sign legends: title, panel height, section headings, each sign's caption and place (Phase 8).              |
-| `src/styles/tokens.css`                        | `--figma-color-*` and `--figma-text-<role>-*` read from specific nodes (see `tokens` in the config).                    |
-| `design/figma/nodes/*.json`                    | Pruned node JSON per frame (6.1 MB). Instances of map components and copies of whole-map tiles keep only what differs.  |
-| `design/figma/screens/*.jpg`                   | Page screenshots, when the render endpoint allows (the committed ones are from 2026-12-12).                             |
-| `design/figma/text-styles.json`, `colors.json` | Every text style and colour in use, with counts and sample node ids.                                                    |
-| `design/figma/manifest.json`                   | File revision, frame hashes, asset hashes, patch count: the baseline for the next change summary.                       |
+| File                                           | What                                                                                                                                                   |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `public/map/base.svg`                          | Humans view base layer, without patches, info boxes and labels. 97 KB, 854 elements, 5761×1920 viewBox.                                                |
+| `public/map/hogweed.svg`                       | Hogweed view base layer, with soil in every sector. 183 KB, 1087 elements.                                                                             |
+| `src/data/patches.geometry.json`               | Map size, sectors, patches (id, figmaId, centre, diameter, size, status, kind, zone, sector), place labels with boxes.                                 |
+| `src/assets/svg/illustrations/*.svg`           | 87 illustrations: 12 strip signs, 8 artifact symbols, 8 gallery symbols, 54 home signs (`sign-*`) and 5 v1 drawings whose nodes are gone (kept).       |
+| `src/data/home-signs.json`                     | The two home sign legends: title, panel height, section headings, each sign's caption and place (Phase 8).                                             |
+| `src/styles/tokens.css`                        | `--figma-color-*` and `--figma-text-<role>-*` read from specific nodes (see `tokens` in the config).                                                   |
+| `design/figma/nodes/*.json`                    | Pruned node JSON per frame (7.6 MB). Instances of map components and copies of whole-map tiles keep only what differs; hidden layers keep no children. |
+| `design/figma/screens/*`                       | A 1× screenshot of every page and frame in the config (22 MB): JPG, or PNG for frames without a background. From the plugin export of 2026-12-20.      |
+| `design/figma/text-styles.json`, `colors.json` | Every text style and colour in use, with counts and sample node ids.                                                                                   |
+| `design/figma/manifest.json`                   | File revision, frame hashes, asset hashes, patch count: the baseline for the next change summary.                                                      |
 
 Raw Figma data lives in `.figma-cache/` (gitignored, about 30 MB): `file.json` (from the API or the plugin import), `file-rest-*.json` (earlier REST files, kept as references), `renders/` (screenshots), `images/` (image fills from the plugin) and `plugin-test/` (test runs).
 

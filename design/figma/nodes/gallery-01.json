@@ -1,0 +1,179 @@
+{
+ "id": "377:45321",
+ "name": "hogweed M",
+ "type": "FRAME",
+ "children": [
+  {
+   "id": "377:45322",
+   "name": "Vector 821",
+   "type": "VECTOR",
+   "rotation": 0,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -9481.08,
+    "y": 12514.5,
+    "width": 609.17,
+    "height": 0
+   }
+  },
+  {
+   "id": "377:45323",
+   "name": "Vector 824",
+   "type": "VECTOR",
+   "rotation": 1.09,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -9446.6,
+    "y": 12514.5,
+    "width": 270.1,
+    "height": 139.84
+   }
+  },
+  {
+   "id": "377:45324",
+   "name": "Vector 826",
+   "type": "VECTOR",
+   "rotation": -1.09,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -9176.5,
+    "y": 12514.5,
+    "width": 270.1,
+    "height": 139.84
+   }
+  },
+  {
+   "id": "377:45325",
+   "name": "Vector 825",
+   "type": "VECTOR",
+   "rotation": 2.05,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -9446.6,
+    "y": 12374.66,
+    "width": 270.1,
+    "height": 139.84
+   }
+  },
+  {
+   "id": "377:45326",
+   "name": "Vector 827",
+   "type": "VECTOR",
+   "rotation": -2.05,
+   "strokes": [
+    {
+     "type": "SOLID",
+     "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+     }
+    }
+   ],
+   "strokeWeight": 2,
+   "strokeAlign": "CENTER",
+   "styles": {
+    "stroke": "336:79903"
+   },
+   "absoluteBoundingBox": {
+    "x": -9176.5,
+    "y": 12372.74,
+    "width": 270.1,
+    "height": 141.76
+   }
+  }
+ ],
+ "clipsContent": false,
+ "strokes": [
+  {
+   "type": "SOLID",
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1,
+    "a": 1
+   }
+  }
+ ],
+ "cornerRadius": 1915.63,
+ "cornerSmoothing": 0,
+ "strokeWeight": 2,
+ "strokeAlign": "INSIDE",
+ "backgroundColor": {
+  "r": 0,
+  "g": 0,
+  "b": 0,
+  "a": 0
+ },
+ "styles": {
+  "strokes": "336:79903",
+  "stroke": "336:79903"
+ },
+ "absoluteBoundingBox": {
+  "x": -9483,
+  "y": 12208,
+  "width": 613,
+  "height": 613
+ }
+}
