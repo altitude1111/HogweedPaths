@@ -1,6 +1,6 @@
 # Hogweed Paths v2: redesign plan
 
-Status: planned 2026-12-20. **V1 half done** (2026-12-20, branch `v2-foundation`, not pushed yet): shared UI, accordion, routes and the 1280 width are built and checked; the Figma re-sync waits for the REST rate limit (until about **2026-12-22 00:25**), and the font waits for **your decision on its licence** (open question 1). **Next: V1 part 2** (V1, "Left for part 2"), then the PR into `v2`.
+Status: planned 2026-12-20. **V1 half done** (2026-12-20, branch `v2-foundation`, not pushed yet): shared UI, accordion, routes and the 1280 width are built and checked. The Figma re-sync was blocked by rate limits, so a new session **VP** (a Figma plugin that exports the file without the API) comes first. The licensed font is bought; one question about its licence is open (open question 1). **Next: VP**, then V1 part 2, then the PR into `v2`.
 Branch: `v2` (from `main` at `f58d494`). Figma: `Hodweed Paths`, file key `gIJqQXiwLHUeCPnY0vCZRn`, Page 1.
 
 The first version of the site (Phases 0–8) is described in `PLAN.md`. That file stays as the record of v1. Its section 13 (Figma quirks) and section 14 (hogweed view rules) still apply unless this plan says otherwise. Each session reads this file first and, before it ends, ticks what it finished and updates the status line.
@@ -14,6 +14,7 @@ The designer reworked every page in Figma. v2 brings the site up to the new fram
 | Area           | Work                                                                                                                                                                        | Session                          |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | Everywhere     | New font in place of the Roboto Serif stand-in; check its licence before it goes into the public repo.                                                                      | V1                               |
+| Tooling        | Export the Figma file through a plugin run in the Figma app, so syncing no longer waits on API rate limits (added 2026-12-20, after V1 hit them).                           | VP                               |
 | Everywhere     | "Main menu" button on every page, opening a menu overlay.                                                                                                                   | V1                               |
 | Everywhere     | New footer on every page.                                                                                                                                                   | V1                               |
 | Everywhere     | "Page in development" is plain text, no longer drawn as a button.                                                                                                           | V1                               |
@@ -43,10 +44,13 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
 **V1, 2026-12-20:** the REST `GET file` answered 429 (`Retry-After` 95,487 s, Starter plan), and the Figma MCP's Starter limit (20 read calls a month) ran out after one more read. So section 2 is not re-checked yet. What that one read (the zone status frame `376:40300`) showed:
 
 - **The display font is still Constrictor** (Frere-Jones Type, by Frederick Shallcrass): "Constrictor Var TRIAL", X-Wide Light, for titles, the band and "page in development"; the footer title uses "Constrictor TRIAL" X-Wide Light. There is no other new family. The local trial file says: "Licensed solely for evaluation purposes, only with valid trial license from Frere-Jones Type." Body text is still Inter Display.
+  - **Bought 2026-12-20:** `fonts/Constrictor-XWideLight.woff2` (36 KB) and `.woff`, "Constrictor X-Wide Light" version 1.001, one static style (not the variable font Figma uses; the design only needs X-Wide Light). The files point to frerejones.com/licensing for the EULA. `fonts/` is gitignored, so nothing is committed yet.
 - **Header component:** title box y 0–155 (129.49 px); strip labels at y 172, now **16 px bold, uppercase, 8 % tracking**; values at y 211 in 18 px medium; columns at x 40, 641, 1281; the counter now has its label "Time since the last visit:" above it like the others. Texts: "New added memory (SD21)" (was "The memory from Solar Day 21:"); the zone says **C21** now (PLAN.md section 13, first row, is fixed).
 - **Main menu band:** a stadium in a 2 px green grid cell, 1918 × 400 at y 361, "main menu" 60 px.
 - **Footer** (185 px): "hogweed paths" 129 px spread across the width, then 12 px medium uppercase text at x 40, 216 and right-aligned to 1880, 30 px above the bottom.
 - **In development:** "page in development" 60 px at y 945, centred between the band (ends y 761) and the footer (starts y 1201).
+
+**Why the limits hurt now and less in v1.** v1 hit them too: on 2026-12-14 the render endpoint answered 429 with `Retry-After` ≈ 81 h, and Phase 8 was built from the cache while waiting (`PLAN.md`, status line; `docs/research/R1-figma-export.md`). The export was then rebuilt around them: one `GET file` per run, every SVG drawn locally, everything else `--offline`. That was enough because v1 rarely needed a fresh copy. v2 does: the cache is from 2026-12-13 and every page changed. On paper the token's seat (Full, Starter plan) allows 10 Tier 1 calls a minute; in practice Figma answered with a 26 h wait after one or two calls on 2026-12-20, which the documentation doesn't explain. Plan on roughly one `GET file` a day at best, hence session VP.
 
 ### Frames on Page 1
 
@@ -99,17 +103,17 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
 
 ## 3. Decisions
 
-| Topic                     | Decision                                                                                                                                                                                                                                                                                                             | Source          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Branches                  | Long-lived integration branch **`v2`** from `main`. Each session works on its own branch, in its own worktree when sessions run side by side, and opens a PR **into `v2`**. When V6 is done, `v2` merges into `main` once, which deploys. Until then the live site stays as it is, **the add-a-patch bug included**. | You, 2026-12-20 |
-| Narrowest width           | **1280 px** must look right: a 1920 screen at 150 % Windows scaling. Also check 1366, 1536 and 1920. Below 1280 the layout may scale or scroll.                                                                                                                                                                      | You             |
-| Hogweed view              | Patches have no hover and no click. Switching to the hogweed view closes the side panel and leaves add-patch mode. Switching back doesn't reopen them. "Add a patch" is visibly disabled.                                                                                                                            | You             |
-| Landing gallery           | The circles **drift slowly and continuously from left to right**. Circles at the page edges are clipped until they have moved out completely, and new ones enter on the left. The extra symbols join the loop.                                                                                                       | You             |
-| Generated vs hand-written | As in v1: generated files are never edited by hand; text lives in `src/content/`; on a merge conflict in a generated file, rerun the export instead of merging by hand.                                                                                                                                              | v1              |
-| Figma calls               | Only V1, V5 and V6 call the Figma REST API. V1 commits screenshots of every frame, so V2–V4 compare against those and run the export `--offline` from a copied cache. Figma MCP calls are few: the Starter plan limit is low.                                                                                        | Plan            |
-| Figma limits (V1)         | The MCP allows 20 read calls a month on Starter and is used up for December. Don't plan on it: screenshots come from the REST render endpoint (one call), and everything else from the cached file.                                                                                                                  | V1, 2026-12-20  |
-| Menu overlay              | A modal `<dialog>` (`src/components/MainMenu.tsx`): the browser traps focus and closes it on Esc; a click outside and a followed link close it too; focus returns to the band. It lists every page but the current one (`src/content/menu.ts`). **Its look is provisional** until the frame can be read.             | V1              |
-| Atlas sections            | Ids `mothers-tales`, `leaves-stems-and-flowers`, `book-of-cycles`, opened by the URL hash (`/#/atlas#book-of-cycles`). Mother's Tales is open when there is no hash. The v1 section pages, the six chapters and `/atlas/book-of-circles` redirect there (`atlasRedirects` in `src/content/pages.ts`).                | V1              |
+| Topic                     | Decision                                                                                                                                                                                                                                                                                                                             | Source               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| Branches                  | Long-lived integration branch **`v2`** from `main`. Each session works on its own branch, in its own worktree when sessions run side by side, and opens a PR **into `v2`**. When V6 is done, `v2` merges into `main` once, which deploys. Until then the live site stays as it is, **the add-a-patch bug included**.                 | You, 2026-12-20      |
+| Narrowest width           | **1280 px** must look right: a 1920 screen at 150 % Windows scaling. Also check 1366, 1536 and 1920. Below 1280 the layout may scale or scroll.                                                                                                                                                                                      | You                  |
+| Hogweed view              | Patches have no hover and no click. Switching to the hogweed view closes the side panel and leaves add-patch mode. Switching back doesn't reopen them. "Add a patch" is visibly disabled.                                                                                                                                            | You                  |
+| Landing gallery           | The circles **drift slowly and continuously from left to right**. Circles at the page edges are clipped until they have moved out completely, and new ones enter on the left. The extra symbols join the loop.                                                                                                                       | You                  |
+| Generated vs hand-written | As in v1: generated files are never edited by hand; text lives in `src/content/`; on a merge conflict in a generated file, rerun the export instead of merging by hand.                                                                                                                                                              | v1                   |
+| Figma calls               | **From VP on, the Figma data comes from the plugin** (section 5, VP): you run it in the Figma app, the export reads its output offline. The REST API is only a fallback and a one-time cross-check. V1 part 2 commits screenshots of every frame, so V2–V4 compare against those and run the export `--offline` from a copied cache. | Plan; VP, 2026-12-20 |
+| Figma limits (V1)         | The MCP allows 20 read calls a month on Starter and is used up for December. Don't plan on it. A downloaded `.fig` copy is no way round the limits either: it is an undocumented binary format, and turning it into the API's JSON (component instances, vector blobs, field names) would be a fragile project of its own.           | V1, 2026-12-20       |
+| Menu overlay              | A modal `<dialog>` (`src/components/MainMenu.tsx`): the browser traps focus and closes it on Esc; a click outside and a followed link close it too; focus returns to the band. It lists every page but the current one (`src/content/menu.ts`). **Its look is provisional** until the frame can be read.                             | V1                   |
+| Atlas sections            | Ids `mothers-tales`, `leaves-stems-and-flowers`, `book-of-cycles`, opened by the URL hash (`/#/atlas#book-of-cycles`). Mother's Tales is open when there is no hash. The v1 section pages, the six chapters and `/atlas/book-of-circles` redirect there (`atlasRedirects` in `src/content/pages.ts`).                                | V1                   |
 
 ---
 
@@ -117,12 +121,11 @@ Read on 2026-12-20 through the Figma MCP (page metadata: names, ids and sizes on
 
 Each has a default that the session uses unless you say otherwise.
 
-1. **Font licence. ⚠ Needs your answer (V1 is waiting on it).** The design font is still Constrictor (trial files, "solely for evaluation"), so it can't go into the public repo or onto the live site as it is. Options:
-   - **(a) Buy a Constrictor web licence** from Frere-Jones Type (frerejones.com/licensing; the site refuses automated reading, so price and terms must be checked in a browser). Then the licensed WOFF2 goes in `public/fonts/` and one block of `--font-display*` variables in `src/styles/theme.css` changes. Check whether the licence allows the file in a **public** repo; if not, the repo could go private (GitHub Pages on a private repo needs a paid plan) or the file could be added at deploy time from a secret.
-   - **(b) Keep the stand-in** (Roboto Serif Italic, open licence) for the prototype, as v1 did. Costs nothing; looks close but not the same.
-   - **(c) Another free font** closer to Constrictor's very wide, light, slanted serif. Phase 1 of v1 compared five (`PLAN.md`, Phase 1) and Roboto Serif was the closest.
+1. **Font licence. ⚠ Needs your answer before V1 part 2.** You bought the Constrictor web licence (2026-12-20; files in `fonts/`, section 2). Open: **does the Frere-Jones EULA allow the font file in a public GitHub repository?** Many foundry web licences forbid that even though the live site serves the file to browsers. The EULA came with the purchase (frerejones.com/licensing refuses automated reading).
+   - **If yes:** the WOFF2 goes into `public/fonts/` and is committed.
+   - **If no, or until you answer (default):** the file is never committed. `public/fonts/Constrictor-*` is gitignored; locally `npm run fonts` copies it there from `fonts/`; the deploy workflow writes it from a GitHub Actions secret holding the WOFF2 as base64 (48,224 bytes, under the 48 KB secret limit). CI builds without it (the stand-in font shows).
 
-   Until you choose, the site keeps (b).
+   Either way the stand-in (Roboto Serif) stays in the font stack as the fallback, and one block of `--font-display*` variables in `src/styles/theme.css` switches.
 
 2. **Atlas on load.** Default: Mother's Tales open, as drawn; one section open at a time, as on the landing.
 3. **Old atlas URLs** (`/atlas/mothers-tales` and its six sub-pages, `/atlas/leaves-stems-and-flowers`, `/atlas/book-of-circles`). Default: redirect to `/atlas` with that section open.
@@ -139,19 +142,20 @@ Each has a default that the session uses unless you say otherwise.
 ### Step 0. You, before V1
 
 - ✅ **New Figma personal access token** in `.env.local` as `FIGMA_TOKEN` (2026-12-20; checked: `GET /v1/me` and `GET file?depth=1` answer 200; the file was last modified 2026-12-20T20:46:52Z, after the section 2 read). `.env.local` is gitignored, so **each new worktree needs a copy** of it (and of `.figma-cache/`). Only the local export reads the token; no GitHub workflow needs it.
-- ⬜ If you already know the new font's name and where its files and licence are, put that in the V1 prompt. Otherwise V1 reads the name from Figma.
+- ✅ The font: Constrictor web licence bought, files in `fonts/` (2026-12-20).
+- ⬜ Answer open question 1 (EULA and public repo).
 - Optional: send the designer section 7.
 
 ### V1. Foundation (alone, first)
 
 Branch `v2-foundation`. Everything else builds on it, so nothing runs alongside it. **Touches** `scripts/`, `design/`, `src/styles/`, `src/components/`, `src/content/pages.ts`, `src/routes.tsx`, `public/fonts/`.
 
-1. ⬜ **Figma re-sync.** Blocked on 2026-12-20 by the rate limits (section 2); part 2.
-   - One `GET file` with `geometry=paths`. Check section 2 against it and correct this plan.
+1. ⬜ **Figma re-sync.** Blocked on 2026-12-20 by the rate limits (section 2); part 2, from the plugin export (VP).
+   - Read the file (plugin export; REST `GET file` only as the fallback). Check section 2 against it and correct this plan.
    - Update `scripts/figma-frames.json`: the new page ids, `homeLegends` (`364:16492` hogweed, `364:12562` humans), the 8 artifact symbols, the 8 extra gallery symbols, the 4 new hogweed strip signs, and tokens re-pointed where their nodes are gone (report changed values, don't hide them).
    - Add an export switch (e.g. `--only pages` / `--only map`) so V1 refreshes pages, tokens and illustrations and leaves `public/map/*` and `patches.geometry.json` alone. The map moves in V5.
-   - Save screenshots of every frame in section 2 to `design/figma/screens/` (render endpoint, or the MCP if renders are rate-limited), so later sessions needn't call Figma.
-2. ◐ **Font.** Found and licence read (section 2, open question 1): stopped for your decision; part 2 switches it if you choose (a).
+   - Save screenshots of every frame in section 2 to `design/figma/screens/` (from the plugin export), so later sessions needn't open Figma.
+2. ◐ **Font.** Found, licence read, licensed files bought (section 2). Part 2 switches to it as open question 1 says, and checks the characters the titles use (’ : digits) in the licensed file.
    - Find which font each text role uses (headings, body, the signs area's heading and content).
    - Read the licence and record what it allows: self-hosting, putting the file in a **public** repo, web embedding.
    - If allowed: WOFF2 into the repo and the `--font-display*` variables switched (and body, if it changed).
@@ -180,14 +184,36 @@ Branch `v2-foundation`. Everything else builds on it, so nothing runs alongside 
 - 1280: the body's minimum width was already 1280 and `--u` scales from it; nothing in the code assumed 1366. The header strip's counter column now takes its label's width, so the columns never overlap.
 - **Checked** in Firefox (scripted, BiDi) at 1920 × 1080 and 1280 × 720: the overlay opens from the band, takes focus, lists the 6 other pages, closes on Esc, a click outside and a followed link, and gives focus back to the band; the four old atlas URLs open the right section; the landing has no band and has the footer. Zone status at 1920 matches the MCP render of `376:40300` (title, strip columns, band at y 361, "page in development" at y 980, footer). Lint, format, 106 tests and the build pass.
 
-**Left for part 2** (after the REST limit clears, about 2026-12-22 00:25; the branch is not pushed until then):
+**Left for part 2** (after VP is merged into `v2-foundation`):
 
-- Step 1 in full, with one `GET file` and one render call. Then re-check the header, band, footer and in-development numbers above against the file, and give the overlay its real look (`376:40391`; see the comment in `MainMenu.module.css`).
-- Step 2: the font, as you decide (open question 1).
+- Step 1 in full, from the plugin export. Then re-check the header, band, footer and in-development numbers above against the file, and give the overlay its real look (`376:40391`; see the comment in `MainMenu.module.css`).
+- Step 2: the font, as open question 1 says.
 - Step 7 for every frame.
 - Push `v2` and `v2-foundation`, open the PR into `v2`.
 
 - **Done when:** every page shows the new header, menu band, overlay and footer in the new font; the in-development pages match their frames at 1920 and 1280; lint, format, tests and build pass; PR merged into `v2`.
+
+### VP. Figma export plugin (after V1 part 1, before V1 part 2)
+
+Branch `v2-figma-plugin` from `v2-foundation`, stacked as v1 stacked Phases 6–8: this plan and V1 part 1 so far live only there. Its PR goes into `v2-foundation`; V1 part 2 continues there after it, and V1's PR into `v2` carries both. **Touches** a new `figma-plugin/` folder, `scripts/figma-export.ts`, `scripts/figma/`, `package.json` (one script), `README.md` ("Updating from Figma"), `docs/research/R1-figma-export.md`.
+
+**Why:** Figma's API limits stop the export for a day or more after one or two calls (section 2). A plugin runs inside the Figma desktop app, on your computer, with no rate limit on any plan. A development plugin needs no publishing and no payment: it is loaded from a file in the repo.
+
+1. **Check first** what the plugin API gives, in a small test run on one frame:
+   - `node.exportAsync({ format: 'JSON_REST_V1' })` should return the node in the REST API's JSON shape, which the export already reads. Check that it exists and what it leaves out compared with `GET file` (likely the vector paths, `fillGeometry` / `strokeGeometry`, which the SVG writer needs).
+   - What's missing is added from the plugin API's own node properties (`fillGeometry`, `strokeGeometry` and others), converted to the REST shape. If `JSON_REST_V1` doesn't exist or is unusable, the plugin builds the REST shape itself, limited to the fields the export reads.
+2. **The plugin** (`figma-plugin/`: `manifest.json`, code, a small UI; no network access):
+   - Exports Page 1 as one REST-shaped file JSON, the same shape as `.figma-cache/file.json` (`document`, `name`, `lastModified` = the export time, since a plugin can't read the file's own).
+   - Exports a PNG of every frame listed in `scripts/figma-frames.json`, at 1×, for `design/figma/screens/`.
+   - Exports the original image fills by hash (`figma.getImageByHash`): the atlas photos V3 needs.
+   - Saves everything as one download from the plugin window (one file, or an archive if one file is unwieldy).
+3. **The import:** `npm run figma:import -- <download>` unpacks it into `.figma-cache/` and runs the export `--offline` on it. The export, the generated files and the change summary work as before.
+4. **The cross-check, once:** when the REST limit allows one `GET file`, export the same, unchanged state with the plugin too. The generated files from both must match, or every difference is explained and fixed. Until then, compare the node structure with the 2026-12-13 cache where the design hasn't changed.
+5. **Docs:** README ("Updating from Figma": the plugin first, REST as the fallback) and R1.
+
+**You, during VP:** in the Figma **desktop app**, Plugins → Development → Import plugin from manifest…, choose `figma-plugin/manifest.json` (once). Then run it on the file and give the session the downloaded file. The plugin only reads the file; it changes nothing.
+
+- **Done when:** one click in Figma and `npm run figma:import` reproduce the export with no API call; the cross-check has passed, or is scheduled with the reason it couldn't run yet; tests cover the conversion; PR merged into `v2-foundation`.
 
 ### V2. Landing and artifacts
 
@@ -209,7 +235,7 @@ Branch `v2-atlas`, after V1. **Runs alongside V2 and V4.** **Touches** `src/page
 2. **Mother's Tales content:**
    - The text [1]–[10] goes into `src/content/atlas.ts`, joined back into whole paragraphs and laid out in CSS columns (as on the landing), not as Figma's hand-split boxes.
    - The taxonomy box and the signs.
-   - The 3 photos: get the originals (`GET /v1/files/:key/images`, or from the designer). Check the Pexels licence on the photo's page and record it. Commit optimised copies.
+   - The 3 photos: get the originals (from the plugin export, VP; or from the designer). Check the Pexels licence on the photo's page and record it. Commit optimised copies.
 3. **Clean-up:** the old Mother's Tales content goes (the page and its six sub-pages went in V1; their URLs keep working through V1's redirects).
 
 - **Done when:** the atlas matches its frame at 1920 and 1280 with each section open; old URLs land on the right section; PR merged into `v2`.
@@ -233,7 +259,7 @@ Branch `v2-map-ui`, after V1. **Runs alongside V2 and V3.** **Touches** `src/map
 
 Branch `v2-map-data`, **after V4 is merged** (both touch the map code). **Touches** `scripts/`, `public/map/`, `src/data/patches.geometry.json`, `src/map/` (sizes, zoom, sectors).
 
-1. **Fetch** the file again and check the map ids in section 2.
+1. **Export** the file again (plugin, VP) and check the map ids in section 2.
 2. **Export:**
    - Tiles are now component instances: the SVG writer must draw a tile from its main component.
    - The map is 5760×2880 with 9 sectors (open question 7); skip the duplicate `right up`.
@@ -252,7 +278,7 @@ Branch `v2-map-data`, **after V4 is merged** (both touch the map code). **Touche
 
 Branch `v2-qa`, last, after V2–V5 are merged.
 
-1. **Final Figma pass:** fetch the file again, compare every frame with the site, fix what the site has wrong, and add the rest to section 7.
+1. **Final Figma pass:** export the file again (plugin, VP), compare every frame with the site, fix what the site has wrong, and add the rest to section 7.
 2. **Overlap check.** At each combination, look for overlapping or clipped text and controls: page titles, the header info strip, menu overlay, accordion titles, the map info box against the zoom buttons, the side panel against the strip, the footer.
 
    | Check           | Values                                              |
@@ -277,20 +303,20 @@ Branch `v2-qa`, last, after V2–V5 are merged.
 ## 6. Order of work
 
 ```
-Step 0     Step 1         Step 2 (side by side)                     Step 3
-──────     ──────         ─────────────────────                     ──────
- You  ──►  V1 foundation ─┬─► V2 landing + artifacts ───────────┐
- token     (alone)        ├─► V3 atlas ─────────────────────────┼──► V6 checks
-                          └─► V4 map UI ──► V5 map data + review ┘    + release
+Step 0     Step 1 (one at a time)                    Step 2 (side by side)                   Step 3
+──────     ──────────────────────                    ─────────────────────                   ──────
+ You  ──►  V1 part 1 ──► VP plugin ──► V1 part 2 ─┬─► V2 landing + artifacts ───────────┐
+ token     (done)        (you run it   (alone)    ├─► V3 atlas ─────────────────────────┼──► V6 checks
+                         in Figma)                └─► V4 map UI ──► V5 map data + review ┘    + release
 ```
 
-- **Critical path:** V1 → V4 → V5 (including your soil review) → V6. V2 and V3 are shorter and finish while the map is in progress.
+- **Critical path:** V1 part 1 → VP → V1 part 2 → V4 → V5 (including your soil review) → V6. V2 and V3 are shorter and finish while the map is in progress.
 - **Side by side:**
   - One worktree per session, e.g. `C:\Work\Hogweed-v2-landing`, `-atlas`, `-map`.
   - Copy `.figma-cache/` into each worktree and run the export `--offline`.
   - The three lanes touch different folders (listed per session).
   - Shared files: `package.json`, `src/routes.tsx`, `src/content/pages.ts`, and generated files under `design/figma/` and `src/data/`. Keep changes to them small. Whoever merges into `v2` second rebases and reruns the export instead of merging generated files by hand.
-- **One session at a time instead:** V1 → V4 → V2 → V3 → V5 → V6. This order fixes the bug early and leaves the soil review (V5) until the rest is done.
+- **One session at a time instead:** V1 part 1 → VP → V1 part 2 → V4 → V2 → V3 → V5 → V6. This order fixes the bug early and leaves the soil review (V5) until the rest is done.
 
 ---
 
@@ -313,11 +339,12 @@ Found 2026-12-20 (V1 and V6 add to this list). The older ones are in `PLAN.md` s
 
 ## 8. Risks
 
-| Risk                                                                                 | Mitigation                                                                                                                |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| The font's licence doesn't allow it in a public repo                                 | Checked first in V1; the stand-in stays until you decide (open question 1).                                               |
-| Figma rate limits (several multi-day 429s in v1)                                     | Three sessions call the REST API, one `GET file` each; V1 commits screenshots; the export works from the cache.           |
-| The design keeps changing while v2 is built                                          | V6 does a final Figma pass; ids live in `figma-frames.json`; text in `src/content/`.                                      |
-| The 3 × 3 map needs more invented soil, and the export must draw component instances | V5 runs after the UI work and ends with your review, as Phase 7 did.                                                      |
-| Long-lived `v2` drifts from `main`                                                   | Nothing else merges into `main` while v2 is open. If a hotfix is needed after all, merge `main` into `v2` straight after. |
-| Three sessions side by side conflict                                                 | Separate folders per lane, small edits to shared files, generated files regenerated, not merged.                          |
+| Risk                                                                                         | Mitigation                                                                                                                                           |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The font's licence doesn't allow it in a public repo                                         | Licence bought; until you confirm the EULA allows a public repo, the file is never committed and the deploy adds it from a secret (open question 1). |
+| Figma rate limits (several multi-day 429s in v1, a 26 h one and the MCP's monthly cap in V1) | The plugin export (VP) needs no API. The REST path stays as a fallback: one `GET file` per run, the export works from the cache.                     |
+| The plugin's JSON differs from the API's in ways the export notices                          | VP checks first on one frame, converts what's missing, and cross-checks against one REST export of the same state.                                   |
+| The design keeps changing while v2 is built                                                  | V6 does a final Figma pass; ids live in `figma-frames.json`; text in `src/content/`.                                                                 |
+| The 3 × 3 map needs more invented soil, and the export must draw component instances         | V5 runs after the UI work and ends with your review, as Phase 7 did.                                                                                 |
+| Long-lived `v2` drifts from `main`                                                           | Nothing else merges into `main` while v2 is open. If a hotfix is needed after all, merge `main` into `v2` straight after.                            |
+| Three sessions side by side conflict                                                         | Separate folders per lane, small edits to shared files, generated files regenerated, not merged.                                                     |
