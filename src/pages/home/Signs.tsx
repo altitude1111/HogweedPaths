@@ -5,7 +5,7 @@ import { defaultSignGroup, type SignGroup, signGroups } from '../../content/home
 import s from './Signs.module.css'
 
 /**
- * "Hogweed signs" / "Humans signs": two full-width tiles in one accordion. Opening one stretches
+ * "Humans signs" / "Hogweed signs": two full-width tiles in one accordion. Opening one stretches
  * its stadium down into a panel with that group's legend (the two Figma home frames show each one
  * open). One group is open at a time; the open one closes again when its title is clicked.
  */
@@ -17,6 +17,7 @@ export function Signs() {
       open={open}
       onOpenChange={setOpen}
       closedHeight={signGroups[0].closedHeight}
+      titleSize="section"
       items={signGroups.map((group) => ({
         id: `signs-${group.id}`,
         title: group.title,

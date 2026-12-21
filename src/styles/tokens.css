@@ -8,7 +8,6 @@
   --figma-color-line: #ffffff;
   --figma-color-map-grid: #dae0e5;
   --figma-color-accent: #47b274;
-  --figma-color-accent-dark: #3d9964; /* not in Figma: no node uses it since 2026-12-20; the home lead text (365:30084) is accent green now. Still used by the home lead (V2). */
   --figma-color-patch-white: #ffffff;
   --figma-color-patch-yellow: #ffffcc;
   --figma-color-patch-antimonea: #fbe5ff;

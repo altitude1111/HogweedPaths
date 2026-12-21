@@ -118,6 +118,26 @@ describe('readLegend', () => {
     expect(netSign.nodes.map((p) => p.node.type)).toEqual(['GROUP'])
   })
 
+  it('opens a tile drawn as a frame, but keeps a sign frame with labels inside as one drawing', () => {
+    const growth = {
+      ...n('FRAME', 160, 3809, 320, 320),
+      children: [ring(160, 3809), text('< 300', 12, 200, 3960, 40, 15)],
+    }
+    const tile = {
+      ...n('FRAME', 1, 3153, 1918, 2000),
+      children: [
+        text('Hogweed Patch', 24, 849, 3627, 222, 29),
+        growth,
+        text('Growth Status', 16, 244, 4169, 151),
+      ],
+    }
+    const legend = readLegend(home([tile]))
+    expect(legend.sections.map((s) => s.heading)).toEqual(['Hogweed Patch'])
+    const [sign] = legend.sections[0].signs
+    expect(sign.caption).toBe('Growth Status')
+    expect(sign.nodes.map((p) => p.node.type)).toEqual(['FRAME'])
+  })
+
   it('finds an open panel drawn without its rectangle', () => {
     const legend = readLegend(home(basicPanel(), { openRect: false }))
     expect(legend.panel).toEqual({ x: 1, y: 3153, width: 1918, height: 2000 })

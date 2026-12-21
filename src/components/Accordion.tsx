@@ -22,6 +22,8 @@ interface Props {
   onOpenChange: (id: string | null) => void
   /** Height of a closed item, in design pixels. The title stays centred in this area when open. */
   closedHeight?: number
+  /** Title size: `tile` (60 px in Figma, as the nav tiles) or `section` (80 px, the landing's signs). */
+  titleSize?: 'tile' | 'section'
 }
 
 /**
@@ -29,9 +31,15 @@ interface Props {
  * stadium down over its content. The open one closes again when its title is clicked.
  * Used by the landing's sign legends and the atlas sections.
  */
-export function Accordion({ items, open, onOpenChange, closedHeight = 476 }: Props) {
+export function Accordion({
+  items,
+  open,
+  onOpenChange,
+  closedHeight = 476,
+  titleSize = 'tile',
+}: Props) {
   return (
-    <TileGrid as="div">
+    <TileGrid as="div" className={titleSize === 'section' ? s.sectionTitles : undefined}>
       {items.map((item) => (
         <Item
           key={item.id}

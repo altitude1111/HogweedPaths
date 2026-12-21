@@ -9,8 +9,10 @@
 // - Text in the panel is classified by font size: section headings (≥ 24 px) and captions.
 // - Every other visible node in the panel is (part of) a sign drawing. It belongs to the nearest
 //   caption below its centre, in the same column. A sign may be drawn as several loose nodes.
-// - A group that contains text is a layout group: its children are read one by one. A group
-//   without text is one drawing (the nets).
+// - A group that contains text is a layout group: its children are read one by one. So is a
+//   frame wider than a sign that contains text (since 2026-12-20 each signs tile is a frame).
+//   Anything else is one drawing: a group without text (the nets), a 320 px sign frame, even
+//   one with small labels inside (Growth Status).
 // A drawing with no caption, or a caption with no drawing, stops the export with the node id,
 // so a design change never drops a sign silently.
 
@@ -22,6 +24,8 @@ const TITLE_MIN_SIZE = 50
 const PAGE_TITLE_MIN_SIZE = 100
 const HEADING_MIN_SIZE = 24
 const PANEL_MIN_WIDTH = 1900
+/** Frames up to this wide are drawings (signs are 320 px), wider ones layout (tiles). */
+const SIGN_MAX_WIDTH = 640
 /** How far a drawing's centre may sit from its caption: half a 640 px column across, … */
 const MAX_DX = 320
 /** … and up to this far above the caption's top (a 400 px net centre sits 240 above). */
@@ -99,13 +103,16 @@ function text(n: FigmaNode): string {
   return (n.characters ?? '').replace(/\s+/g, ' ').trim()
 }
 
-/** The frame's visible leaves for layout: layout groups opened up, transforms composed. */
+/** The frame's visible leaves for layout: layout groups and frames opened up, transforms composed. */
 function items(frame: FigmaNode): PlacedNode[] {
   const out: PlacedNode[] = []
   const visit = (n: FigmaNode, parent: Matrix) => {
     if (!visible(n)) return
     const transform = multiply(parent, (n.relativeTransform as Matrix | undefined) ?? IDENTITY)
-    if (n.type === 'GROUP' && hasText(n)) {
+    const layout =
+      n.type === 'GROUP' ||
+      (n.type === 'FRAME' && (n.absoluteBoundingBox?.width ?? 0) > SIGN_MAX_WIDTH)
+    if (layout && hasText(n)) {
       for (const c of n.children ?? []) visit(c, transform)
     } else {
       out.push({ node: n, transform })

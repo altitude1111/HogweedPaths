@@ -9,8 +9,8 @@ interface Props extends Pick<HTMLAttributes<HTMLElement>, 'role' | 'aria-label' 
   rowHeight?: number
   /** Label size: `large` (60 px in Figma, nav tiles) or `small` (40 px, content tiles). */
   labelSize?: 'large' | 'small'
-  /** `nav` for navigation tiles, `div` for anything else. */
-  as?: 'nav' | 'div'
+  /** `nav` for navigation tiles, `ul` for a list of `li` cells, `div` for anything else. */
+  as?: 'nav' | 'ul' | 'div'
 }
 
 /** Grid of tiles separated by thin green lines. */
