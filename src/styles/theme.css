@@ -37,12 +37,13 @@
   --font-body-variation: 'opsz' 32;
 
   /*
-   * Fluid unit: 1 design pixel of the 1920 px wide Figma frames.
+   * Fluid unit: 1 design pixel of the 1920 px wide Figma frames, at any page width from the
+   * 1280 px minimum (global.css) up, with no cap: every page keeps the frames' proportions.
    * Large type and page geometry scale with it; body text stays at fixed sizes.
    * 100cqw is the width of #root (a size container, global.css). Unlike 100vw it leaves out
    * the scrollbar, so rows of fixed-size pieces (the home circles) fit the page exactly.
    */
-  --u: calc(min(100cqw, 1920px) / 1920);
+  --u: calc(100cqw / 1920);
 
   /* Type scale */
   --text-title: calc(130 * var(--u)); /* page title, spread across the full width */
