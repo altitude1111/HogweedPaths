@@ -1,7 +1,11 @@
+/*
+ * Design size × --u, which stops growing at 1920 px. A drawing that must span the page at any
+ * width sets --scale instead (e.g. calc(100cqw / 1920)).
+ */
 .illustration {
   display: block;
-  width: calc(var(--w) * var(--u));
-  height: calc(var(--h) * var(--u));
+  width: calc(var(--w) * var(--scale, var(--u)));
+  height: calc(var(--h) * var(--scale, var(--u)));
 }
 
 .illustration > svg {

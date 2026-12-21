@@ -3,18 +3,21 @@
 /*
  * The band of hogweed drawings fills the frame from the header (where other pages have the menu
  * band, y 361) to the menu band, which the atlas has at y 1064. The drawing starts at y 366 and
- * x −233 and is 2387 wide, so it runs off both edges of the page.
+ * x −233 and is 2387 wide, so it runs off both edges of the page. It scales with the page width
+ * beyond 1920 too (where --u stops), so it always spans the page.
  */
 .band {
+  --scale: calc(100cqw / 1920);
+
   position: relative;
-  height: calc(703 * var(--u));
+  height: calc(703 * var(--scale));
   overflow: hidden;
 }
 
 .bandDrawing {
   position: absolute;
-  top: calc(5 * var(--u));
-  left: calc(-233 * var(--u));
+  top: calc(5 * var(--scale));
+  left: calc(-233 * var(--scale));
 }
 
 /*

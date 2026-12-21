@@ -6,6 +6,9 @@
  * Text columns line up with the header columns: three of 603 px with 16 px between them, from
  * x 40, 659 and 1277. Large text scales with the page; the small text keeps its size, so its
  * columns run longer on narrower screens.
+ *
+ * The drawings span the page at any width: they scale with it beyond 1920 too (--scale), where
+ * --u, and with it the text, stops growing.
  */
 .tales {
   padding-top: calc(39 * var(--u));
@@ -111,6 +114,8 @@
 
 /* Three photo cells of 548 px on the green grid, each a rounded tile with a symbol in its middle. */
 .photos {
+  --scale: calc(100cqw / 1920); /* the symbols grow with their cells */
+
   margin-top: calc(31 * var(--u));
 }
 
@@ -141,7 +146,10 @@
   max-width: calc(1226 * var(--u));
 }
 
+/* Between the page gutters. */
 .circles {
+  --scale: calc((100cqw - 2 * var(--page-gutter)) / 1840);
+
   margin: calc(34 * var(--u)) 0 0 var(--page-gutter);
 }
 
@@ -152,6 +160,8 @@
 }
 
 .umbels {
+  --scale: calc(100cqw / 1920);
+
   margin-top: calc(12 * var(--u));
 }
 
@@ -162,5 +172,7 @@
 }
 
 .leaves {
+  --scale: calc(100cqw / 1920);
+
   margin-top: calc(1 * var(--u));
 }
