@@ -8,7 +8,8 @@
 }
 
 /* The stadium outline, its straight edges under the grid lines (as in NavTile). */
-.item::before {
+.item::before,
+.tile::before {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--line-grid));
@@ -18,7 +19,8 @@
   pointer-events: none;
 }
 
-.item:not(.open):has(.toggle:hover)::before {
+.item:not(.open):has(.toggle:hover)::before,
+.tileItem:not(.open) .tile:has(.toggle:hover)::before {
   background-color: var(--color-tile-hover);
 }
 
@@ -78,4 +80,16 @@
 .panelFlow {
   position: relative;
   padding-top: calc(var(--closed-height) * var(--u));
+}
+
+/*
+ * The `below` layout: each title is a closed-height tile in a grid of its own; the open item's
+ * content follows outside it. Two titles in a row share one 2 px line, as two grids do.
+ */
+.tile {
+  height: calc(var(--closed-height) * var(--u));
+}
+
+.tileItem:not(.open) + .tileItem {
+  margin-top: calc(-2 * var(--line-grid));
 }
