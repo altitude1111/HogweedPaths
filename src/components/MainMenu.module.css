@@ -1,0 +1,54 @@
+/*
+ * The menu, from the Figma frame "open menu" (376:40329, panel 376:40391): the 400 px band reads
+ * "close", and six stadiums of 121.67 px follow it, edge to edge, all in one green 2 px frame
+ * (1918 × 1130 at y 361) laid over the page below. No green line between the band and the links.
+ */
+
+/*
+ * The page's content starts on the band's 2 px bottom line (y 761 in every frame), so a grid or
+ * the map's action bar below it shares that line instead of drawing a second one under it, as
+ * `.grid + .grid` does for two grids side by side.
+ */
+.menu {
+  position: relative;
+  margin-bottom: calc(-2 * var(--line-grid));
+}
+
+.panel {
+  position: absolute;
+  z-index: 10; /* over the map's controls (z-index 1–2) */
+  /*
+   * Over the band's 2 px bottom line, so the first stadium's top edge takes its place: the band
+   * and the links read as one frame, as in the design.
+   */
+  top: calc(100% - 2 * var(--line-grid));
+  right: 0;
+  left: 0;
+  padding: var(--line-grid) var(--line-grid) 0;
+  background: var(--color-bg);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* The green frame's sides and bottom, above the stadium outlines as in the band. */
+.panel::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: calc(2 * var(--line-grid)) solid var(--color-grid);
+  border-top: 0;
+  pointer-events: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0 0 var(--line-grid);
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+}

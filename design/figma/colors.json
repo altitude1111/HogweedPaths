@@ -2,139 +2,161 @@
   {
     "color": "#ffffff",
     "use": "stroke",
-    "count": 8438,
+    "count": 5316,
     "samples": [
-      "281:58589 FRAME \"hogweed M\"",
-      "214:28434 RECTANGLE \"Rectangle 149485460\"",
-      "214:28435 RECTANGLE \"Rectangle 149485462\""
+      "364:14401 RECTANGLE \"Rectangle 149485460\"",
+      "364:14405 RECTANGLE \"Rectangle 149485459\"",
+      "364:14408 RECTANGLE \"Rectangle 149485457\""
     ]
   },
   {
-    "color": "#c2c7cc",
+    "color": "#bfcdd4",
     "use": "fill",
-    "count": 4683,
+    "count": 1769,
     "samples": [
-      "214:28275 FRAME \"home\"",
-      "214:28298 RECTANGLE \"Rectangle 149485801\"",
-      "214:28514 FRAME \"nature\""
+      "364:20208 FRAME \"nature\"",
+      "I294:73106;294:72619 FRAME \"water\"",
+      "I294:73106;294:72620 VECTOR \"Vector 689\""
+    ]
+  },
+  {
+    "color": "#ffffff",
+    "use": "fill",
+    "count": 1521,
+    "samples": [
+      "364:26520 ELLIPSE \"Ellipse 7198\"",
+      "364:26521 ELLIPSE \"Ellipse 7200\"",
+      "364:26522 ELLIPSE \"Ellipse 7201\""
     ]
   },
   {
     "color": "#dae0e5",
     "use": "stroke",
-    "count": 3109,
+    "count": 1259,
     "samples": [
-      "275:58316 VECTOR \"Subtract\"",
+      "364:20329 VECTOR \"Subtract\"",
       "I294:73106;294:72469 VECTOR \"Vector 650\"",
       "I294:73106;294:72470 VECTOR \"Vector 701\""
     ]
   },
   {
-    "color": "#ffffff",
+    "color": "#dae0e5",
     "use": "fill",
-    "count": 1763,
+    "count": 1213,
     "samples": [
-      "281:58590 ELLIPSE \"Ellipse 7214\"",
-      "214:28459 ELLIPSE \"Ellipse 7006\"",
-      "214:28474 ELLIPSE \"Ellipse 7006\""
+      "364:20329 VECTOR \"Subtract\"",
+      "I338:93573;338:92174 ELLIPSE \"Ellipse 7383\"",
+      "I338:93573;338:92175 ELLIPSE \"Ellipse 7384\""
     ]
   },
   {
-    "color": "#dae0e5",
+    "color": "#c2c7cc",
     "use": "fill",
-    "count": 863,
+    "count": 905,
     "samples": [
-      "275:58316 VECTOR \"Subtract\"",
-      "229:34618 ELLIPSE \"Ellipse 7006\"",
-      "229:34632 ELLIPSE \"Ellipse 7006\""
+      "364:12562 FRAME \"home\"",
+      "364:26544 FRAME \"nature\"",
+      "364:26545 VECTOR \"Vector 689\""
+    ]
+  },
+  {
+    "color": "#bfd4cd",
+    "use": "fill",
+    "count": 690,
+    "samples": [
+      "I294:73106;294:72865 FRAME \"nature\"",
+      "I294:73106;294:72866 VECTOR \"Vector 689\"",
+      "I294:73106;294:72867 VECTOR \"Vector 731\""
     ]
   },
   {
     "color": "#ffffff",
     "use": "fill (text)",
-    "count": 382,
+    "count": 549,
     "samples": [
-      "214:28276 TEXT \"We used to count the taller stems on our way to the Study Centre. My sister started at the corner of SPC 3. I started where the path turned. We never got the same number. See the memory →\"",
-      "214:28277 TEXT \"hogweed paths\"",
-      "214:28279 TEXT \"hogweed signs\""
+      "I364:26369;364:18344 TEXT \"Selected zone:\"",
+      "I364:26369;364:18345 TEXT \"Zone growth:\"",
+      "I364:26369;364:18346 TEXT \"↑ 567 m² correspond to the expected seasonal range\""
+    ]
+  },
+  {
+    "color": "#fbe5ff",
+    "use": "stroke",
+    "count": 180,
+    "samples": [
+      "I294:73106;294:73002 FRAME \"Frame 2087333060\"",
+      "I294:73106;294:73003 VECTOR \"Vector\"",
+      "I294:73106;294:73004 VECTOR \"Vector 865\""
     ]
   },
   {
     "color": "#47b274",
     "use": "stroke",
-    "count": 303,
+    "count": 145,
     "samples": [
-      "214:28440 RECTANGLE \"Rectangle 149485461\"",
-      "214:28441 RECTANGLE \"Rectangle 149485465\"",
-      "214:28442 RECTANGLE \"Rectangle 149485455\""
+      "364:14402 RECTANGLE \"Rectangle 149485461\"",
+      "364:16245 RECTANGLE \"Rectangle 149485465\"",
+      "364:16246 RECTANGLE \"Rectangle 149485466\""
+    ]
+  },
+  {
+    "color": "#b2ffd3",
+    "use": "fill",
+    "count": 111,
+    "samples": [
+      "I338:93573;338:92334 ELLIPSE \"Ellipse 7350\"",
+      "I338:93573;338:92342 ELLIPSE \"Ellipse 7351\"",
+      "I338:93573;338:92345 ELLIPSE \"Ellipse 7352\""
     ]
   },
   {
     "color": "#ffffff",
     "use": "stroke (text)",
-    "count": 83,
+    "count": 86,
     "samples": [
-      "214:28279 TEXT \"hogweed signs\"",
-      "214:28446 TEXT \"artifacts\"",
-      "214:28447 TEXT \"map of paths\""
-    ]
-  },
-  {
-    "color": "#b2ffb2",
-    "use": "fill",
-    "count": 79,
-    "samples": [
-      "275:58314 VECTOR \"Subtract\"",
-      "294:75743 ELLIPSE \"Ellipse 7350\"",
-      "294:75744 ELLIPSE \"Ellipse 7351\""
-    ]
-  },
-  {
-    "color": "#47b274",
-    "use": "fill",
-    "count": 60,
-    "samples": [
-      "132:33694 ELLIPSE \"Ellipse 161\"",
-      "132:33695 ELLIPSE \"Ellipse 164\"",
-      "132:33696 ELLIPSE \"Ellipse 163\""
+      "364:14403 TEXT \"hogweed atlas\"",
+      "364:14406 TEXT \"artifacts\"",
+      "364:14409 TEXT \"map of paths\""
     ]
   },
   {
     "color": "#47b274",
     "use": "fill (text)",
+    "count": 32,
+    "samples": [
+      "I364:26369;364:18347 TEXT \"887:56\"",
+      "I364:26369;364:18663 TEXT \"Ruropolis C21, Zone M34 Open the path map →\"",
+      "365:29975 TEXT \"[1]Every cycle brings back the memory of a hogweed patch we cleaned. When we revisit a place where it was growing, we record a message with our memory in it. A memory of how it was part of this existence. We remember the soil the plant chose, how insects pollinated its flowers, where its seeds settled. Finally, we record how we felt about that patch. [2]Our feelings and perceptions have always been connected: it is part of us, and we are part of it. We are bound together on this land. We stay together here, both of us messy and broken — not broken beyond repair, just broken in a way that still lets us carry on. We are witnesses to hogweed’s life cycle, and hogweed is a witness to ours.\""
+    ]
+  },
+  {
+    "color": "#ffffcc",
+    "use": "fill",
+    "count": 27,
+    "samples": [
+      "I294:73106;294:72605 ELLIPSE \"Ellipse 7006\"",
+      "I294:73106;338:81736 ELLIPSE \"Ellipse 7006\"",
+      "I366:30287;294:72605 ELLIPSE \"Ellipse 7006\""
+    ]
+  },
+  {
+    "color": "#ffffcc",
+    "use": "stroke",
     "count": 26,
     "samples": [
-      "214:28291 TEXT \"887:56\"",
-      "214:28952 TEXT \"Ruropolis C21, Zone M34 Open the path map →\"",
-      "214:28984 TEXT \"887:56\""
+      "I294:73106;294:72604 FRAME \"hogweed S\"",
+      "I294:73106;338:81735 FRAME \"hogweed M\"",
+      "I366:30287;294:72604 FRAME \"hogweed S\""
     ]
   },
   {
-    "color": "#ffffff33",
+    "color": "#cccccc",
     "use": "fill",
-    "count": 17,
+    "count": 10,
     "samples": [
-      "294:59246 FRAME \"nature\"",
-      "294:75770 FRAME \"Frame 2087333078\"",
-      "294:75769 FRAME \"Frame 2087333077\""
-    ]
-  },
-  {
-    "color": "#000000",
-    "use": "fill",
-    "count": 4,
-    "samples": [
-      "214:29667 FRAME \"focus\"",
-      "96:6965 FRAME \"the whole map\"",
-      "294:63390 FRAME \"the whole map hogweed\""
-    ]
-  },
-  {
-    "color": "#3d9964",
-    "use": "fill (text)",
-    "count": 1,
-    "samples": [
-      "214:28294 TEXT \"[1]Every circle reminds us of a hogweed patch we cleaned. When we revisit a place where it was growing, we record a message with our memory in it. A memory of how it was part of this existence. We remember the soil the plant chose, how insects pollinated its flowers, where its seeds settled. Finally, we record how we felt about that patch. [2]Our feelings and perceptions have always been connected: it is part of us, and we are part of it. We are bonded on this land. We stay together here, both of us messy and broken — not broken beyond repair, just broken in a way that still lets us carry on. We are witnesses to hogweed’s life cycle, and hogweed is a witness to ours.\""
+      "364:20206 FRAME \"nature\"",
+      "I338:93573;338:92024 RECTANGLE \"Rectangle 149485816\"",
+      "I338:93573;338:92025 RECTANGLE \"Rectangle 149485815\""
     ]
   },
   {
@@ -142,55 +164,47 @@
     "use": "fill",
     "count": 1,
     "samples": [
-      "281:58592 ELLIPSE \"Ellipse 7214\""
+      "364:26853 ELLIPSE \"Ellipse 7214\""
     ]
   },
   {
-    "color": "#d9f2ff33",
+    "color": "#cdffcd",
     "use": "fill",
     "count": 1,
     "samples": [
-      "294:79147 FRAME \"nature\""
+      "364:20326 VECTOR \"Subtract\""
     ]
   },
   {
-    "color": "#b2ffb2",
+    "color": "#cdffcd",
     "use": "stroke",
     "count": 1,
     "samples": [
-      "275:58314 VECTOR \"Subtract\""
+      "364:20326 VECTOR \"Subtract\""
     ]
   },
   {
-    "color": "#fef4e5",
-    "use": "fill",
+    "color": "#9747ff",
+    "use": "stroke",
     "count": 1,
     "samples": [
-      "124:27764 ELLIPSE \"Ellipse 7041\""
+      "338:90777 COMPONENT_SET \"left up\""
     ]
   },
   {
-    "color": "#e5fffb",
-    "use": "fill",
+    "color": "#b2ffd3",
+    "use": "stroke",
     "count": 1,
     "samples": [
-      "124:27758 ELLIPSE \"Ellipse 7039\""
+      "336:79659 FRAME \"nature\""
     ]
   },
   {
-    "color": "#eae5ff",
-    "use": "fill",
+    "color": "#b2ffd3",
+    "use": "fill (text)",
     "count": 1,
     "samples": [
-      "124:27759 ELLIPSE \"Ellipse 7040\""
-    ]
-  },
-  {
-    "color": "#caced2",
-    "use": "fill",
-    "count": 1,
-    "samples": [
-      "120:24339 RECTANGLE \"Rectangle 149485491\""
+      "336:79758 TEXT \"oak trees alley\""
     ]
   }
 ]

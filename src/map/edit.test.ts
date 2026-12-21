@@ -30,16 +30,22 @@ describe('nextPatchId', () => {
 })
 
 describe('createPatch', () => {
-  const p = createPatch({ x: 2000.4, y: 100, size: '4x', kind: 'mint' }, seed, day)
+  const p = createPatch({ x: 2000.4, y: 100, size: '4x', kind: 'antimonea' }, seed, day)
 
   it('is an active user patch of the chosen size and type', () => {
-    expect(p).toMatchObject({ size: '4x', d: 80, kind: 'mint', status: 'active', source: 'user' })
+    expect(p).toMatchObject({
+      size: '4x',
+      d: 80,
+      kind: 'antimonea',
+      status: 'active',
+      source: 'user',
+    })
     expect(p.id).toBe(nextPatchId(seed))
   })
   it('knows its sector and date', () => {
     expect(p.sector).toBe('M34 – B')
     expect(p.zone).toBe('Ruropolis C21, Zone M34')
-    expect(p.createdAt).toBe('346th Solar Day of Cicle 13895')
+    expect(p.createdAt).toBe('346th Solar Day of Cycle 13895')
   })
   it('starts with no people or notes, and a cover that matches its size', () => {
     expect(p.participants).toEqual([])
@@ -106,5 +112,19 @@ describe('export and import', () => {
     expect(() => parseExport(JSON.stringify(broken))).toThrow('Patch number 1')
     const twice = exportData([seed[0], seed[0]])
     expect(() => parseExport(JSON.stringify(twice))).toThrow('same id')
+  })
+  it("imports files with the palette's old types as today's nearest", () => {
+    const old = (kind: string) => ({ ...seed[0], kind }) as unknown as (typeof seed)[number]
+    const file = exportData([
+      old('beige'),
+      { ...old('mint'), id: 'X1' },
+      { ...old('lavender'), id: 'X2' },
+    ])
+    expect(parseExport(JSON.stringify(file)).map((p) => p.kind)).toEqual([
+      'yellow',
+      'white',
+      'white',
+    ])
+    expect(() => parseExport(JSON.stringify(exportData([old('pink')])))).toThrow('Patch number 1')
   })
 })

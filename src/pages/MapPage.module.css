@@ -1,5 +1,5 @@
 /*
- * Action bar and map together fill the screen less a footer-high band, so once the page is
+ * Action bar and map together fill the screen less a narrow band (--map-peek), so once the page is
  * scrolled to the map (opening a patch does that) the whole map and the side panel are in view:
  * only the panel scrolls then. At 1920 × 1080 this gives the design's 960 px map, and the top of
  * the conditions strip shows in the band, hinting that the page goes on.
@@ -8,7 +8,7 @@
 .stage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - var(--footer-height));
+  min-height: calc(100dvh - var(--map-peek));
 }
 
 .map {
@@ -16,12 +16,11 @@
   min-height: 440px;
 }
 
-/* "Add a patch" / view switch bar: two 960 px cells, 90 px tall, between green grid lines. */
+/* "Add a patch" / view switch bar: two 960 px cells, 90 px tall, outlined in green (373:8428). */
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 2px solid var(--color-grid);
-  border-bottom: 2px solid var(--color-grid);
+  border: 2px solid var(--color-grid);
 }
 
 .action {
@@ -47,9 +46,20 @@
   background: var(--color-tile-hover);
 }
 
-/* "Add a patch" while its palette is open: the lighter cell of the Figma "add a patch" frame. */
-.action[aria-pressed='true'] {
-  background: var(--figma-color-selected);
+/*
+ * "Add a patch" in the hogweed view: its text at 50 % opacity (373:8430). While its palette is
+ * open the cell looks as usual: the frames give it no fill then.
+ */
+.action[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.action[aria-disabled='true']:hover {
+  background: none;
+}
+
+.action[aria-disabled='true'] .actionText {
+  opacity: 0.5;
 }
 
 .action + .action {

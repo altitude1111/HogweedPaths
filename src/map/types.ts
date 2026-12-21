@@ -1,7 +1,8 @@
 /** Data model of the Map of Paths (PLAN.md, section 7). */
 
 export type PatchSize = '1x' | '4x' | '8x' // <10 m², <100 m², <500 m²
-export type PatchKind = 'white' | 'beige' | 'mint' | 'lavender' // patch type, shown as colour
+/** Patch type (Figma "add a patch" palette, 366:31571): two colours and the Antimonea sign. */
+export type PatchKind = 'white' | 'yellow' | 'antimonea'
 export type PatchStatus = 'active' | 'cleaned' // ring with a dot vs solid dot
 
 export interface PatchGeneral {
@@ -34,7 +35,7 @@ export interface Message {
 
 export interface Patch {
   id: string
-  /** Centre in map coordinates (0..5761, 0..1920). */
+  /** Centre in map coordinates (0..5760, 0..2880: 3 × 3 sectors). */
   x: number
   y: number
   /** Diameter in map units, as drawn in Figma. */

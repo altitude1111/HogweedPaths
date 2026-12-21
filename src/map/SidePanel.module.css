@@ -89,12 +89,12 @@
   align-items: baseline;
 }
 
-/* "Edit", on the right of the General label: green like the other panel actions. */
+/* "Edit", on the right of the General label: not in the design; underlined like its links. */
 .edit {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-accent);
+  color: var(--color-fg);
   font: inherit;
   font-size: var(--figma-text-panel-label-size);
   font-weight: var(--figma-text-panel-label-weight);
@@ -107,7 +107,7 @@
 }
 
 .edit:hover {
-  color: var(--color-accent-dark);
+  color: var(--color-accent);
 }
 
 .text {
@@ -132,6 +132,9 @@
   font-size: var(--figma-text-panel-text-size);
   line-height: var(--figma-text-panel-text-line-height);
   font-weight: 500;
+}
+
+.name {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -178,14 +181,14 @@
   font-weight: 500;
 }
 
-/* "Start following", "Add a memory"...: green links in the design. */
+/* "Start following", "Add a memory"...: white underlined links in the design; green on hover. */
 .action {
   display: block;
   margin-top: 24px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-accent);
+  color: var(--color-fg);
   font: inherit;
   font-size: var(--figma-text-panel-action-size);
   font-weight: var(--figma-text-panel-action-weight);
@@ -197,7 +200,7 @@
 }
 
 .action:hover {
-  color: var(--color-accent-dark);
+  color: var(--color-accent);
 }
 
 /* Visual only in this prototype ("Start following", "Add an artifact"). */
@@ -206,7 +209,7 @@
 }
 
 .action[aria-disabled='true']:hover {
-  color: var(--color-accent);
+  color: var(--color-fg);
 }
 
 .names + .action {
@@ -284,7 +287,7 @@ textarea.input {
 }
 
 .action:disabled:hover {
-  color: var(--color-accent);
+  color: var(--color-fg);
 }
 
 .secondary,

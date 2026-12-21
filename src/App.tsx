@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { ResetFromUrl } from './components/ResetFromUrl.tsx'
-import { pages, type PageId } from './content/pages.ts'
+import { atlasRedirects, pages, type PageId } from './content/pages.ts'
 import { routeElements } from './routes.tsx'
 
 /**
@@ -26,6 +26,13 @@ export default function App() {
       <Routes>
         {(Object.keys(pages) as PageId[]).map((id) => (
           <Route key={id} path={pages[id].path} element={routeElements[id]} />
+        ))}
+        {atlasRedirects.map(({ from, section }) => (
+          <Route
+            key={from}
+            path={from}
+            element={<Navigate to={{ pathname: pages.atlas.path, hash: section }} replace />}
+          />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

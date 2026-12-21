@@ -11,8 +11,13 @@
 //             vertical runs; nutrient-rich in blocks 3 wide and 3–6 tall. Sector A lines one of
 //             its two water areas with them (rich beside its top, fair down both sides).
 //   farmland  agricultural areas: nutrient-rich dots on every cell
-//   dry soil  40×40 cells, 20% white with a white outline and a weak dot, in a few short runs
-//             per sector (2–6 cells, apart from each other), at random (decided 2026-12-14)
+//   tint      since 2026-12-20 the designer tints whole stretches of ground under the dots, in
+//             the legend's colours: dry soil (grey) and waterlogged soil (blue). Sector A lines
+//             its forest with dry soil on both open sides (1 cell to the right, 2 below), lines
+//             one of its two water areas with waterlogged soil (half of one side, and a 2-deep
+//             spur off another), and has one 2×2 dry block in the open. A tinted cell holds a
+//             fair dot (sector A: 40 of 42). Until 2026-12-20 dry soil was single 40×40 cells,
+//             20% white and outlined; a designer's tile drawn so still reads as dry.
 //
 // Every random choice comes from a hash of the cell (or block) in whole-map lattice
 // coordinates, so the output is the same on every export, changes only where the humans map
@@ -30,13 +35,21 @@ const DOT = 8
 
 /** What lies on a cell, before soil. */
 export type Ground = 'free' | 'symbol' | 'area' | 'fertile'
-/** The soil of a free cell. Dry soil also holds a weak dot. */
-export type Soil = 'weak' | 'fair' | 'rich' | 'dry' | 'blank'
+/** The soil of a free cell: its dot, or none. */
+export type Soil = 'weak' | 'fair' | 'rich' | 'blank'
+/** The tint of the ground under a cell's dot. */
+export type Tint = 'dry' | 'wet'
 
 export const SOIL_COLORS: Record<'weak' | 'fair' | 'rich', string> = {
   weak: '#dae0e5', // Weak Soil (grey; labelled "Fair Soil" in the Figma legend by mistake)
   fair: '#ffffff', // Fair Soil
-  rich: '#b2ffb2', // Nutrient-Rich Soil
+  rich: '#b2ffd3', // Nutrient-Rich Soil (#b2ffb2 until 2026-12-20)
+}
+
+/** Ground tints, as the hogweed legend draws Dry Soil (DS) and Waterlogged Soil (WS). */
+export const TINT_COLORS: Record<Tint, string> = {
+  dry: '#cccccc',
+  wet: '#bfcdd4',
 }
 
 /** Tuning, against the designer's sector A (see the header). */
@@ -51,8 +64,12 @@ export const TUNING = {
   rich: { block: [24, 12], chance: 0.7, tries: 8 },
   /** Short blank runs away from symbols (sector A: 4% of those cells are blank). */
   blank: { block: [8, 8], chance: 0.3, tries: 1 },
-  /** Dry soil runs: about 8 cells per sector. */
-  dry: { block: [24, 12], chance: 0.6, horizontal: 0.75, tries: 12 },
+  /** Forest lined with dry soil: the chance of each side, and how deep (sector A: 2 of 2). */
+  forestSide: { chance: 0.75, depth: [1, 2] },
+  /** Water lined with waterlogged soil: per side (sector A: 2 of 4 sides of 1 of 2 areas). */
+  waterSide: { chance: 0.3, depth: [1, 2] },
+  /** Dry blocks in the open, 2–3 cells a side: about one per sector (sector A: 1). */
+  dry: { block: [24, 12], chance: 0.25, tries: 12 },
 }
 
 // --- Lattice and randomness --------------------------------------------------------------
@@ -131,6 +148,16 @@ export interface SoilInput {
   fixed: Lattice<Soil | null | undefined>
   /** Obstruction areas (biomass, water), in cells. */
   areas: CellRect[]
+  /** Which areas are water (the others: forest or biomass), by index. */
+  water?: boolean[]
+  /** Tints the designer drew (null: none), as `fixed`; undefined: generate. */
+  fixedTint?: Lattice<Tint | null | undefined>
+}
+
+/** The hogweed view's ground: a dot (or none) and a tint on every cell. */
+export interface SoilMap {
+  soil: Lattice<Soil | null>
+  tint: Lattice<Tint | null>
 }
 
 const NEIGHBOURS_8 = [
@@ -150,11 +177,12 @@ const SIDES = [
   [0, -1],
 ]
 
-/** Soil for every cell of the map: null where there is none (symbols, areas). */
-export function generateSoil(input: SoilInput): Lattice<Soil | null> {
+/** Soil for every cell of the map (null where there is none: symbols, areas), and its tint. */
+export function generateSoil(input: SoilInput): SoilMap {
   const { ground, fixed, areas } = input
   const { cols, rows } = ground
   const soil = new Lattice<Soil | null>(cols, rows, null)
+  const tint = new Lattice<Tint | null>(cols, rows, null)
   const generated = (c: number, r: number) => ground.has(c, r) && fixed.get(c, r) === undefined
   const nearSymbol = (c: number, r: number) =>
     NEIGHBOURS_8.some(([dc, dr]) => ground.get(c + dc, r + dr) === 'symbol')
@@ -284,36 +312,77 @@ export function generateSoil(input: SoilInput): Lattice<Soil | null> {
     'rich',
   ])
 
-  // 6. Dry soil: short runs on open ground, whole or not at all.
+  // 6. Tints. The designer's are kept; generated ones go on open ground in generated cells only,
+  //    and a tinted cell's dot turns fair (a blank stays blank).
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      const t = input.fixedTint?.get(c, r)
+      if (t) tint.set(c, r, t)
+    }
+  const canTint = (c: number, r: number) =>
+    generated(c, r) && ground.get(c, r) === 'free' && input.fixedTint?.get(c, r) === undefined
+  const tintRect = (x: CellRect, to: Tint) => {
+    for (let r = x.r; r < x.r + x.h; r++)
+      for (let c = x.c; c < x.c + x.w; c++) {
+        if (!canTint(c, r)) continue
+        tint.set(c, r, to)
+        const dot = soil.get(c, r)
+        if (dot === 'weak' || dot === 'rich') soil.set(c, r, 'fair')
+      }
+  }
+  /** The band along one side of an area, `depth` cells deep, over `from`..`to` of the side. */
+  const band = (a: CellRect, side: number, depth: number, from = 0, to = 1): CellRect => {
+    const along = side < 2 ? a.h : a.w
+    const o = Math.floor(along * from)
+    const n = Math.max(1, Math.ceil(along * to) - o)
+    if (side === 0) return { c: a.c + a.w, r: a.r + o, w: depth, h: n } // right
+    if (side === 1) return { c: a.c - depth, r: a.r + o, w: depth, h: n } // left
+    if (side === 2) return { c: a.c + o, r: a.r + a.h, w: n, h: depth } // below
+    return { c: a.c + o, r: a.r - depth, w: n, h: depth } // above
+  }
+  areas.forEach((a, i) => {
+    if (!generated(a.c, a.r)) return
+    const water = input.water?.[i] ?? false
+    const opts = water ? TUNING.waterSide : TUNING.forestSide
+    for (let side = 0; side < 4; side++) {
+      const key = [water ? 'wet' : 'dry', a.c, a.r, side]
+      if (random(...key) >= opts.chance) continue
+      const depth = between(opts.depth[0], opts.depth[1], ...key, 'depth')
+      // Forest is lined along a whole side; water along half of one, from either end.
+      const half = water && random(...key, 'half') < 0.5
+      const fromEnd = random(...key, 'end') < 0.5
+      tintRect(
+        half ? band(a, side, depth, fromEnd ? 0.5 : 0, fromEnd ? 1 : 0.5) : band(a, side, depth),
+        water ? 'wet' : 'dry',
+      )
+    }
+  })
   const [dw, dh] = TUNING.dry.block
   for (let by = 0; by * dh < rows; by++) {
     for (let bx = 0; bx * dw < cols; bx++) {
-      const key = ['dry', bx, by]
+      const key = ['dry block', bx, by]
       if (random(...key) >= TUNING.dry.chance) continue
-      const length = between(2, 6, ...key, 'length')
-      const horizontal = random(...key, 'horizontal') < TUNING.dry.horizontal
+      const w = between(2, 3, ...key, 'w')
+      const h = between(2, 3, ...key, 'h')
       for (let t = 0; t < TUNING.dry.tries; t++) {
         const c = bx * dw + between(0, dw - 1, ...key, 'c', t)
         const r = by * dh + between(0, dh - 1, ...key, 'r', t)
-        const run = Array.from({ length }, (_, i) => (horizontal ? [c + i, r] : [c, r + i]))
-        // On open ground, and not touching another run (two would read as one odd shape).
-        const ok = run.every(([x, y]) => {
-          const s = soil.get(x, y)
-          return (
-            generated(x, y) &&
-            ground.get(x, y) === 'free' &&
-            (s === 'weak' || s === 'fair') &&
-            NEIGHBOURS_8.every(([dc, dr]) => soil.get(x + dc, y + dr) !== 'dry')
-          )
-        })
+        // Whole, on open ground, and not touching another tint (two would read as one shape).
+        let ok = true
+        for (let y = r; y < r + h && ok; y++)
+          for (let x = c; x < c + w && ok; x++)
+            ok =
+              canTint(x, y) &&
+              soil.get(x, y) !== 'blank' &&
+              NEIGHBOURS_8.every(([dc, dr]) => !tint.get(x + dc, y + dr))
         if (!ok) continue
-        for (const [x, y] of run) soil.set(x, y, 'dry')
+        tintRect({ c, r, w, h }, 'dry')
         break
       }
     }
   }
 
-  return soil
+  return { soil, tint }
 }
 
 // --- Drawing ---------------------------------------------------------------------------------
@@ -335,51 +404,67 @@ const at = (x: number, y: number) => [
 ]
 
 /**
+ * Rectangles covering the cells where `has` is true: runs along each row, merged with the run
+ * of the same columns in the row below. Few rectangles, and those of the designer's shapes.
+ */
+export function cellRects(region: CellRect, has: (c: number, r: number) => boolean): CellRect[] {
+  const done: CellRect[] = []
+  let open: CellRect[] = []
+  for (let r = region.r; r <= region.r + region.h; r++) {
+    const runs: CellRect[] = []
+    if (r < region.r + region.h)
+      for (let c = region.c; c < region.c + region.w; c++) {
+        if (!has(c, r)) continue
+        const last = runs.at(-1)
+        if (last && last.c + last.w === c) last.w++
+        else runs.push({ c, r, w: 1, h: 1 })
+      }
+    const next: CellRect[] = []
+    for (const run of runs) {
+      const above = open.find((o) => o.c === run.c && o.w === run.w)
+      if (above) {
+        above.h++
+        next.push(above)
+        open = open.filter((o) => o !== above)
+      } else next.push(run)
+    }
+    done.push(...open)
+    open = next
+  }
+  return done.sort((a, b) => a.r - b.r || a.c - b.c)
+}
+
+/**
  * The soil of one sector as Figma-like nodes for the SVG writer, in the sector's coordinates:
- * one path per dot colour (much smaller than a circle per dot) and a frame per dry cell, drawn
- * like the designer's.
+ * the tints as rectangles (drawn first, under the grid, as the designer layers them) and the
+ * dots as one path per colour (much smaller than a circle per dot).
  */
 export function soilNodes(
-  soil: Lattice<Soil | null>,
+  map: SoilMap,
   sector: CellRect,
   idPrefix: string,
-): FigmaNode[] {
+): { tints: FigmaNode[]; dots: FigmaNode[] } {
   const dots: Record<'weak' | 'fair' | 'rich', string[]> = { weak: [], fair: [], rich: [] }
-  const dry: FigmaNode[] = []
   for (let r = 0; r < sector.h; r++) {
     for (let c = 0; c < sector.w; c++) {
-      const s = soil.get(sector.c + c, sector.r + r)
-      const x = c * CELL
-      const y = r * CELL
+      const s = map.soil.get(sector.c + c, sector.r + r)
       if (s === 'weak' || s === 'fair' || s === 'rich') {
-        const cx = x + CELL / 2 - DOT / 2
-        const cy = y + CELL / 2
+        const cx = c * CELL + CELL / 2 - DOT / 2
+        const cy = r * CELL + CELL / 2
         dots[s].push(`M${cx} ${cy}a4 4 0 1 0 8 0a4 4 0 1 0-8 0z`)
-      } else if (s === 'dry') {
-        dry.push({
-          id: `${idPrefix}:dry:${c}:${r}`,
-          name: 'dry soil',
-          type: 'FRAME',
-          fills: [solid('#ffffff', 0.2)],
-          strokes: [solid('#ffffff')],
-          strokeWeight: 2,
-          strokeAlign: 'CENTER',
-          size: { x: CELL, y: CELL },
-          relativeTransform: at(x, y),
-          children: [
-            {
-              id: `${idPrefix}:dry:${c}:${r}:dot`,
-              name: 'weak soil',
-              type: 'ELLIPSE',
-              fills: [solid(SOIL_COLORS.weak)],
-              size: { x: DOT, y: DOT },
-              relativeTransform: at((CELL - DOT) / 2, (CELL - DOT) / 2),
-            },
-          ],
-        })
       }
     }
   }
+  const tints = (['dry', 'wet'] as const).flatMap((t) =>
+    cellRects(sector, (c, r) => map.tint.get(c, r) === t).map((x): FigmaNode => ({
+      id: `${idPrefix}:${t}:${x.c - sector.c}:${x.r - sector.r}`,
+      name: t === 'dry' ? 'dry soil' : 'waterlogged soil',
+      type: 'RECTANGLE',
+      fills: [solid(TINT_COLORS[t])],
+      size: { x: x.w * CELL, y: x.h * CELL },
+      relativeTransform: at((x.c - sector.c) * CELL, (x.r - sector.r) * CELL),
+    })),
+  )
   const paths = (['weak', 'fair', 'rich'] as const)
     .filter((k) => dots[k].length)
     .map((k): FigmaNode => ({
@@ -391,7 +476,7 @@ export function soilNodes(
       size: { x: sector.w * CELL, y: sector.h * CELL },
       relativeTransform: at(0, 0),
     }))
-  return [...dry, ...paths]
+  return { tints, dots: paths }
 }
 
 // --- Statistics, for tuning and the export report -------------------------------------------
@@ -402,8 +487,10 @@ export interface SoilStats {
   weak: number
   fair: number
   rich: number
-  dry: number
   blank: number
+  /** Tinted cells. */
+  dry: number
+  wet: number
   /** Share of the free cells next to a symbol that have a dot, and of the others. */
   dottedNear: number
   dottedAway: number
@@ -412,18 +499,16 @@ export interface SoilStats {
   richClusters: number[]
 }
 
-export function soilStats(
-  soil: Lattice<Soil | null>,
-  ground: Lattice<Ground>,
-  region: CellRect,
-): SoilStats {
+export function soilStats(map: SoilMap, ground: Lattice<Ground>, region: CellRect): SoilStats {
+  const { soil, tint } = map
   const s: SoilStats = {
     free: 0,
     weak: 0,
     fair: 0,
     rich: 0,
-    dry: 0,
     blank: 0,
+    dry: 0,
+    wet: 0,
     dottedNear: 0,
     dottedAway: 0,
     fairClusters: [],
@@ -435,6 +520,8 @@ export function soilStats(
   let away = 0
   for (let r = region.r; r < region.r + region.h; r++) {
     for (let c = region.c; c < region.c + region.w; c++) {
+      const t = tint.get(c, r)
+      if (t) s[t]++
       const v = soil.get(c, r)
       if (!v) continue
       s.free++
@@ -483,13 +570,13 @@ export function soilStats(
 }
 
 export function formatStats(s: SoilStats): string {
-  const dots = s.weak + s.fair + s.rich + s.dry
+  const dots = s.weak + s.fair + s.rich
   const pct = (n: number, of: number) => `${of ? Math.round((n / of) * 100) : 0}%`
   return (
     `${dots} dots on ${s.free} free cells (${pct(s.blank, s.free)} blank): ` +
-    `weak ${s.weak + s.dry} (${pct(s.weak + s.dry, dots)}, ${s.dry} dry), fair ${s.fair} (${pct(s.fair, dots)}), ` +
+    `weak ${s.weak} (${pct(s.weak, dots)}), fair ${s.fair} (${pct(s.fair, dots)}), ` +
     `rich ${s.rich} (${pct(s.rich, dots)}); dotted next to symbols ${pct(s.dottedNear, 1)}, ` +
     `elsewhere ${pct(s.dottedAway, 1)}; fair clusters ${s.fairClusters.join(' ') || '-'}; ` +
-    `rich clusters ${s.richClusters.join(' ') || '-'}`
+    `rich clusters ${s.richClusters.join(' ') || '-'}; tinted dry ${s.dry}, waterlogged ${s.wet}`
   )
 }

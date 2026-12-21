@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { mapActions, panelText as t } from '../content/map.ts'
+import { AntimoneaSign } from './AntimoneaSign.tsx'
 import { GeneralEditor, MemoryForm, MessageForm } from './PatchForms.tsx'
 import { patchColor } from './patchColor.ts'
 import type { Patch } from './types.ts'
@@ -29,7 +30,7 @@ function Section({
   )
 }
 
-/** A green action link that does nothing in this prototype ("Start following", "Add an artifact"). */
+/** An action link that does nothing in this prototype ("Start following", "Add an artifact"). */
 function Pending({ children }: { children: ReactNode }) {
   return (
     <button
@@ -76,7 +77,9 @@ export function SidePanel({ patch, onClose, editing, onEditingChange, onDelete }
           aria-hidden="true"
           style={patchColor(patch.kind)}
         >
-          {patch.status === 'active' ? (
+          {patch.status === 'active' && patch.kind === 'antimonea' ? (
+            <AntimoneaSign x={20} y={20} d={40} />
+          ) : patch.status === 'active' ? (
             <>
               <circle cx="20" cy="20" r="19" className={s.iconRing} />
               <circle cx="20" cy="20" r="4" />
@@ -120,8 +123,11 @@ export function SidePanel({ patch, onClose, editing, onEditingChange, onDelete }
         <p className={s.text}>{t.followedBy(patch.participants.length)}</p>
         {patch.participants.length > 0 && (
           <ul className={s.names}>
-            {patch.participants.map((name) => (
-              <li key={name}>{name}</li>
+            {patch.participants.map((name, i) => (
+              <li key={name}>
+                <span className={s.name}>{name}</span>
+                {i === 0 && ` ${t.creator}`}
+              </li>
             ))}
           </ul>
         )}

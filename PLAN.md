@@ -1,5 +1,7 @@
 # Hogweed Paths: prototype website plan
 
+**v1 is finished and merged; the v2 redesign is planned in `PLAN-v2.md` (2026-12-20). This file stays as the record of v1; its sections 13 and 14 still apply.**
+
 Status: draft v1, 2026-12-12; updated 2026-12-14 for the map redesign (humans view and hogweed view). Phase 0, Phase 1, R1, Phase 2, R2, Phase 3, Phase 4 and Phase 6 done (Phase 4 merged 2026-12-13, PR #7; Phase 6 done 2026-12-14 on branch `phase-6-map-views`, not merged yet). Phase 7 built 2026-12-14 on branch `phase-7-hogweed-soil`, stacked on Phase 6, **waiting for your review of the soil screenshots**. Phase 8 (the redesigned home page) built 2026-12-16 on branch `home-redesign`, stacked on Phase 7, from the cached 2026-12-13 file: **rerun `npm run figma:export` once the Figma rate limit clears** (about 2026-12-17 09:15) to pick up the designer's latest signs. **Next: your review of Phases 7 and 8, then Phase 5 (polish, go public).** The hogweed view is specified in section 14. Things in the Figma file that need fixing or working around: section 13.
 Figma source: `Hodweed Paths` (file key `gIJqQXiwLHUeCPnY0vCZRn`), Page 1
 

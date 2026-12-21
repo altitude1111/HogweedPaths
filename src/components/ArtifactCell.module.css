@@ -1,0 +1,76 @@
+/*
+ * Figma cells: 480 × 480, one stadium each, the label in the middle (40 px display font), the
+ * number in a 20 px box at (230, 430); on hover the symbol, centred, replaces the label.
+ */
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  color: var(--color-fg);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -8px;
+}
+
+/* The stadium outline, its straight edges under the grid lines (as in NavTile). */
+.cell::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--line-grid));
+  border: var(--line-art) solid var(--color-line);
+  border-radius: var(--tile-radius);
+}
+
+.label {
+  position: relative; /* above the outline */
+  font-family: var(--font-display);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-stretch: var(--font-display-stretch);
+  font-size: var(--text-tile-small);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tile);
+  text-transform: uppercase;
+}
+
+.labelText {
+  display: inline-block;
+  margin-right: calc(-1 * var(--tracking-tile));
+  transform: skewX(var(--font-display-skew));
+}
+
+/*
+ * Centred on the cell's middle (240, 240), as every symbol is in 376:20998: most are 320 px at
+ * (80, 80), but symbols 3 and 7 export at 256 px and sit at (112, 112). --w and --h come from
+ * Illustration.
+ */
+.symbol {
+  position: absolute;
+  top: calc((240 - var(--h) / 2) * var(--u));
+  left: calc((240 - var(--w) / 2) * var(--u));
+  visibility: hidden;
+}
+
+.cell:hover .label,
+.cell:focus-visible .label {
+  visibility: hidden;
+}
+
+.cell:hover .symbol,
+.cell:focus-visible .symbol {
+  visibility: visible;
+}
+
+.number {
+  position: absolute;
+  top: calc(430 * var(--u));
+  left: calc(230 * var(--u));
+  width: calc(20 * var(--u));
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: calc(20 * var(--u));
+  letter-spacing: 0.08em;
+  text-align: center;
+}

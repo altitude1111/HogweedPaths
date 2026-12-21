@@ -9,31 +9,47 @@ interface Props {
   onZoomOut: () => void
 }
 
-/** Bottom-left box: compass, zone, the sector under the map centre and the zoom step. */
+/**
+ * Bottom left of the map (Figma sector component, group "zoom" 294:73020): a box with the
+ * compass, the place under the map centre and the zoom step, then two square zoom cells.
+ */
 export function InfoBox({ zone, sector, step, onZoomIn, onZoomOut }: Props) {
   return (
     <div className={s.infoBox}>
       <div className={s.info}>
-        <svg className={s.compass} viewBox="0 0 60 60" aria-hidden="true">
-          <circle cx="30" cy="30" r="29" />
-          <line x1="30" y1="30" x2="45" y2="15" />
+        <svg className={s.compass} viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" />
+          <line x1="21" y1="19" x2="32" y2="8" />
         </svg>
         <p aria-live="polite">
-          {zone}
-          <br />
-          {sector && infoBoxText.sector(sector)}
-          <br />
-          {infoBoxText.zoom(step)}
+          {infoBoxText.place(zone, sector).map((line) => (
+            <span key={line} className={s.infoLine}>
+              {line}
+            </span>
+          ))}
+          <span className={s.infoLine}>{infoBoxText.zoom(step)}</span>
         </p>
       </div>
-      <div className={s.zoomButtons}>
-        <button type="button" onClick={onZoomIn} aria-label={infoBoxText.zoomIn}>
-          +
-        </button>
-        <button type="button" onClick={onZoomOut} aria-label={infoBoxText.zoomOut}>
-          −
-        </button>
-      </div>
+      <button
+        type="button"
+        className={s.zoomButton}
+        onClick={onZoomIn}
+        aria-label={infoBoxText.zoomIn}
+      >
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 0V40M0 20H40" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        className={s.zoomButton}
+        onClick={onZoomOut}
+        aria-label={infoBoxText.zoomOut}
+      >
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M0 20H40" />
+        </svg>
+      </button>
     </div>
   )
 }

@@ -1,35 +1,131 @@
 {
-  "$comment": "Hand-maintained list of the Figma nodes the export uses, by node id. If a frame is replaced in Figma, update its id here and rerun `npm run figma:export`. The export prints any id that no longer exists and any new top-level frame on Page 1 that is not listed. An illustration whose node is gone keeps its committed file (with a warning), so pages built from it keep working.",
+  "$comment": "Hand-maintained list of the Figma nodes the export uses, by node id. If a frame is replaced in Figma, update its id here and rerun the export. The export prints any id that no longer exists and any new top-level frame on the page that is not listed. An illustration whose node is gone keeps its committed file (with a warning), so pages built from it keep working.",
   "page": "0:1",
   "pages": [
-    { "id": "214:28275", "slug": "home-humans-signs", "route": "/ (humans signs open)" },
-    { "id": "214:28969", "slug": "home-hogweed-signs", "route": "/ (hogweed signs open)" },
-    { "id": "124:31067", "slug": "atlas", "route": "/atlas" },
-    { "id": "132:33650", "slug": "mothers-tales", "route": "/atlas/mothers-tales" },
-    { "id": "214:20988", "slug": "map-humans", "route": "/map" },
-    { "id": "59:5778", "slug": "map", "route": "/map?patch=P5" },
-    { "id": "120:21220", "slug": "map-add-patch", "route": "/map (add patch mode)" },
-    { "id": "214:29647", "slug": "map-hogweed", "route": "/map?view=hogweed" },
-    { "id": "132:34713", "slug": "artifacts", "route": "/artifacts" },
-    { "id": "132:34965", "slug": "cleaning", "route": "/cleaning" },
-    { "id": "132:35153", "slug": "answers", "route": "/answers" },
-    { "id": "132:35286", "slug": "zone-status", "route": "/zone-status" }
+    {
+      "id": "364:12562",
+      "slug": "home-humans-signs",
+      "route": "/ (humans signs open)"
+    },
+    {
+      "id": "364:16492",
+      "slug": "home-hogweed-signs",
+      "route": "/ (hogweed signs open)"
+    },
+    {
+      "id": "124:31067",
+      "slug": "atlas",
+      "route": "/atlas"
+    },
+    {
+      "id": "214:20988",
+      "slug": "map-humans",
+      "route": "/map"
+    },
+    {
+      "id": "59:5778",
+      "slug": "map",
+      "route": "/map?patch=P5"
+    },
+    {
+      "id": "120:21220",
+      "slug": "map-add-patch",
+      "route": "/map (add patch mode)"
+    },
+    {
+      "id": "214:29647",
+      "slug": "map-hogweed",
+      "route": "/map?view=hogweed"
+    },
+    {
+      "id": "376:40329",
+      "slug": "menu",
+      "route": "the menu overlay, open on /map?view=hogweed"
+    },
+    {
+      "id": "376:29328",
+      "slug": "artifacts",
+      "route": "/artifacts"
+    },
+    {
+      "id": "376:35845",
+      "slug": "cleaning",
+      "route": "/cleaning"
+    },
+    {
+      "id": "376:40271",
+      "slug": "answers",
+      "route": "/answers"
+    },
+    {
+      "id": "376:40300",
+      "slug": "zone-status",
+      "route": "/zone-status"
+    }
+  ],
+  "frames": [
+    {
+      "id": "376:20998",
+      "slug": "artifact-symbols",
+      "$comment": "The 8 artifact cells in their hover state, each with its label hidden and its symbol shown."
+    },
+    {
+      "id": "377:45321",
+      "slug": "gallery-01",
+      "$comment": "The extra landing gallery symbols, numbered left to right as they sit in Figma."
+    },
+    {
+      "id": "377:45315",
+      "slug": "gallery-02"
+    },
+    {
+      "id": "377:45313",
+      "slug": "gallery-03"
+    },
+    {
+      "id": "377:45308",
+      "slug": "gallery-04"
+    },
+    {
+      "id": "367:337744",
+      "slug": "gallery-05"
+    },
+    {
+      "id": "367:337739",
+      "slug": "gallery-06"
+    },
+    {
+      "id": "367:337872",
+      "slug": "gallery-07"
+    },
+    {
+      "id": "367:337761",
+      "slug": "gallery-08"
+    },
+    {
+      "id": "338:90777",
+      "slug": "map-sector-a",
+      "$comment": "Component set \"left up\": sector A of the map, humans (294:73105) and hogweed (338:90778) variants."
+    }
   ],
   "homeLegends": [
     {
-      "frame": "214:28969",
-      "group": "hogweed",
-      "$comment": "The home frame with \"hogweed signs\" open. Its signs are read by scripts/figma/legend.ts into src/data/home-signs.json, in the order of this list."
+      "frame": "364:12562",
+      "group": "humans",
+      "$comment": "The home frame with \"humans signs\" open. Its signs are read by scripts/figma/legend.ts into src/data/home-signs.json, in the order of this list, which is the page order (humans first since 2026-12-20)."
     },
-    { "frame": "214:28275", "group": "humans" }
+    {
+      "frame": "364:16492",
+      "group": "hogweed"
+    }
   ],
   "map": {
     "id": "96:6965",
-    "$comment": "The humans base layer. Sector A is a component placed in it; the map page frames show instances of that component, which the committed node JSON keeps only as stubs. Place labels are the frames holding one TEXT on the tile background colour."
+    "$comment": "The humans base layer: 3 × 3 sectors of 1920 × 960 since 2026-12-20, named A B C / D E F / G H I by position. Each tile is a component, sector A an instance of the component set 338:90777 (the map page frames show instances of it too, which the committed node JSON keeps only as stubs). Of the two \"right up\" components at the same place, the one on top (336:80706) is drawn; the other is reported as covered. Place labels are the frames holding one TEXT on the tile background colour, or on a forest's or water's colour."
   },
   "hogweedMap": {
-    "id": "294:63390",
-    "$comment": "Source of the hogweed base layer. A tile drawn in the hogweed style (it has soil dots) is used verbatim for its sector, wherever it sits in this frame (sector A is in `focus`); every other sector is generated from the humans tile by scripts/figma/hogweed.ts, with soil from scripts/figma/soil.ts."
+    "componentSets": ["338:90777"],
+    "$comment": "Source of the hogweed base layer (PLAN-v2 V5). A map tile that is an instance of a variant in one of these component sets is drawn, in the hogweed view, from the set's variant that has soil dots (sector A: 294:73105 humans, 338:90778 hogweed). Every other sector is generated from its humans tile by scripts/figma/hogweed.ts, with soil from scripts/figma/soil.ts. Until 2026-12-20 this was the frame \"the whole map hogweed\" (294:63390, gone)."
   },
   "ignoredTopLevel": [
     "294:72405",
@@ -40,55 +136,227 @@
     "294:72413",
     "294:72417",
     "294:72448",
-    "212:4261",
-    "275:58450"
+    "212:4261"
   ],
   "illustrations": [
-    { "id": "214:29149", "name": "home-motif-infertile" },
-    { "id": "214:29151", "name": "home-motif-patch" },
-    { "id": "214:29145", "name": "home-motif-recovery" },
-    { "id": "294:59256", "name": "home-artifact-06" },
-    { "id": "165:2", "name": "mothers-tales-loop" },
-    { "id": "294:62449", "name": "strip-day-of-cycle" },
-    { "id": "294:62443", "name": "strip-wind-direction" },
-    { "id": "294:62441", "name": "strip-strong-sun" },
-    { "id": "294:62428", "name": "strip-pollen-release" },
-    { "id": "294:62594", "name": "strip-cycle-timeline" },
-    { "id": "294:62576", "name": "strip-strong-photosynthesis" },
-    { "id": "294:62582", "name": "strip-droughts" },
-    { "id": "294:63298", "name": "strip-carbon-dioxide" }
+    {
+      "id": "365:29985",
+      "name": "gallery-home-1",
+      "$comment": "The 4 circles of the landing gallery as drawn in the humans home frame (365:29980), left to right; the extra symbols gallery-01…08 join them."
+    },
+    {
+      "id": "365:29987",
+      "name": "gallery-home-2"
+    },
+    {
+      "id": "365:29981",
+      "name": "gallery-home-3"
+    },
+    {
+      "id": "367:337765",
+      "name": "gallery-home-4"
+    },
+    {
+      "id": "294:62449",
+      "name": "strip-day-of-cycle"
+    },
+    {
+      "id": "294:62443",
+      "name": "strip-wind-direction"
+    },
+    {
+      "id": "294:62441",
+      "name": "strip-strong-sun"
+    },
+    {
+      "id": "294:62428",
+      "name": "strip-pollen-release"
+    },
+    {
+      "id": "294:62594",
+      "name": "strip-cycle-timeline"
+    },
+    {
+      "id": "365:30151",
+      "name": "strip-strong-photosynthesis"
+    },
+    {
+      "id": "294:62582",
+      "name": "strip-droughts"
+    },
+    {
+      "id": "294:63298",
+      "name": "strip-carbon-dioxide"
+    },
+    {
+      "id": "365:30159",
+      "name": "strip-growth-status"
+    },
+    {
+      "id": "365:30170",
+      "name": "strip-strong-connection"
+    },
+    {
+      "id": "365:30176",
+      "name": "strip-strong-roots"
+    },
+    {
+      "id": "365:30179",
+      "name": "strip-strong-stems-and-leaves"
+    },
+    {
+      "id": "376:22259",
+      "name": "artifact-symbol-1"
+    },
+    {
+      "id": "376:21880",
+      "name": "artifact-symbol-2"
+    },
+    {
+      "id": "376:22443",
+      "name": "artifact-symbol-3"
+    },
+    {
+      "id": "376:21516",
+      "name": "artifact-symbol-4"
+    },
+    {
+      "id": "376:21703",
+      "name": "artifact-symbol-5"
+    },
+    {
+      "id": "376:22072",
+      "name": "artifact-symbol-6"
+    },
+    {
+      "id": "376:21339",
+      "name": "artifact-symbol-7"
+    },
+    {
+      "id": "376:27750",
+      "name": "artifact-symbol-8"
+    },
+    {
+      "id": "377:45321",
+      "name": "gallery-01"
+    },
+    {
+      "id": "377:45315",
+      "name": "gallery-02"
+    },
+    {
+      "id": "377:45313",
+      "name": "gallery-03"
+    },
+    {
+      "id": "377:45308",
+      "name": "gallery-04"
+    },
+    {
+      "id": "367:337744",
+      "name": "gallery-05"
+    },
+    {
+      "id": "367:337739",
+      "name": "gallery-06"
+    },
+    {
+      "id": "367:337872",
+      "name": "gallery-07"
+    },
+    {
+      "id": "367:337761",
+      "name": "gallery-08"
+    },
+    {
+      "id": "376:11285",
+      "name": "atlas-band",
+      "$comment": "The atlas page: the band of hogweed drawings between the header and the menu band (2387 wide, from x -233: it runs off both edges)."
+    },
+    {
+      "id": "373:8343",
+      "name": "atlas-taxonomy-sign"
+    },
+    {
+      "id": "376:11027",
+      "name": "atlas-photo-leaf",
+      "$comment": "The symbols on the three Mother's Tales photos, left to right."
+    },
+    {
+      "id": "373:9243",
+      "name": "atlas-photo-circle"
+    },
+    {
+      "id": "373:9246",
+      "name": "atlas-photo-umbel"
+    },
+    {
+      "id": "376:29326",
+      "name": "atlas-circles",
+      "$comment": "Mother's Tales: the row of 4 circles, the line of umbels and the row of 4 leaves, each exported whole."
+    },
+    {
+      "id": "376:29309",
+      "name": "atlas-umbels"
+    },
+    {
+      "id": "376:29285",
+      "name": "atlas-leaves"
+    }
   ],
   "tokens": {
-    "$comment": "Each token reads its value from one node, so a colour or type change in Figma flows through on the next export. paint: fill or stroke.",
+    "$comment": "Each token reads its value from one node, so a colour or type change in Figma flows through on the next export. paint: fill or stroke. A colour the design no longer has, with nothing in its place, is a fixed value with a reason (\"gone\"); the export warns about it on every run.",
     "colors": {
-      "bg": { "node": "124:31067", "paint": "fill" },
-      "line": { "node": "124:31122", "paint": "stroke" },
-      "map-grid": { "node": "96:7319", "paint": "stroke" },
-      "accent": { "node": "124:31146", "paint": "fill" },
-      "accent-dark": { "node": "214:28294", "paint": "fill" },
-      "selected": { "node": "120:24339", "paint": "fill" },
-      "patch-white": { "node": "124:27756", "paint": "fill" },
-      "patch-beige": { "node": "124:27764", "paint": "fill" },
-      "patch-mint": { "node": "124:27758", "paint": "fill" },
-      "patch-lavender": { "node": "124:27759", "paint": "fill" }
+      "bg": {
+        "node": "124:31067",
+        "paint": "fill"
+      },
+      "line": {
+        "node": "376:40307",
+        "paint": "stroke"
+      },
+      "map-grid": {
+        "node": "96:7319",
+        "paint": "stroke"
+      },
+      "accent": {
+        "node": "364:18347",
+        "paint": "fill"
+      },
+      "patch-white": {
+        "node": "366:31583",
+        "paint": "fill"
+      },
+      "patch-yellow": {
+        "node": "366:31584",
+        "paint": "fill"
+      },
+      "patch-antimonea": {
+        "node": "366:31585",
+        "paint": "stroke"
+      }
     },
     "text": {
-      "page-title": "124:31092",
-      "section-title": "214:28279",
-      "tile-label": "132:33665",
-      "info-label": "214:28283",
-      "info-text": "214:28276",
-      "counter": "124:31146",
-      "body": "214:28295",
-      "symbol-caption": "214:28472",
-      "panel-heading": "124:27701",
-      "panel-label": "124:27700",
-      "panel-text": "124:27703",
-      "panel-author": "124:27711",
-      "panel-action": "124:27715",
+      "page-title": "364:26365",
+      "section-title": "364:20181",
+      "nav-label": "376:40306",
+      "tile-label": "376:30149",
+      "info-label": "364:18344",
+      "info-text": "364:20163",
+      "counter": "364:18347",
+      "lead": "365:30084",
+      "body": "365:30085",
+      "note": "365:30087",
+      "sign-heading": "364:20182",
+      "symbol-caption": "364:20330",
+      "panel-heading": "366:30866",
+      "panel-label": "366:30865",
+      "panel-text": "366:30868",
+      "panel-author": "366:30876",
+      "panel-action": "366:30880",
       "map-label": "294:72966",
       "map-info": "294:73023",
-      "footer": "128:31372"
+      "footer": "376:40317"
     }
   }
 }

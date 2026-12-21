@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Page } from '../components/Page.tsx'
 import { mapActions } from '../content/map.ts'
-import { pages } from '../content/pages.ts'
 import { AddPatchPalette, PALETTE_WIDTH, type PaletteChoice } from '../map/AddPatchPalette.tsx'
+import { addModeAt, setAddMode, syncAddMode } from '../map/addMode.ts'
 import { ConditionsStrip } from '../map/ConditionsStrip.tsx'
 import { MapView } from '../map/MapView.tsx'
 import { PANEL_WIDTH, SidePanel } from '../map/SidePanel.tsx'
@@ -13,7 +13,8 @@ import s from './MapPage.module.css'
 
 /**
  * Map of Paths: action bar, the pannable map with the details panel of the selected patch, and
- * the conditions strip. The map has two views, humans and hogweed (PLAN.md, section 14).
+ * the conditions strip. The map has two views, humans and hogweed (PLAN.md, section 14). The
+ * hogweed view only shows: no patch details, no "add a patch" (PLAN-v2.md, section 3).
  */
 export function MapPage() {
   const patches = usePatchStore((st) => st.patches)
@@ -23,15 +24,19 @@ export function MapPage() {
   const [params, setParams] = useSearchParams()
   // The selection and the view live in the URL (/#/map?patch=P5&view=hogweed), so they can be
   // linked to and survive reloads.
-  const selected = findPatch(patches, params.get('patch'))
-  const selectedId = selected?.id ?? null
   const view = viewFrom(params)
+  const hogweed = view === 'hogweed'
+  // A patch in the URL of the hogweed view is ignored.
+  const selected = hogweed ? null : findPatch(patches, params.get('patch'))
+  const selectedId = selected?.id ?? null
 
-  // "Add a patch" mode. Any selection (a click, or the header link) ends it.
-  const [addMode, setAddMode] = useState(false)
+  // "Add a patch" mode. A newly opened patch (a click, or the header link) ends it.
+  const [addModeState, setAddModeState] = useState(() => addModeAt(selectedId))
+  const addMode = syncAddMode(addModeState, selectedId)
+  if (addMode !== addModeState) setAddModeState(addMode)
   const [choice, setChoice] = useState<PaletteChoice>({ size: '1x', kind: 'white' })
-  if (addMode && selected) setAddMode(false)
-  const adding = addMode && !selected
+  const adding = addMode.on && !selected && !hogweed
+  const leaveAddMode = useCallback(() => setAddModeState((m) => setAddMode(m, false)), [])
 
   // Edit mode belongs to one opening of one patch: it ends when the panel closes or changes.
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -39,24 +44,22 @@ export function MapPage() {
   const editing = selectedId !== null && editingId === selectedId
 
   const select = useCallback(
-    (id: string | null) => {
-      if (id) setAddMode(false)
-      setParams((prev) => mapParams(viewFrom(prev), id), { replace: true })
-    },
+    (id: string | null) => setParams((prev) => mapParams(viewFrom(prev), id), { replace: true }),
     [setParams],
   )
 
-  // Switching views changes nothing else: zoom, position, selection, panel and add-patch mode stay.
-  const switchView = () =>
-    setParams((prev) => mapParams(otherView(viewFrom(prev)), prev.get('patch')), { replace: true })
+  // Switching views keeps the zoom and position. It closes the panel and leaves add-patch mode,
+  // and switching back doesn't reopen them.
+  const switchView = () => {
+    leaveAddMode()
+    setParams((prev) => mapParams(otherView(viewFrom(prev)), null), { replace: true })
+  }
 
+  // With a patch open, "add a patch" closes the panel and opens the palette in one click.
   const toggleAddMode = () => {
-    if (adding) {
-      setAddMode(false)
-      return
-    }
-    select(null)
-    setAddMode(true)
+    if (hogweed) return
+    setAddModeState((m) => setAddMode(m, !adding))
+    if (!adding && selectedId) select(null)
   }
 
   const place = (x: number, y: number) => select(addPatch({ x, y, ...choice }))
@@ -82,18 +85,25 @@ export function MapPage() {
     if (!selected && !adding) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return
-      if (adding) setAddMode(false)
+      if (adding) leaveAddMode()
       else select(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [selected, adding, select])
+  }, [selected, adding, select, leaveAddMode])
 
   return (
-    <Page title={pages.map.title}>
+    <Page id="map">
       <div ref={stageRef} className={s.stage}>
         <div className={s.actions}>
-          <button type="button" className={s.action} aria-pressed={adding} onClick={toggleAddMode}>
+          <button
+            type="button"
+            className={s.action}
+            aria-pressed={adding}
+            aria-disabled={hogweed || undefined}
+            title={hogweed ? mapActions.addPatchDisabled : undefined}
+            onClick={toggleAddMode}
+          >
             <span className={s.actionText}>{mapActions.addPatch}</span>
           </button>
           <button type="button" className={s.action} onClick={switchView}>

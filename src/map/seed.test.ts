@@ -21,7 +21,7 @@ describe('seed patches', () => {
   it('fills patches without content with placeholders', () => {
     const other = patches.find((p) => p.id !== 'P5')!
     expect(other.general.species).toMatch(/^Heracleum /)
-    expect(other.createdAt).toMatch(/Solar Day of Cicle \d+$/)
+    expect(other.createdAt).toMatch(/Solar Day of Cycle \d+$/)
     expect(other.memories).toEqual([])
   })
 

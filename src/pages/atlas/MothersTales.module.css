@@ -1,0 +1,166 @@
+/*
+ * Geometry from the open Mother's Tales section of the Figma atlas frame (124:31067); numbers
+ * are design pixels at 1920 wide, measured from the frame. The section starts below its title's
+ * grid line (y 1873) and ends 39 px above the next title's (y 8835).
+ *
+ * Text columns line up with the header columns: three of 603 px with 16 px between them, from
+ * x 40, 659 and 1277. Large text scales with the page; the small text keeps its size, so its
+ * columns run longer on narrower screens.
+ */
+.tales {
+  padding-top: calc(39 * var(--u));
+  padding-bottom: calc(39 * var(--u));
+}
+
+/* Large green text, 44 / 44 px, justified. */
+.lead {
+  color: var(--color-accent);
+  font-size: var(--text-lead);
+  line-height: 1;
+  letter-spacing: var(--tracking-lead);
+  text-align: justify;
+}
+
+/*
+ * [1]: eight full-width lines, then the rest runs beside the taxonomy box from x 641. A
+ * zero-width float pushes the box (cleared below it) down to its place, 24 px into the ninth
+ * line: starting the box exactly where that line starts would let rounding catch the eighth.
+ */
+.identity {
+  display: flow-root;
+  margin: 0 var(--page-gutter);
+}
+
+.spacer {
+  float: left;
+  height: calc((8 * 44 + 24) * var(--u));
+}
+
+.taxonomy {
+  float: left;
+  clear: left;
+  width: calc(601 * var(--u));
+  height: calc((7 * 44 - 24) * var(--u)); /* to the end of the paragraph's 15 lines */
+}
+
+.taxonomyList {
+  max-width: 304px;
+  margin: calc(17 * var(--u)) 0 0;
+  font-size: var(--text-note);
+  line-height: var(--leading-note);
+  font-weight: 600;
+}
+
+.taxonomyList dt,
+.taxonomyList dd {
+  display: inline;
+  margin: 0;
+}
+
+/* Small text: 20 / 24 px, justified, in columns. */
+.columns {
+  margin-top: calc(20 * var(--u));
+  column-gap: calc(16 * var(--u));
+  font-size: var(--text-reading);
+  line-height: var(--leading-reading);
+  text-align: justify;
+}
+
+/*
+ * A heading moves to the next column with the first line of its text. Firefox ignores
+ * break-after: avoid in columns, so the heading also holds a line-tall empty box, which its
+ * negative margin gives back to the text, and is kept whole.
+ */
+.heading {
+  font-size: inherit;
+  font-weight: 600;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.heading::after {
+  content: '';
+  display: block;
+  height: var(--leading-reading);
+  margin-bottom: calc(-1 * var(--leading-reading));
+}
+
+.paragraph + .heading,
+.paragraph + .paragraph {
+  margin-top: var(--leading-reading);
+}
+
+.distribution,
+.habitats {
+  columns: 3;
+  margin-inline: var(--page-gutter);
+}
+
+/* The right two columns. */
+.impact {
+  columns: 2;
+  margin-inline: calc(659 * var(--u)) var(--page-gutter);
+}
+
+/* The left two columns. */
+.socialImpact {
+  columns: 2;
+  width: calc(1222 * var(--u));
+  margin-left: var(--page-gutter);
+}
+
+/* Three photo cells of 548 px on the green grid, each a rounded tile with a symbol in its middle. */
+.photos {
+  margin-top: calc(31 * var(--u));
+}
+
+.photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--tile-aspect);
+}
+
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--line-grid)); /* straight edges under the grid lines, as in NavTile */
+  border: var(--line-art) solid var(--color-line);
+  border-radius: var(--tile-radius);
+}
+
+/* [4]: its first line starts at x 582; the second paragraph is two columns wide. */
+.biology {
+  margin: calc(17 * var(--u)) var(--page-gutter) 0;
+}
+
+.biology > :first-child {
+  text-indent: calc(539 * var(--u));
+}
+
+.biology > :nth-child(2) {
+  max-width: calc(1226 * var(--u));
+}
+
+.circles {
+  margin: calc(34 * var(--u)) 0 0 var(--page-gutter);
+}
+
+/* [8]: the right two columns, from x 654; its first line starts at x 1320. */
+.pathways {
+  margin: calc(61 * var(--u)) var(--page-gutter) 0 calc(654 * var(--u));
+  text-indent: calc(663 * var(--u));
+}
+
+.umbels {
+  margin-top: calc(12 * var(--u));
+}
+
+/* The end of [9], full width; its first line starts at x 649. */
+.succession {
+  margin: calc(24 * var(--u)) var(--page-gutter) 0;
+  text-indent: calc(605 * var(--u));
+}
+
+.leaves {
+  margin-top: calc(1 * var(--u));
+}

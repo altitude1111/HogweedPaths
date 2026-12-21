@@ -5,15 +5,17 @@
 
 export const mapActions = {
   addPatch: 'Add a patch',
+  addPatchDisabled: 'Patches are added in the humans view',
   /** The view switch names the view it leads to. */
   toView: { hogweed: 'To hogweed view', humans: 'To humans view' },
   notInPrototype: 'Not in this prototype yet',
 }
 
 /**
- * The conditions strip under the map: four signs, a set per view (Figma map frames, 2026-12-13).
- * The design shows the signs without captions; the names are used as accessible labels and
- * as a tooltip (provisional). `sign` is the exported illustration's file name.
+ * The conditions strip under the map, a set of signs per view: one row of four for humans, two
+ * rows for hogweed (Figma map frames, 2026-12-20: 366:30216, 366:30217), in reading order.
+ * The design shows the signs without captions; the names (from the home sign legends) are used
+ * as accessible labels and as a tooltip. `sign` is the exported illustration's file name.
  */
 export const conditionsStrip = {
   label: { humans: 'Conditions for humans', hogweed: 'Conditions for hogweed' },
@@ -25,9 +27,13 @@ export const conditionsStrip = {
   ],
   hogweed: [
     { sign: 'strip-cycle-timeline', name: 'Cycle Timeline' },
-    { sign: 'strip-strong-photosynthesis', name: 'Strong Photosynthesis' },
+    { sign: 'strip-growth-status', name: 'Growth Status' },
     { sign: 'strip-droughts', name: 'Droughts' },
     { sign: 'strip-carbon-dioxide', name: 'Carbon Dioxide (CO₂)' },
+    { sign: 'strip-strong-connection', name: 'Strong Connection' },
+    { sign: 'strip-strong-photosynthesis', name: 'Strong Photosynthesis' },
+    { sign: 'strip-strong-roots', name: 'Strong Roots' },
+    { sign: 'strip-strong-stems-and-leaves', name: 'Strong Stems & Leaves' },
   ],
 } as const
 
@@ -38,8 +44,8 @@ export function ordinal(n: number) {
   return `${n}${['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`
 }
 
-/** The cycle the design's dates are in ("21th Solar Day of Cicle 13895"). */
-const CURRENT_CICLE = 13895
+/** The cycle the design's dates are in ("21th Solar Day of Cycle 13895"). */
+const CURRENT_CYCLE = 13895
 
 /** Today's day of the year (1–366) stands in for the Solar Day. */
 export function solarDay(date: Date) {
@@ -50,7 +56,7 @@ export function solarDay(date: Date) {
 
 /** Starter details of a patch placed on the map; visitors edit them in the panel. */
 export const newPatchText = {
-  createdAt: (date: Date) => `${ordinal(solarDay(date))} Solar Day of Cicle ${CURRENT_CICLE}`,
+  createdAt: (date: Date) => `${ordinal(solarDay(date))} Solar Day of Cycle ${CURRENT_CYCLE}`,
   general: {
     species: 'Heracleum sosnowskyi',
     estimatedAge: 'Not recorded yet',
@@ -72,8 +78,8 @@ export const paletteText = {
   sizes: 'Size',
   kinds: 'Type',
   size: { '1x': '1x <10m', '4x': '4x <100m', '8x': '8x <500m' },
-  /** Names of the patch types; the design shows them only as colours. */
-  kind: { white: 'White', beige: 'Beige', mint: 'Mint', lavender: 'Lavender' },
+  /** The design labels only the sign, "Antimonea"; the colours are named for screen readers. */
+  kind: { white: 'White', yellow: 'Pale yellow', antimonea: 'Antimonea' },
   hint: 'Click on the map to place the patch. Esc cancels.',
 }
 
@@ -92,6 +98,8 @@ export const panelText = {
   participants: 'Participants',
   followedBy: (n: number) =>
     n === 0 ? 'No participants follow this patch yet.' : `Followed by ${n} participants:`,
+  /** After the first participant, who made the patch. */
+  creator: '(patch creator)',
   edit: 'Edit',
   save: 'Save',
   cancel: 'Cancel',
@@ -140,7 +148,15 @@ export const demoDataText = {
 }
 
 export const infoBoxText = {
-  sector: (name: string) => `Patch ${name}`, // the design calls the sector "Patch M34 – A"
+  /**
+   * "Ruropolis C21, Zone M34" and "M34 – A" become "Ruropolis C21," and "Sector M34, Zone A",
+   * as the map frames write it (the header calls M34 a zone: PLAN-v2.md, section 7).
+   */
+  place: (zone: string, sector: string) => {
+    const city = zone.split(',')[0]!
+    const [area, letter] = sector.split(' – ')
+    return [`${city},`, letter ? `Sector ${area}, Zone ${letter}` : sector].filter(Boolean)
+  },
   zoom: (step: string) => `Zoom ${step}`,
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
@@ -161,3 +177,20 @@ export const placeholderNames = [
   'Lida',
   'Dusia',
 ] as const
+
+/**
+ * Abbreviations in the map's place labels ("Rf-b3", "spc-a1") that the site shows differently
+ * from the design, lower case: "Rp" (Recycling Point) collides with Recovering Patch (RP), so the
+ * labels read "Rc" as the legend does (PLAN-v2.md, section 7). Figma stays as it is for v2;
+ * delete an entry once the design is fixed.
+ */
+const labelAbbreviationFixes: Record<string, string> = { rp: 'rc' }
+
+/** A place label as shown: its abbreviation fixed, in the design's letter case. */
+export function placeLabel(text: string): string {
+  const m = /^([a-z]+)(\s*[-–].*)$/i.exec(text)
+  const fix = m && labelAbbreviationFixes[m[1].toLowerCase()]
+  if (!m || !fix) return text
+  const cased = [...fix].map((c, i) => (m[1][i] === m[1][i]?.toUpperCase() ? c.toUpperCase() : c))
+  return cased.join('') + m[2]
+}

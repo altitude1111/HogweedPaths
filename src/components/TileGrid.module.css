@@ -12,7 +12,9 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--tile-columns), minmax(0, 1fr));
+  margin: 0; /* a list's own margin and bullets */
   padding: var(--line-grid);
+  list-style: none;
 }
 
 .grid::after,

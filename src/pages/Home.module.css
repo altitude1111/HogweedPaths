@@ -1,34 +1,16 @@
 /* Geometry from the Figma "home" frame; numbers are design pixels at 1920 wide. */
 
-/*
- * Three 613 px circles from x 41, right under the header (y 393), touching each other with no
- * space between them. Equal columns keep them touching at any page width.
- */
-.motifs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 0 calc(40 * var(--u)) 0 calc(41 * var(--u));
-}
-
-.motifs .motif {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-}
-
 /* Large green text at y 1057, then two text columns that start beside its last line (y 1373). */
 .intro {
   padding: calc(51 * var(--u)) var(--page-gutter) calc(16 * var(--u));
 }
 
 .lead {
-  color: var(--color-accent-dark);
+  color: var(--color-accent);
   font-size: var(--text-lead);
   line-height: 1;
   letter-spacing: var(--tracking-lead);
-  text-indent: calc(
-    582 * var(--u)
-  ); /* first line starts at x 622, under the second header column */
+  text-indent: calc(374 * var(--u)); /* first line starts at x 414 */
   text-wrap: pretty;
 }
 
@@ -66,17 +48,22 @@
   white-space: pre-line; /* line breaks from the design */
 }
 
+/* A 40 px patch sign, 60 px above the note's title (373:8346). */
+.noteSign {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  fill: var(--color-fg);
+  stroke: none;
+}
+
+.noteSign circle:first-child {
+  fill: none;
+  stroke: var(--color-fg);
+  stroke-width: 2;
+}
+
 .noteTitle {
   margin-bottom: var(--leading-note);
-}
-
-/* "Artifacts" title: text box at y 10412, 40 px under the humans signs tile; grid at y 10604. */
-.artifactsTitle {
-  padding-top: calc(60 * var(--u));
-  padding-bottom: calc(42 * var(--u));
-}
-
-.titleLink {
-  display: block;
-  text-decoration: none;
 }
