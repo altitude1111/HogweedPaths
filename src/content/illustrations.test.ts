@@ -36,6 +36,30 @@ describe('illustrations', () => {
     expect(new Set(names.map((sign) => sign.illustration)).size).toBe(names.length)
   })
 
+  it('give each sign in a group its own caption', () => {
+    // The design once captioned the observation point "Detour Recommended", like the sign
+    // before it; a caption repeated within a group is a copy-paste slip to fix in home.ts.
+    for (const group of signGroups) {
+      const captions = group.sections.flatMap((sec) => sec.signs.map((sign) => sign.caption))
+      const repeated = captions.filter((c, i) => captions.indexOf(c) !== i)
+      expect(repeated, group.id).toEqual([])
+    }
+  })
+
+  it('give each abbreviation one meaning across both sign groups', () => {
+    // "Recycling Point (RP)" once collided with "Recovering Patch (RP)". The same sign in both
+    // groups (P, Hogweed Patch) is fine; two names for one abbreviation are not.
+    const meanings = new Map<string, Set<string>>()
+    for (const sign of signGroups.flatMap((g) => g.sections.flatMap((sec) => sec.signs))) {
+      const m = /^(.*?)\s*\(([^)]+)\)$/.exec(sign.caption)
+      if (!m) continue
+      const abbr = m[2].toUpperCase()
+      meanings.set(abbr, (meanings.get(abbr) ?? new Set()).add(m[1].toLowerCase()))
+    }
+    const collisions = [...meanings].filter(([, names]) => names.size > 1)
+    expect(collisions.map(([abbr, names]) => `${abbr}: ${[...names].join(', ')}`)).toEqual([])
+  })
+
   it('have a design size', () => {
     for (const [name, data] of Object.entries(illustrations)) {
       expect(data.width, name).toBeGreaterThan(0)

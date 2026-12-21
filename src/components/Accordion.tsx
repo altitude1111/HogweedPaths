@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useId } from 'react'
+import { type CSSProperties, type ReactNode, useId, useLayoutEffect, useRef } from 'react'
 import { TileGrid } from './TileGrid.tsx'
 import s from './Accordion.module.css'
 
@@ -45,6 +45,7 @@ export function Accordion({
   layout = 'stretch',
 }: Props) {
   const titleClass = titleSize === 'section' ? s.sectionTitles : undefined
+  const toggle = useScrollKeeper(open, onOpenChange)
 
   if (layout === 'below') {
     return (
@@ -55,7 +56,7 @@ export function Accordion({
             item={item}
             closedHeight={closedHeight}
             open={open === item.id}
-            onToggle={() => onOpenChange(open === item.id ? null : item.id)}
+            onToggle={(button) => toggle(item.id, button)}
           />
         ))}
       </div>
@@ -70,18 +71,45 @@ export function Accordion({
           item={item}
           closedHeight={closedHeight}
           open={open === item.id}
-          onToggle={() => onOpenChange(open === item.id ? null : item.id)}
+          onToggle={(button) => toggle(item.id, button)}
         />
       ))}
     </TileGrid>
   )
 }
 
+/**
+ * Opens or closes an item and keeps the page where the reader is. Closing an open item above the
+ * clicked title would pull the page up under it and leave the reader at the end of the newly
+ * opened content; instead the title stays where it was clicked, and an item that opens then
+ * scrolls its title to the top of the window, so its content starts on screen.
+ */
+function useScrollKeeper(open: string | null, onOpenChange: (id: string | null) => void) {
+  const pending = useRef<{ button: HTMLElement; top: number; opening: boolean } | null>(null)
+
+  useLayoutEffect(() => {
+    const p = pending.current
+    if (!p) return
+    pending.current = null
+    window.scrollBy(0, p.button.getBoundingClientRect().top - p.top)
+    if (p.opening) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      p.button.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+    }
+  }, [open])
+
+  return (id: string, button: HTMLElement) => {
+    const opening = open !== id
+    pending.current = { button, top: button.getBoundingClientRect().top, opening }
+    onOpenChange(opening ? id : null)
+  }
+}
+
 interface ItemProps {
   item: AccordionItem
   closedHeight: number
   open: boolean
-  onToggle: () => void
+  onToggle: (button: HTMLElement) => void
 }
 
 function Item({ item, closedHeight, open, onToggle }: ItemProps) {
@@ -139,7 +167,7 @@ function Toggle({
   id: string
   title: string
   open: boolean
-  onToggle: () => void
+  onToggle: (button: HTMLElement) => void
 }) {
   return (
     <button
@@ -148,7 +176,7 @@ function Toggle({
       className={s.toggle}
       aria-expanded={open}
       aria-controls={`${id}-panel`}
-      onClick={onToggle}
+      onClick={(e) => onToggle(e.currentTarget)}
     >
       <span className={s.title}>{title}</span>
     </button>
