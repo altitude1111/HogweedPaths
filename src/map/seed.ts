@@ -27,6 +27,8 @@ export interface MapGeometry {
     width: number
     height: number
     box: { x: number; y: number; width: number; height: number }
+    /** The box's colour, for a label on a forest or water area (else the map background). */
+    fill?: string
     patchId?: string
   }[]
 }

@@ -26,13 +26,18 @@ import { download, figmaGet, loadEnv, printCallSummary, RateLimitError } from '.
 import { CACHE_FILE, revisionOf, screenshotPath } from './figma/cache.ts'
 import { drawSvg } from './figma/draw.ts'
 import { LegendError, readLegend, signRoot, slug } from './figma/legend.ts'
-import { designedTiles, designedTileStrip, hogweedMap, type SymbolKind } from './figma/hogweed.ts'
+import {
+  designedTileStrip,
+  designedVariants,
+  hogweedMap,
+  type SymbolKind,
+} from './figma/hogweed.ts'
 import {
   assignIds,
   type PatchGeometry,
   type PatchKind,
+  isActivePatch,
   pinsFromLabels,
-  ringDot,
   scanMap,
 } from './figma/patches.ts'
 import { formatStats } from './figma/soil.ts'
@@ -44,7 +49,7 @@ import {
   textStyleInventory,
   type TokenConfig,
 } from './figma/tokens.ts'
-import { countNodes, type FigmaFile, type FigmaNode, indexNodes } from './figma/types.ts'
+import { countNodes, type FigmaFile, type FigmaNode, indexNodes, type Rect } from './figma/types.ts'
 
 interface FrameRef {
   id: string
@@ -67,7 +72,8 @@ interface Config {
   frames: FrameRef[]
   homeLegends: LegendRef[]
   map: { id: string }
-  hogweedMap: { id: string }
+  /** Component sets whose hogweed variant draws a map tile in the hogweed view. */
+  hogweedMap: { componentSets: string[] }
   ignoredTopLevel: string[]
   illustrations: AssetRef[]
   tokens: TokenConfig
@@ -100,8 +106,8 @@ if (only !== undefined && only !== 'pages') {
 /** Leave the map alone: its base layers, patch geometry and node JSON stay as committed. */
 const pagesOnly = only === 'pages'
 
-/** The two committed node files that only the map export writes. */
-const MAP_NODE_FILES = ['the-whole-map.json', 'the-whole-map-hogweed.json']
+/** The committed node file that only the map export writes. */
+const MAP_NODE_FILES = ['the-whole-map.json']
 
 function writeFile(path: string, data: string | Buffer): void {
   mkdirSync(dirname(path), { recursive: true })
@@ -396,12 +402,42 @@ function summarize(
 
 // --- The map (steps 4-6 of main) ------------------------------------------------------------
 
+/**
+ * Text on the map that isn't a place label and can't be seen: wholly outside a frame that clips
+ * it (sector I's forest holds "oak trees alley" 259 units left of the forest since 2026-12-20).
+ * The base layer is an <image>, which can't draw text, so these are left out, with a warning.
+ * Any other text still stops the export.
+ */
+function hiddenTexts(scan: ReturnType<typeof scanMap>, warnings: string[]): string[] {
+  const skip = new Set([...scan.labels.map((l) => l.figmaId), ...scan.infoBoxIds])
+  const ids: string[] = []
+  const apart = (a: Rect, b: Rect) =>
+    a.x >= b.x + b.width || b.x >= a.x + a.width || a.y >= b.y + b.height || b.y >= a.y + a.height
+  for (const t of scan.tiles) {
+    const visit = (n: FigmaNode, clip: Rect) => {
+      if (n.visible === false || skip.has(n.id)) return
+      const b = n.absoluteBoundingBox
+      if (n.type === 'TEXT' && b && apart(b, clip)) {
+        ids.push(n.id)
+        warnings.push(
+          `text "${n.characters}" (${n.id}) in sector ${t.sector} lies outside the frame that clips it: left out of the map`,
+        )
+        return
+      }
+      const inner = n.clipsContent && b ? b : clip
+      for (const c of n.children ?? []) visit(c, inner)
+    }
+    visit(t.node, t.node.absoluteBoundingBox!)
+  }
+  return ids
+}
+
 /** Patches, place labels and both base layers. Skipped with --only pages. */
 function buildMap(
   config: Config,
   index: Map<string, FigmaNode>,
   mapNode: FigmaNode,
-  hogweedNode: FigmaNode,
+  hogweedSets: FigmaNode[],
   warnings: string[],
 ) {
   // 4. Patches and place labels.
@@ -425,13 +461,14 @@ function buildMap(
     ...scan.infoBoxIds,
     ...scan.labels.map((l) => l.figmaId),
     ...scan.skippedTiles.map((t) => t.id),
+    ...hiddenTexts(scan, warnings),
   ])
   const base = optimizeSvg(
     drawSvg(mapNode, { text: 'error', skip: (n) => humansSkip.has(n.id) }).svg,
   )
 
   // 6. Hogweed base layer: designer tiles where they exist, generated ones elsewhere.
-  const designed = designedTiles(hogweedNode)
+  const designed = designedVariants(scan.tiles, hogweedSets)
   const hogweedSkip = new Set(humansSkip)
   const designedReport: string[] = []
   for (const d of designed) {
@@ -441,7 +478,7 @@ function buildMap(
     const drawn: { x: number; y: number; d: number }[] = []
     const visit = (n: FigmaNode) => {
       if (n.visible === false) return
-      if (ringDot(n)) {
+      if (isActivePatch(n)) {
         const b = n.absoluteBoundingBox!
         drawn.push({
           x: d.x + b.x - origin.x + b.width / 2,
@@ -519,7 +556,7 @@ async function main(): Promise<void> {
       ? []
       : [
           { id: config.map.id, what: 'map' },
-          { id: config.hogweedMap.id, what: 'hogweed map' },
+          ...config.hogweedMap.componentSets.map((id) => ({ id, what: 'hogweed map variants' })),
         ]),
     ...Object.entries(config.tokens.colors).flatMap(([k, v]) =>
       'node' in v ? [{ id: v.node, what: `color token ${k}` }] : [],
@@ -548,7 +585,7 @@ async function main(): Promise<void> {
     ...config.pages.map((p) => p.id),
     ...config.frames.map((f) => f.id),
     config.map.id,
-    config.hogweedMap.id,
+    ...config.hogweedMap.componentSets,
     ...config.ignoredTopLevel,
   ])
   const unlistedTopLevel = (page.children ?? [])
@@ -559,16 +596,12 @@ async function main(): Promise<void> {
   //    lives in the map, or in a component set on the page (sector A since 2026-12-20).
   const prevManifest = readJson<Manifest>(OUT.manifest)
   const mapNode = index.get(config.map.id)
-  const hogweedNode = index.get(config.hogweedMap.id)
+  const hogweedSets = config.hogweedMap.componentSets.flatMap((id) => index.get(id) ?? [])
   const frames: { ref: FrameRef; node: FigmaNode }[] = [
     ...config.pages.map((ref) => ({ ref, node: index.get(ref.id)! })),
     ...config.frames.map((ref) => ({ ref, node: index.get(ref.id)! })),
   ]
-  if (!pagesOnly)
-    frames.push(
-      { ref: { id: config.map.id, slug: 'the-whole-map' }, node: mapNode! },
-      { ref: { id: config.hogweedMap.id, slug: 'the-whole-map-hogweed' }, node: hogweedNode! },
-    )
+  if (!pagesOnly) frames.push({ ref: { id: config.map.id, slug: 'the-whole-map' }, node: mapNode! })
   const componentSets = (page.children ?? []).filter((c) => c.type === 'COMPONENT_SET')
   const dedupe: Dedupe = {
     components: new Map(
@@ -578,12 +611,7 @@ async function main(): Promise<void> {
     ),
     tiles: new Map(),
   }
-  if (!pagesOnly) {
-    // Humans tiles first, then the hogweed map's own tiles, then what its inner frames hold.
-    registerTiles(mapNode!.children ?? [], dedupe)
-    registerTiles(hogweedNode!.children ?? [], dedupe)
-    for (const c of hogweedNode!.children ?? []) registerTiles(c.children ?? [], dedupe)
-  }
+  if (!pagesOnly) registerTiles(mapNode!.children ?? [], dedupe)
   const nodeFiles = new Map<string, string>()
   const manifestFrames: Manifest['frames'] = []
   if (pagesOnly) {
@@ -611,7 +639,7 @@ async function main(): Promise<void> {
   }
 
   // 4-6. The map: patches, labels, both base layers.
-  const map = pagesOnly ? undefined : buildMap(config, index, mapNode!, hogweedNode!, warnings)
+  const map = pagesOnly ? undefined : buildMap(config, index, mapNode!, hogweedSets, warnings)
   const prevGeometry = readJson<{ patches: PatchGeometry[] }>(OUT.geometry)
   const prevPatches = prevGeometry?.patches ?? []
   const patches = map?.patches ?? prevPatches
@@ -709,10 +737,7 @@ async function main(): Promise<void> {
     if ('value' in ref)
       warnings.push(`colour token ${name} is a fixed value (${ref.value}): ${ref.gone}`)
   const textStyles = textStyleInventory(pageNodes)
-  const colors = colorInventory([
-    ...pageNodes,
-    ...(map ? [mapNode!, hogweedNode!] : [mapNode, hogweedNode].filter((n) => n !== undefined)),
-  ])
+  const colors = colorInventory([...pageNodes, ...(mapNode ? [mapNode] : [])])
 
   // 10. Write everything.
   const geometry = map && {

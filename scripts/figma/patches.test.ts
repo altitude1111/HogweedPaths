@@ -80,7 +80,7 @@ function map(tiles: FigmaNode[]): FigmaNode {
   return node('FRAME', OX, OY, 3840, 960, { name: 'the whole map', children: tiles })
 }
 
-const kinds = { '#e5fffb': 'mint' } as const
+const kinds = { '#e5fffb': 'yellow' } as const
 
 describe('scanMap', () => {
   it('finds rings with a dot and lone solid dots, by shape', () => {
@@ -120,13 +120,60 @@ describe('scanMap', () => {
     const scan = scanMap(m, kinds)
     expect(scan.patches.map((p) => [p.status, p.size, p.kind, p.x, p.y])).toEqual([
       ['active', '1x', 'white', 120, 120],
-      ['active', '4x', 'mint', 240, 140],
+      ['active', '4x', 'yellow', 240, 140],
       ['active', '8x', 'white', 180, 480],
       ['cleaned', '1x', 'white', 608, 108],
     ])
     expect(scan.patches[0].sector).toBe('M34 – A')
     expect(scan.patches[0].zone).toBe('Ruropolis C21, Zone M34')
     expect(scan.infoBoxIds).toHaveLength(1)
+  })
+
+  it('finds the Antimonea sign as an active patch of its own type', () => {
+    const PINK: Paint = { type: 'SOLID', color: { r: 0xfb / 255, g: 0xe5 / 255, b: 1, a: 1 } }
+    const stroked = (x: number, y: number, w: number, h: number) =>
+      node('VECTOR', x, y, w, h, { strokes: [PINK] })
+    const sign = node('FRAME', OX + 1480, OY + 720, 80, 80, {
+      cornerRadius: 250,
+      strokes: [PINK],
+      children: [
+        stroked(OX + 1484, OY + 720, 72, 59),
+        stroked(OX + 1520, OY + 779, 0, 21),
+        stroked(OX + 1484, OY + 779, 71, 0),
+      ],
+    })
+    // The 40 unit biodiversity sign has lines in a circle too: not a patch.
+    const umbel = node('FRAME', OX + 300, OY + 100, 40, 40, {
+      cornerRadius: 20,
+      strokes: [WHITE],
+      children: [stroked(0, 0, 16, 29), stroked(0, 0, 16, 29), stroked(0, 0, 0, 39)],
+    })
+    const scan = scanMap(map([tile('left', OX, OY, [sign, umbel])]), kinds)
+    expect(scan.patches.map((p) => [p.figmaId, p.status, p.size, p.kind, p.x, p.y])).toEqual([
+      [sign.id, 'active', '4x', 'antimonea', 1520, 760],
+    ])
+  })
+
+  it('reads the info box wordings, and gives sector A the zone the others name', () => {
+    const box = (x: number, y: number, text: string) =>
+      node('GROUP', x, y, 480, 120, {
+        name: 'zoom',
+        children: [node('TEXT', x + 126, y + 18, 134, 45, { characters: text })],
+      })
+    const a = tile('left up', OX, OY, [
+      box(OX, OY + 880, 'Ruropolis C21, \nSector M34, Zone A\nZoom 2X'),
+    ])
+    const b = tile('centre up', OX + 1920, OY, [
+      box(OX + 1920, OY + 880, 'Ruropolis C21, Zone M34\nSector M34 – B\nZoom 2X'),
+    ])
+    expect(readInfoBoxes(a)).toMatchObject({ zone: undefined, sector: 'M34, Zone A' })
+    expect(readInfoBoxes(b)).toMatchObject({ zone: 'Ruropolis C21, Zone M34', sector: 'M34 – B' })
+    const scan = scanMap(map([a, b]), kinds)
+    expect(scan.tiles.map((t) => [t.sector, t.zone])).toEqual([
+      ['M34 – A', 'Ruropolis C21, Zone M34'],
+      ['M34 – B', 'Ruropolis C21, Zone M34'],
+    ])
+    expect(scan.infoBoxIds).toHaveLength(2)
   })
 
   it('names sectors by position, whatever their info box says', () => {
@@ -138,6 +185,10 @@ describe('scanMap', () => {
     expect(sectorAt({ x: 3840, y: 960, width: 1920, height: 960 }, 'Ruropolis C21, Zone M34')).toBe(
       'M34 – F',
     )
+    // The third row, since 2026-12-20.
+    expect(sectorAt({ x: 0, y: 1920, width: 1920, height: 960 }, 'Zone M34')).toBe('M34 – G')
+    expect(sectorAt({ x: 3840, y: 1920, width: 1920, height: 960 }, 'Zone M34')).toBe('M34 – I')
+    expect(sectorAt({ x: 0, y: 2880, width: 1920, height: 960 }, 'Zone M34')).toBeUndefined()
   })
 
   it('skips tiles that are hidden, outside the frame, or under an opaque later tile', () => {
@@ -269,6 +320,18 @@ describe('assignIds', () => {
     // a moved onto b's old place; b is gone.
     const { patches, counts } = assignIds([found('a', 200, 200)], previous, new Map())
     expect(patches.map((p) => [p.figmaId, p.id])).toEqual([['a', 'P1']])
+    expect(counts.node).toBe(1)
+  })
+
+  it('matches a layer that moved into an instance by its own id', () => {
+    // Sector A became an instance on 2026-12-20: its layer 294:72610 is now I338:94918;294:72610.
+    const previous = prev(['294:72610', 'P5', 560, 720])
+    const { patches, counts } = assignIds(
+      [found('I338:94918;294:72610', 0, 0)],
+      previous,
+      new Map(),
+    )
+    expect(patches.map((p) => p.id)).toEqual(['P5'])
     expect(counts.node).toBe(1)
   })
 })

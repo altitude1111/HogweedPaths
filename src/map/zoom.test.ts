@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import { areaAt, centreOn, isInView, nearestStep, stepFrom, toMap, zoomSteps } from './zoom.ts'
 
-const steps = zoomSteps(1920, 960, 5761, 1920)
+const steps = zoomSteps(1920, 960, 5760, 2880)
 
 describe('zoom steps', () => {
   it('maps 2X to the design view and 1X to the furthest view that fills the viewport', () => {
     expect(steps.map((s) => s.label)).toEqual(['1X', '2X', '4X', '8X'])
     expect(steps[1].k).toBe(1)
-    // A 3:1 map in a 2:1 viewport fills it by height: the whole height, part of the width.
-    expect(steps[0].k).toBeCloseTo(960 / 1920)
+    // A 2:1 map in a 2:1 viewport: the whole map fits, at a third of the design scale.
+    expect(steps[0].k).toBeCloseTo(1920 / 5760)
+  })
+
+  it('fills by height when the map is wider than the viewport', () => {
+    expect(zoomSteps(1920, 960, 5761, 1920)[0].k).toBeCloseTo(960 / 1920)
   })
 
   it('fills by width when the map is taller than the viewport', () => {
@@ -16,12 +20,12 @@ describe('zoom steps', () => {
   })
 
   it('never puts 1X closer than 2X', () => {
-    const tall = zoomSteps(800, 1200, 5761, 1920)
+    const tall = zoomSteps(800, 1200, 5760, 2880)
     expect(tall[0].k).toBeCloseTo(tall[1].k)
   })
 
   it('scales with the viewport width', () => {
-    expect(zoomSteps(1366, 683, 5761, 1920)[1].k).toBeCloseTo(1366 / 1920)
+    expect(zoomSteps(1366, 683, 5760, 2880)[1].k).toBeCloseTo(1366 / 1920)
   })
 
   it('names the nearest step', () => {

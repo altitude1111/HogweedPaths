@@ -4,12 +4,14 @@
 // generated from its humans tile by the symbol rules below, which were measured by matching
 // the designer's hogweed sector A against the humans sector A:
 //   kept as they are:  grid, zone outlines, hogweed patches of every kind (ring with a dot,
-//                      super, recovering, dried), Antimoneia
+//                      super, recovering, dried, Antimonea)
 //   infertile patch    -> dried patch (the small inner ring is dropped)
 //   removed:           cleaned patches, biodiversity recovery and loss, observation spots,
 //                      hogweed paths (arrows), place labels, info boxes
 //   facilities         -> obstruction: one outlined 40×40 square per 40-unit cell they cover
-//   biomass, water     -> obstruction area: the same rectangle without its hatching
+//   biomass, water     -> obstruction area: the same rectangle without its hatching, in the
+//                         background colour (forest and water have colours of their own since
+//                         2026-12-20; the designer's hogweed sector A draws them so)
 //   agricultural areas -> nutrient-rich soil on every cell, no outline
 // Then the soil is generated over the whole map at once (scripts/figma/soil.ts), so it runs on
 // across sector borders, including those with a designer's sector.
@@ -17,7 +19,7 @@
 // Classification is by shape, as for patches (layer names can't be trusted). A symbol the
 // rules don't recognise throws, with its node id: it is never kept or dropped silently.
 
-import { readInfoBoxes, readLabels, ringDot } from './patches.ts'
+import { isActivePatch, readInfoBoxes, readLabels } from './patches.ts'
 import {
   CELL,
   type CellRect,
@@ -27,9 +29,12 @@ import {
   Lattice,
   type Soil,
   SOIL_COLORS,
+  type SoilMap,
   type SoilStats,
   soilNodes,
   soilStats,
+  type Tint,
+  TINT_COLORS,
 } from './soil.ts'
 import { type FigmaNode, type Rect, solidHex, visiblePaints } from './types.ts'
 
@@ -44,7 +49,6 @@ export type SymbolKind =
   | 'recovering patch'
   | 'dried patch'
   | 'infertile patch'
-  | 'antimoneia'
   | 'biodiversity recovery'
   | 'biodiversity loss'
   | 'cleaned patch'
@@ -74,7 +78,6 @@ export const RULES: Record<SymbolKind, Rule> = {
   'recovering patch': 'keep',
   'dried patch': 'keep',
   'infertile patch': 'to dried patch',
-  antimoneia: 'keep',
   'biodiversity recovery': 'remove',
   'biodiversity loss': 'remove',
   'cleaned patch': 'remove',
@@ -93,7 +96,6 @@ const SYMBOLS = new Set<SymbolKind>([
   'recovering patch',
   'dried patch',
   'infertile patch',
-  'antimoneia',
 ])
 
 const visibleKids = (n: FigmaNode) => (n.children ?? []).filter((c) => c.visible !== false)
@@ -139,16 +141,22 @@ function onLattice(length: number): boolean {
 }
 
 /** What a node on a humans tile is, or undefined if the rules don't know it. */
-export function classify(
-  n: FigmaNode,
-  ctx: { tile: FigmaNode; bg: string | undefined; infoBoxes: Set<string> },
-): SymbolKind | undefined {
+export interface ClassifyContext {
+  tile: FigmaNode
+  bg: string | undefined
+  infoBoxes: Set<string>
+  /** Place labels, as the patch scanner reads them (some sit on an area's colour). */
+  labels: Set<string>
+}
+
+export function classify(n: FigmaNode, ctx: ClassifyContext): SymbolKind | undefined {
   const b = box(n)
   const t = box(ctx.tile)
   const kids = visibleKids(n)
   const fill = solidHex(visiblePaints(n.fills)[0])
 
   if (ctx.infoBoxes.has(n.id)) return 'info box'
+  if (ctx.labels.has(n.id)) return 'place label'
 
   if (n.type === 'RECTANGLE') {
     if (hasFill(n) && !hasStroke(n) && near(b.width, t.width) && near(b.height, t.height))
@@ -198,7 +206,8 @@ export function classify(
   }
 
   if (isCircularFrame(n)) {
-    if (ringDot(n)) return 'hogweed patch'
+    // Active patches of every type, Antimonea signs included (React draws them).
+    if (isActivePatch(n)) return 'hogweed patch'
     if (kids.length === 0) return 'dried patch'
     if (kids.length === 1 && kids[0].type === 'ELLIPSE') {
       const k = kids[0]
@@ -207,16 +216,16 @@ export function classify(
       return undefined
     }
     if (kids.every((k) => k.type === 'VECTOR' && hasStroke(k))) {
-      // Antimoneia: a leaf in an 80 unit circle; the 40 unit signs are umbels (3 lines) or an X.
-      if (b.width >= 60 && kids.length === 4) return 'antimoneia'
+      // The 40 unit signs are umbels (3 lines) or an X; an 80 unit one is an Antimonea patch.
       if (kids.length === 3) return 'biodiversity recovery'
       if (kids.length === 2) return 'biodiversity loss'
     }
     return undefined
   }
 
-  // Areas: frames filled with the background colour and outlined.
-  if (fill && fill === ctx.bg && hasStroke(n) && b.width >= CELL * 2) {
+  // Areas: outlined frames filled with the background colour, or (since 2026-12-20) with a
+  // colour of their own: forest and water.
+  if (fill && hasStroke(n) && b.width >= CELL * 2 && b.height >= CELL * 2) {
     const art = kids.filter(
       (k) => !(k.type === 'FRAME' && visibleKids(k).some((c) => c.type === 'TEXT')),
     )
@@ -242,6 +251,16 @@ export function classify(
   return undefined
 }
 
+/**
+ * Water or forest: water is hatched with vertical lines, forest (and v1's biomass) with
+ * horizontal ones (the legend's "water logs" and "forests"). The frames are rotated, so this
+ * looks at the lines as drawn.
+ */
+export function isWater(area: FigmaNode): boolean {
+  const lines = visibleKids(area).filter(isLine)
+  return lines.length > 0 && lines.every((l) => box(l).width < 0.5)
+}
+
 function hasText(n: FigmaNode): boolean {
   return n.type === 'TEXT' || (n.children ?? []).some(hasText)
 }
@@ -257,6 +276,8 @@ export interface TileGround {
   symbols: Rect[]
   /** Obstruction areas (biomass, water): no soil inside. */
   areas: Rect[]
+  /** Which of the areas are water (the others are forest or biomass), by index. */
+  water?: boolean[]
   /** Agricultural areas: nutrient-rich soil on every cell. */
   fertile: Rect[]
 }
@@ -309,16 +330,18 @@ export function hogweedTile(
 ): { tile: FigmaNode; census: TileCensus; ground: TileGround } {
   const bg = solidHex(visiblePaints(tile.fills)[0])
   const infoBoxes = new Set(readInfoBoxes(tile).ids)
-  const ctx = { tile, bg, infoBoxes }
   const origin = box(tile)
+  const labels = new Set(readLabels(tile, origin).map((l) => l.figmaId))
+  const ctx: ClassifyContext = { tile, bg, infoBoxes, labels }
   const census: TileCensus = { counts: {}, unknown: [] }
-  const ground: TileGround = { symbols: [], areas: [], fertile: [] }
+  const ground: TileGround = { symbols: [], areas: [], fertile: [], water: [] }
   const rel = (n: FigmaNode): Rect => {
     const b = box(n)
     return { x: b.x - origin.x, y: b.y - origin.y, width: b.width, height: b.height }
   }
 
-  const convert = (n: FigmaNode, parent: FigmaNode): FigmaNode[] => {
+  /** rotated: some group above n is rotated or flipped, so its box is no offset to place by. */
+  const convert = (n: FigmaNode, parent: FigmaNode, rotated = false): FigmaNode[] => {
     if (n.visible === false) return []
     const kind = classify(n, ctx)
     if (!kind) {
@@ -336,22 +359,28 @@ export function hogweedTile(
       case 'remove':
         return []
       case 'recurse': {
-        if (!isTranslation(n.relativeTransform))
-          throw new Error(`Hogweed view: rotated group "${n.name}" (${n.id}) in sector ${sector}`)
-        const children = (n.children ?? []).flatMap((c) => convert(c, n))
+        // A rotated group is fine as long as what it holds is kept or dropped as it is (sector G's
+        // zone outlines are a group turned 180°); only new squares need placing inside it.
+        const turned = rotated || !isTranslation(n.relativeTransform)
+        const children = (n.children ?? []).flatMap((c) => convert(c, n, turned))
         return children.length ? [{ ...n, children }] : []
       }
       case 'to dried patch':
         return [{ ...n, children: [] }]
       case 'to obstruction area':
         ground.areas.push(rel(n))
-        return [{ ...n, children: [] }]
+        ground.water!.push(isWater(n))
+        return [{ ...n, fills: tile.fills, children: [] }]
       case 'to nutrient-rich soil':
         ground.fertile.push(rel(n))
         return []
       case 'to obstruction squares': {
         // Squares are placed in the parent's coordinates; parents here are the tile or
         // unrotated groups, so that is the parent's box offset.
+        if (rotated)
+          throw new Error(
+            `Hogweed view: facility "${n.name}" (${n.id}) in a rotated group in sector ${sector}`,
+          )
         const pb = parent === tile ? origin : box(parent)
         return footprint(rel(n)).map(([c, r]) => {
           ground.symbols.push({ x: c * CELL, y: r * CELL, width: CELL, height: CELL })
@@ -386,6 +415,7 @@ function soilDots(tile: FigmaNode): number {
 /** A tile counts as drawn in the hogweed style once it has this many soil dots. */
 const DESIGNED_MIN_DOTS = 50
 
+/** A sector the designer drew in the hogweed style. */
 export interface DesignedTile {
   node: FigmaNode
   /** Offset in map coordinates: which sector it is. */
@@ -395,44 +425,49 @@ export interface DesignedTile {
 }
 
 /**
- * Tiles in "the whole map hogweed" that the designer has drawn in the hogweed style, wherever
- * they sit in it (top level, or inside a frame such as `focus`). One per sector: the one with
- * the most soil dots.
+ * Sectors the designer drew in the hogweed style as a component variant (since 2026-12-20): a
+ * map tile that is an instance of a variant in one of `sets` is drawn, in the hogweed view, from
+ * the set's variant that has soil dots. Sector A is the only one so far (338:90777).
  */
-export function designedTiles(hogweedMap: FigmaNode): DesignedTile[] {
-  const origin = box(hogweedMap)
-  const found = new Map<string, DesignedTile>()
-  const visit = (n: FigmaNode, depth: number) => {
-    if (n.visible === false) return
-    const b = box(n)
-    if (n.type === 'FRAME' && near(b.width, 1920) && near(b.height, 960)) {
-      const dots = soilDots(n)
-      if (dots >= DESIGNED_MIN_DOTS) {
-        const x = Math.round((b.x - origin.x) / 1920) * 1920
-        const y = Math.round((b.y - origin.y) / 960) * 960
-        const prev = found.get(`${x},${y}`)
-        if (!prev || prev.dots < dots) found.set(`${x},${y}`, { node: n, x, y, dots })
-        return
-      }
-    }
-    if (depth < 2) for (const c of n.children ?? []) visit(c, depth + 1)
+export function designedVariants(
+  tiles: { node: FigmaNode; x: number; y: number }[],
+  sets: FigmaNode[],
+): DesignedTile[] {
+  const out: DesignedTile[] = []
+  for (const t of tiles) {
+    if (t.node.type !== 'INSTANCE') continue
+    const set = sets.find((s) => s.children?.some((v) => v.id === t.node.componentId))
+    if (!set) continue
+    const variants = (set.children ?? [])
+      .filter((v) => v.type === 'COMPONENT' && v.id !== t.node.componentId)
+      .map((v) => ({ node: v, x: t.x, y: t.y, dots: soilDots(v) }))
+      .filter((v) => v.dots >= DESIGNED_MIN_DOTS)
+      .sort((a, b) => b.dots - a.dots)
+    if (variants[0]) out.push(variants[0])
   }
-  for (const c of hogweedMap.children ?? []) visit(c, 1)
-  return [...found.values()]
+  return out
 }
 
 /**
  * The soil a designer drew on a hogweed tile, and the ground under it, in the tile's
- * coordinates: soil dots (by colour), dry soil cells, obstruction areas, and every other mark
- * on the lattice (patches, obstruction squares, Antimoneia) as a symbol.
+ * coordinates: soil dots (by colour), tinted ground (dry, waterlogged), obstruction areas, and
+ * every other mark on the lattice (patches, obstruction squares, Antimonea) as a symbol.
  */
 export function readDesignedTile(tile: FigmaNode): TileGround & {
   soil: { x: number; y: number; soil: Exclude<Soil, 'blank'> }[]
+  tints: { rect: Rect; tint: Tint }[]
 } {
   const origin = box(tile)
   const bg = solidHex(visiblePaints(tile.fills)[0])
   const byColor = new Map(Object.entries(SOIL_COLORS).map(([k, v]) => [v, k as 'weak']))
-  const out: ReturnType<typeof readDesignedTile> = { symbols: [], areas: [], fertile: [], soil: [] }
+  const byTint = new Map(Object.entries(TINT_COLORS).map(([k, v]) => [v, k as Tint]))
+  const out: ReturnType<typeof readDesignedTile> = {
+    symbols: [],
+    areas: [],
+    fertile: [],
+    soil: [],
+    tints: [],
+  }
   const skip = new Set([
     ...readInfoBoxes(tile).ids,
     ...readLabels(tile, origin).map((l) => l.figmaId),
@@ -460,13 +495,21 @@ export function readDesignedTile(tile: FigmaNode): TileGround & {
       out.soil.push({ x: b.x - origin.x + b.width / 2, y: b.y - origin.y + b.height / 2, soil })
       return
     }
-    // Dry soil: a 40×40 cell filled with see-through white.
+    // Tinted ground: a rectangle in a tint colour, no outline (since 2026-12-20).
+    const tint = hex && !hasStroke(n) ? byTint.get(hex) : undefined
+    if ((n.type === 'RECTANGLE' || n.type === 'FRAME') && tint) {
+      out.tints.push({ rect: rel(n), tint })
+      return
+    }
+    // Dry soil until 2026-12-20: a 40×40 cell filled with see-through white, outlined, holding
+    // a weak dot.
     if (n.type === 'FRAME' && near(b.width, CELL, 2) && near(b.height, CELL, 2) && hex) {
       if (hex.length > 7 && hasStroke(n)) {
+        out.tints.push({ rect: rel(n), tint: 'dry' })
         out.soil.push({
           x: b.x - origin.x + b.width / 2,
           y: b.y - origin.y + b.height / 2,
-          soil: 'dry',
+          soil: 'weak',
         })
         return
       }
@@ -507,7 +550,7 @@ export function hogweedMap(
 ): {
   root: FigmaNode
   sectors: HogweedSector[]
-  soil: Lattice<Soil | null>
+  soil: SoilMap
   ground: Lattice<Ground>
 } {
   const size = box(humansMap)
@@ -515,7 +558,9 @@ export function hogweedMap(
   const rows = Math.round(size.height / CELL)
   const groundMap = new Lattice<Ground>(cols, rows, 'free')
   const fixed = new Lattice<Soil | null | undefined>(cols, rows, undefined)
+  const fixedTint = new Lattice<Tint | null | undefined>(cols, rows, undefined)
   const areas: CellRect[] = []
+  const water: boolean[] = []
   const each = (rect: CellRect, f: (c: number, r: number) => void) => {
     for (let r = rect.r; r < rect.r + rect.h; r++)
       for (let c = rect.c; c < rect.c + rect.w; c++) f(c, r)
@@ -541,9 +586,11 @@ export function hogweedMap(
       each(cells, (c, r) => {
         const kind = groundMap.get(c, r)
         fixed.set(c, r, kind === 'symbol' || kind === 'area' ? null : 'blank')
+        fixedTint.set(c, r, null)
       })
       for (const s of g.soil)
         fixed.set(Math.floor((t.x + s.x) / CELL), Math.floor((t.y + s.y) / CELL), s.soil)
+      for (const x of g.tints) each(toCells(t, x.rect), (c, r) => fixedTint.set(c, r, x.tint))
       // Same place as the humans tile, whatever frame the designer drew it in.
       const node = {
         ...own.node,
@@ -556,17 +603,30 @@ export function hogweedMap(
     }
     const { tile, census, ground } = hogweedTile(t.node, sector)
     layGround(t, ground)
-    for (const b of ground.areas) areas.push(toCells(t, b))
+    ground.areas.forEach((b, i) => {
+      areas.push(toCells(t, b))
+      water.push(ground.water?.[i] ?? false)
+    })
     return { sector, source: 'generated' as const, node: tile, census, cells }
   })
 
-  const soil = generateSoil({ ground: groundMap, fixed, areas })
+  const soil = generateSoil({ ground: groundMap, fixed, areas, water, fixedTint })
   const sectors: HogweedSector[] = built.map((s) => {
     const stats = soilStats(soil, groundMap, s.cells)
     if (s.source === 'designer') return { ...s, soil: stats }
+    // Tints go under the grid, right above the tile's background rectangle if it has one, as
+    // the designer layers them; dots on top of everything.
+    const { tints, dots } = soilNodes(soil, s.cells, s.node.id)
+    const kids = s.node.children ?? []
+    const tb = box(s.node)
+    const bgFirst =
+      kids[0]?.type === 'RECTANGLE' &&
+      near(box(kids[0]).width, tb.width) &&
+      near(box(kids[0]).height, tb.height)
+    const at = bgFirst ? 1 : 0
     const node = {
       ...s.node,
-      children: [...(s.node.children ?? []), ...soilNodes(soil, s.cells, s.node.id)],
+      children: [...kids.slice(0, at), ...tints, ...kids.slice(at), ...dots],
     }
     return { ...s, node, soil: stats }
   })
@@ -583,7 +643,7 @@ export function designedTileStrip(tile: FigmaNode, origin: Rect): string[] {
   const ids = [...readInfoBoxes(tile).ids, ...readLabels(tile, origin).map((l) => l.figmaId)]
   const visit = (n: FigmaNode) => {
     if (n.visible === false) return
-    if (ringDot(n)) {
+    if (isActivePatch(n)) {
       ids.push(n.id)
       return
     }

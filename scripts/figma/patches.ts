@@ -3,7 +3,8 @@
 // Classification is by shape, not by layer name: in the Figma file "hogweed S" is also
 // used for the biodiversity-recovery and learning-centre symbols.
 //   active patch  = a circular frame (corner radius = half its width) with a stroke and
-//                   exactly one filled, centred ellipse inside ("ring with a dot")
+//                   exactly one filled, centred ellipse inside ("ring with a dot"), or the
+//                   Antimoneia sign stroked in the Antimonea patch colour (since 2026-12-20)
 //   cleaned patch = a lone filled circle 12-20 px across ("solid dot")
 //
 // Ids are labels such as "P5". A patch keeps its label across re-exports because the
@@ -18,7 +19,8 @@
 import { type FigmaNode, type Rect, solidHex, visiblePaints, walk } from './types.ts'
 
 export type PatchSize = '1x' | '4x' | '8x'
-export type PatchKind = 'white' | 'beige' | 'mint' | 'lavender'
+/** Patch types (PLAN-v2 section 3, "Patch types"): read from the patch-* colour tokens. */
+export type PatchKind = 'white' | 'yellow' | 'antimonea'
 export type PatchStatus = 'active' | 'cleaned'
 
 export interface FoundPatch {
@@ -56,7 +58,11 @@ export interface MapScan {
   patches: FoundPatch[]
 }
 
-const INFO_BOX_TEXT = /^(.*Zone .*)\n\s*Patch\s+(.+?)\s*\n\s*Zoom/i
+/**
+ * The info box text: "Ruropolis C21, Zone M34 / Sector M34 – E / Zoom 2X" (until 2026-12-13
+ * "Patch M34 – E"), or on sector A "Ruropolis C21, / Sector M34, Zone A / Zoom 2X".
+ */
+const INFO_BOX_TEXT = /^(.*?)\s*\n\s*(?:Patch|Sector)\s+(.+?)\s*\n\s*Zoom/i
 
 /** The largest an info box ("legend A" or the "zoom" group around it) is drawn. */
 const INFO_BOX_MAX = { width: 500, height: 170 }
@@ -116,6 +122,28 @@ export function ringDot(node: FigmaNode): FigmaNode | undefined {
   return off <= 2 ? dot : undefined
 }
 
+/**
+ * An Antimonea patch: the Antimoneia sign (a leaf over a stem) in a stroked circle of 60 units or
+ * more, holding nothing but stroked lines. The 40 unit circles with lines inside are the
+ * biodiversity signs, not patches.
+ */
+export function antimoneaSign(node: FigmaNode): boolean {
+  const b = node.absoluteBoundingBox
+  if (node.type !== 'FRAME' || !b || !isCircle(b) || b.width < 60) return false
+  if ((node.cornerRadius ?? 0) < b.width / 2 - 1) return false
+  if (visiblePaints(node.strokes).length === 0 || visiblePaints(node.fills).length > 0) return false
+  const kids = (node.children ?? []).filter((c) => c.visible !== false)
+  return (
+    kids.length >= 2 &&
+    kids.every((k) => k.type === 'VECTOR' && visiblePaints(k.strokes).length > 0)
+  )
+}
+
+/** An active patch of any type: a ring with a dot or an Antimonea sign. */
+export function isActivePatch(node: FigmaNode): boolean {
+  return !!ringDot(node) || antimoneaSign(node)
+}
+
 export function isCleanedDot(
   node: FigmaNode,
   parent: FigmaNode | undefined,
@@ -153,7 +181,8 @@ export function readInfoBoxes(tile: FigmaNode): { ids: string[]; zone?: string; 
       })
       if (box && !ids.includes(box.id)) ids.push(box.id)
       const m = INFO_BOX_TEXT.exec(n.characters)!
-      zone ??= m[1].trim()
+      // Sector A's box swaps the terms ("Sector M34, Zone A"): its first line names no zone.
+      if (/Zone\s+\S/.test(m[1])) zone ??= m[1].trim()
       sector ??= m[2].trim()
       return
     }
@@ -172,22 +201,43 @@ export interface MapLabel {
   height: number
   /** The background-coloured box behind the text, which breaks the lines under it. */
   box: Rect
+  /** The box's colour when it isn't the map background: a label on a forest or water area. */
+  fill?: string
   pinsPatch?: string // Figma id of the patch a "p5"-style label names
 }
 
 /**
- * Place labels ("oak trees alley", "spc-a2", "Rf–A1"): frames filled with the tile background
- * colour that hold a single text. Their position relative to the map is their map position.
+ * The fill colours of a tile's areas (forest, water: outlined frames with a fill of their own,
+ * since 2026-12-20), on which labels sit in the area's colour.
+ */
+function areaFills(tile: FigmaNode): Set<string> {
+  const fills = new Set<string>()
+  walk(tile, (n) => {
+    if (n.visible === false) return false
+    const b = n.absoluteBoundingBox
+    const fill = solidHex(visiblePaints(n.fills)[0])
+    if (n !== tile && n.type === 'FRAME' && b && b.width >= 80 && b.height >= 80 && fill)
+      if (visiblePaints(n.strokes).length > 0) fills.add(fill)
+  })
+  return fills
+}
+
+/**
+ * Place labels ("oak trees alley", "spc-a2", "Rf–A1", "wl m34–e"): frames that hold a single
+ * text, filled with the tile background colour, or with an area's colour for a label on that
+ * area. Their position relative to the map is their map position.
  */
 export function readLabels(tile: FigmaNode, origin: Rect): MapLabel[] {
   const bg = solidHex(visiblePaints(tile.fills)[0])
+  const onArea = areaFills(tile)
   const labels: MapLabel[] = []
   walk(tile, (n) => {
     if (n.visible === false) return false
     if (n === tile || n.type !== 'FRAME' || !n.absoluteBoundingBox) return
     const kids = (n.children ?? []).filter((c) => c.visible !== false)
     const fill = solidHex(visiblePaints(n.fills)[0])
-    if (kids.length !== 1 || kids[0].type !== 'TEXT' || !bg || fill !== bg) return
+    if (kids.length !== 1 || kids[0].type !== 'TEXT' || !bg || !fill) return
+    if (fill !== bg && !(onArea.has(fill) && n.absoluteBoundingBox.height <= 40)) return
     const t = kids[0]
     if (!t.characters?.trim() || !t.absoluteBoundingBox || INFO_BOX_TEXT.test(t.characters)) return
     const b = rel(t.absoluteBoundingBox, origin)
@@ -200,6 +250,7 @@ export function readLabels(tile: FigmaNode, origin: Rect): MapLabel[] {
       width: round(b.width),
       height: round(b.height),
       box: { x: round(box.x), y: round(box.y), width: round(box.width), height: round(box.height) },
+      ...(fill !== bg ? { fill } : {}),
     })
     return false
   })
@@ -238,21 +289,31 @@ export function mapTiles(map: FigmaNode): Pick<MapScan, 'tiles' | 'skippedTiles'
     }
     const info = readInfoBoxes(node)
     infoBoxIds.push(...info.ids)
-    tiles.push({ node, x: b.x, y: b.y, zone: info.zone, sector: sectorAt(b, info.zone) })
+    tiles.push({ node, x: b.x, y: b.y, zone: info.zone })
   })
+  // A tile whose box names no zone (sector A's) is in the zone the others name.
+  const zones = tiles.map((t) => t.zone).filter((z) => z !== undefined)
+  const common = zones.sort(
+    (a, b) => zones.filter((z) => z === b).length - zones.filter((z) => z === a).length,
+  )[0]
+  for (const t of tiles) {
+    t.zone ??= common
+    t.sector = sectorAt({ ...t.node.absoluteBoundingBox!, x: t.x, y: t.y }, t.zone)
+  }
   return { tiles, skippedTiles, infoBoxIds }
 }
 
 /**
- * Sector name by position: A B C on the top row, D E F below, as named in the zone ("M34 – A").
- * Not read from the info boxes: since 2026-12-13 several tiles carry a copy of sector A's box.
+ * Sector name by position: A B C on the top row, D E F, then G H I, as named in the zone
+ * ("M34 – A"). Not read from the info boxes: on 2026-12-13 several tiles carried a copy of
+ * sector A's box. Since 2026-12-20 every box agrees with this naming (PLAN-v2 open question 7).
  */
 export function sectorAt(b: Rect, zone: string | undefined): string | undefined {
   const col = Math.round(b.x / 1920)
   const row = Math.round(b.y / 960)
-  if (col < 0 || col > 2 || row < 0 || row > 1) return undefined
+  if (col < 0 || col > 2 || row < 0 || row > 2) return undefined
   const code = zone && /Zone\s+(\S+)/.exec(zone)?.[1]
-  const letter = 'ABCDEF'[row * 3 + col]
+  const letter = 'ABCDEFGHI'[row * 3 + col]
   return code ? `${code} – ${letter}` : letter
 }
 
@@ -273,16 +334,18 @@ export function findPatches(
     const cy = r.y + r.height / 2
     if (cx < 0 || cy < 0 || cx > origin.width || cy > origin.height) return
     const dot = ringDot(n)
-    if (dot || isCleanedDot(n, parent, tile.node)) {
+    const sign = !dot && antimoneaSign(n)
+    if (dot || sign || isCleanedDot(n, parent, tile.node)) {
+      const active = !!dot || sign
       patches.push({
         figmaId: n.id,
         layerName: n.name,
         x: round(cx),
         y: round(cy),
         d: round(r.width),
-        size: dot ? sizeClass(r.width) : '1x',
-        status: dot ? 'active' : 'cleaned',
-        kind: kindOf(dot ?? n, kindColors),
+        size: active ? sizeClass(r.width) : '1x',
+        status: active ? 'active' : 'cleaned',
+        kind: sign ? 'antimonea' : kindOf(dot ?? n, kindColors),
         zone: tile.zone,
         sector: tile.sector,
       })
@@ -386,9 +449,12 @@ export function assignIds(
     const pin = designPins.get(p.figmaId)
     if (pin) claim(p.figmaId, pin, 'label', 'map label')
   }
-  const byNode = new Map(previous.map((p) => [p.figmaId, p.id]))
+  // A layer inside an instance has the id "I<instance>;<layer in the component>": the layer's
+  // own id is the last part (sector A became an instance on 2026-12-20).
+  const own = (figmaId: string) => figmaId.split(';').pop()!
+  const byNode = new Map(previous.map((p) => [own(p.figmaId), p.id]))
   for (const p of found) {
-    const prev = byNode.get(p.figmaId)
+    const prev = byNode.get(own(p.figmaId))
     if (prev) claim(p.figmaId, prev, 'node', 'previous export')
   }
   for (const p of found) {
