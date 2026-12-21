@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { illustrations } from '../assets/illustrations.ts'
-import { artifactCells, motifs, signGroups } from './home.ts'
+import { artifactSymbol, artifactsPageCount } from './artifacts.ts'
+import { gallery, signGroups } from './home.ts'
 import { conditionsStrip } from './map.ts'
 import { loopIllustration } from './mothersTales.ts'
 
 const used = [
-  ...motifs,
+  ...gallery,
   ...signGroups.flatMap((group) =>
     group.sections.flatMap((section) => section.signs.map((sign) => sign.illustration)),
   ),
-  ...artifactCells.flatMap((cell) => (cell.illustration ? [cell.illustration] : [])),
+  ...Array.from({ length: artifactsPageCount }, (_, i) => artifactSymbol(i + 1)),
   loopIllustration,
   ...[...conditionsStrip.humans, ...conditionsStrip.hogweed].map((cell) => cell.sign),
 ]
@@ -19,14 +20,19 @@ describe('illustrations', () => {
     for (const name of used) expect(illustrations, name).toHaveProperty(name)
   })
 
-  it('label the home artifacts grid a.no 1 to 16', () => {
-    expect(artifactCells.map((cell) => cell.label)).toEqual(
-      Array.from({ length: 16 }, (_, i) => `a.no ${i + 1}`),
+  it('give artifact cells the 8 symbols in turn, as the Figma cells do', () => {
+    expect([1, 4, 8, 9, 12, 24].map(artifactSymbol)).toEqual(
+      [1, 4, 8, 1, 4, 8].map((n) => `artifact-symbol-${n}`),
     )
   })
 
+  it('make the gallery from 12 different 613 px symbols', () => {
+    expect(new Set(gallery).size).toBe(12)
+    for (const name of gallery) expect(illustrations[name]?.width, name).toBe(613)
+  })
+
   it('give both home sign groups their signs, each drawn once', () => {
-    expect(signGroups.map((group) => group.id)).toEqual(['hogweed', 'humans'])
+    expect(signGroups.map((group) => group.id)).toEqual(['humans', 'hogweed'])
     const names = signGroups.flatMap((g) => g.sections.flatMap((sec) => sec.signs))
     expect(names.length).toBeGreaterThan(0)
     expect(new Set(names.map((sign) => sign.illustration)).size).toBe(names.length)

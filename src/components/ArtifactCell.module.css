@@ -1,13 +1,16 @@
-/* Figma: cells 480 × 480, one stadium each, label in the middle (40 px display font). */
+/*
+ * Figma cells: 480 × 480, one stadium each, the label in the middle (40 px display font), the
+ * number in a 20 px box at (230, 430); on hover the 320 px symbol at (80, 80) replaces the label.
+ */
 .cell {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
   color: var(--color-fg);
-  text-decoration: none;
 }
 
 .cell:focus-visible {
+  outline: 2px solid var(--color-accent);
   outline-offset: -8px;
 }
 
@@ -18,15 +21,10 @@
   inset: calc(-1 * var(--line-grid));
   border: var(--line-art) solid var(--color-line);
   border-radius: var(--tile-radius);
-  transition: background-color 150ms ease;
-}
-
-.cell:hover::before {
-  background-color: var(--color-tile-hover);
 }
 
 .label {
-  position: relative; /* above the outline's hover fill */
+  position: relative; /* above the outline */
   font-family: var(--font-display);
   font-style: var(--font-display-style);
   font-weight: var(--font-display-weight);
@@ -43,17 +41,27 @@
   transform: skewX(var(--font-display-skew));
 }
 
-/* The pattern: 320 px square at (80, 80); its number in a 20 px box at (229, 430). */
-.pattern {
+.symbol {
   position: absolute;
   top: calc(80 * var(--u));
   left: calc(80 * var(--u));
+  visibility: hidden;
+}
+
+.cell:hover .label,
+.cell:focus-visible .label {
+  visibility: hidden;
+}
+
+.cell:hover .symbol,
+.cell:focus-visible .symbol {
+  visibility: visible;
 }
 
 .number {
   position: absolute;
   top: calc(430 * var(--u));
-  left: calc(229 * var(--u));
+  left: calc(230 * var(--u));
   width: calc(20 * var(--u));
   font-size: var(--text-small);
   font-weight: 600;

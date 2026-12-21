@@ -110,13 +110,13 @@
   ],
   "homeLegends": [
     {
-      "frame": "364:16492",
-      "group": "hogweed",
-      "$comment": "The home frame with \"hogweed signs\" open. Its signs are read by scripts/figma/legend.ts into src/data/home-signs.json, in the order of this list."
+      "frame": "364:12562",
+      "group": "humans",
+      "$comment": "The home frame with \"humans signs\" open. Its signs are read by scripts/figma/legend.ts into src/data/home-signs.json, in the order of this list, which is the page order (humans first since 2026-12-20)."
     },
     {
-      "frame": "364:12562",
-      "group": "humans"
+      "frame": "364:16492",
+      "group": "hogweed"
     }
   ],
   "map": {
@@ -140,20 +140,21 @@
   ],
   "illustrations": [
     {
-      "id": "214:29149",
-      "name": "home-motif-infertile"
+      "id": "365:29985",
+      "name": "gallery-home-1",
+      "$comment": "The 4 circles of the landing gallery as drawn in the humans home frame (365:29980), left to right; the extra symbols gallery-01…08 join them."
     },
     {
-      "id": "214:29151",
-      "name": "home-motif-patch"
+      "id": "365:29987",
+      "name": "gallery-home-2"
     },
     {
-      "id": "214:29145",
-      "name": "home-motif-recovery"
+      "id": "365:29981",
+      "name": "gallery-home-3"
     },
     {
-      "id": "294:59256",
-      "name": "home-artifact-06"
+      "id": "367:337765",
+      "name": "gallery-home-4"
     },
     {
       "id": "165:2",
@@ -290,10 +291,6 @@
       "accent": {
         "node": "364:18347",
         "paint": "fill"
-      },
-      "accent-dark": {
-        "value": "#3d9964",
-        "gone": "no node uses it since 2026-12-20; the home lead text (365:30084) is accent green now. Still used by the home lead (V2)."
       },
       "patch-white": {
         "node": "366:31583",

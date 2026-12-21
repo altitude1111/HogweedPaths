@@ -64,6 +64,10 @@
   transform: skewX(var(--font-display-skew));
 }
 
+.sectionTitles .title {
+  font-size: var(--text-section-title);
+}
+
 /* Fixed height: the content is positioned against the item's top edge. */
 .panelFixed {
   position: absolute;

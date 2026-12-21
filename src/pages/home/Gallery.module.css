@@ -1,0 +1,37 @@
+/*
+ * Figma (365:29980): 613 px circles touching each other, the first at x −346, right under the
+ * header; the row runs off both page edges. 12 symbols make one strip of 12 × 613 = 7356 px.
+ * The second copy starts where the design's first circle is, so the page opens as drawn.
+ * Speed: one circle width every 12 s (open question 5), so one strip every 144 s.
+ */
+.gallery {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  margin-left: calc((-346 - 7356) * var(--u));
+  animation: drift 144s linear infinite;
+  will-change: transform;
+}
+
+.gallery:hover .track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(calc(7356 * var(--u)));
+  }
+}
+
+.symbol {
+  flex: none;
+}
