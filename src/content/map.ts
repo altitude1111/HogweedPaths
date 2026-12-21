@@ -177,3 +177,20 @@ export const placeholderNames = [
   'Lida',
   'Dusia',
 ] as const
+
+/**
+ * Abbreviations in the map's place labels ("Rf-b3", "spc-a1") that the site shows differently
+ * from the design, lower case: "Rp" (Recycling Point) collides with Recovering Patch (RP), so the
+ * labels read "Rc" as the legend does (PLAN-v2.md, section 7). Figma stays as it is for v2;
+ * delete an entry once the design is fixed.
+ */
+const labelAbbreviationFixes: Record<string, string> = { rp: 'rc' }
+
+/** A place label as shown: its abbreviation fixed, in the design's letter case. */
+export function placeLabel(text: string): string {
+  const m = /^([a-z]+)(\s*[-–].*)$/i.exec(text)
+  const fix = m && labelAbbreviationFixes[m[1].toLowerCase()]
+  if (!m || !fix) return text
+  const cased = [...fix].map((c, i) => (m[1][i] === m[1][i]?.toUpperCase() ? c.toUpperCase() : c))
+  return cased.join('') + m[2]
+}

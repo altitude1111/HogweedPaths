@@ -101,6 +101,17 @@ export interface SignGroup {
 const captionFixes: Record<string, string> = {
   'groth status': 'Growth Status',
   'Contaminated Sol': 'Contaminated Soil',
+  'Humus Rich Soil': 'Humus-Rich Soil',
+}
+
+/**
+ * Wrong captions in the design that are spelt right, so they are keyed by the sign's drawing.
+ * The dot after "Detour Recommended" repeats that caption; Recycling Point shares RP with
+ * Recovering Patch, so it becomes RC (PLAN-v2.md, section 7). The map's "Rp-b1" labels follow in V5.
+ */
+const captionsByDrawing: Record<string, string> = {
+  'sign-humans-detour-recommended-2': 'Observation Point',
+  'sign-humans-recycling-point-rp': 'Recycling Point (RC)',
 }
 
 /** "Humans signs" and "Hogweed signs", in page order. Only one is drawn open in the design. */
@@ -110,7 +121,7 @@ export const signGroups: SignGroup[] = homeSigns.groups.map((group) => ({
     ...section,
     signs: section.signs.map((sign) => ({
       ...sign,
-      caption: captionFixes[sign.caption] ?? sign.caption,
+      caption: captionsByDrawing[sign.illustration] ?? captionFixes[sign.caption] ?? sign.caption,
     })),
   })),
 }))
