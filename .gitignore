@@ -4,10 +4,13 @@
 .env.*.local
 *.local
 
-# Raw source fonts stay local; only WOFF2 files in public/fonts/ are committed.
+# Raw source fonts stay local.
 fonts/
 # Trial fonts: licence not cleared for public use (see PLAN.md, open question 2)
 public/fonts/*TRIAL*
+# Constrictor (licensed): never in the repo. `npm run fonts` copies it here; the deploy writes it
+# from a secret (PLAN-v2.md, "Display font").
+public/fonts/Constrictor-*
 
 # Build output and dependencies
 node_modules/

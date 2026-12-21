@@ -26,6 +26,19 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      # The licensed display font is never in the repo (PLAN-v2.md, "Display font"): it comes
+      # from a secret holding the WOFF2 as base64. Without the secret the site uses Roboto Serif.
+      - name: Write the display font
+        env:
+          CONSTRICTOR_WOFF2: ${{ secrets.CONSTRICTOR_WOFF2 }}
+        run: |
+          if [ -n "$CONSTRICTOR_WOFF2" ]; then
+            mkdir -p public/fonts
+            printf '%s' "$CONSTRICTOR_WOFF2" | base64 -d > public/fonts/Constrictor-XWideLight.woff2
+            echo "Display font: Constrictor"
+          else
+            echo "Display font: Roboto Serif (no CONSTRICTOR_WOFF2 secret)"
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -34,9 +47,25 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      actions: write # to delete the build artifact
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # The artifact holds the font, and anyone signed in to GitHub can download a public repo's
+      # run artifacts: delete it once Pages has it, also when the deploy failed.
+      - name: Delete the build artifact
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --jq '.artifacts[] | select(.name == "github-pages") | .id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"
+            echo "Deleted artifact $id"
+          done
