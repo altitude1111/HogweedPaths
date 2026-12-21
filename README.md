@@ -1,6 +1,6 @@
 # Hogweed Paths
 
-A clickable prototype of the **Hogweed Paths** website. It is desktop only (1366–1920 px wide) and not meant for production.
+A clickable prototype of the **Hogweed Paths** website. It is desktop only (1280 px wide and up; narrower windows scroll sideways) and not meant for production.
 
 **Live site:** https://altitude1111.github.io/HogweedPaths/
 
