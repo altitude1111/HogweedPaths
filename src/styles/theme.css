@@ -16,6 +16,8 @@
   --color-line: var(--figma-color-line); /* stadium outlines, line art */
   --color-grid: var(--color-accent);
   --color-tile-hover: rgb(255 255 255 / 0.12);
+  /* The open patch's fill on the map. Not in the design, whose frames mark no selected patch. */
+  --color-selected: #caced2;
 
   /*
    * Display (heading) font.

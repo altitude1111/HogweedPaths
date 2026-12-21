@@ -65,7 +65,7 @@ export function placeholderContent(g: PatchGeometry): Required<Omit<PatchContent
   }
   people.length = Math.floor(rnd() * 4)
   return {
-    createdAt: `${ordinal(1 + Math.floor(rnd() * 30))} Solar Day of Cicle ${13880 + Math.floor(rnd() * 16)}`,
+    createdAt: `${ordinal(1 + Math.floor(rnd() * 30))} Solar Day of Cycle ${13880 + Math.floor(rnd() * 16)}`,
     general: {
       species: pick(['Heracleum sosnowskyi', 'Heracleum sosnowskyi', 'Heracleum mantegazzianum']),
       estimatedAge: `${(1 + Math.floor(rnd() * 8)) / 2} years`,

@@ -1,7 +1,7 @@
 {
   "$comment": "Hand-written patch details, keyed by patch id. Merged with patches.geometry.json (generated) by src/map/seed.ts. Patches without an entry get generated placeholder text.",
   "P5": {
-    "createdAt": "21th Solar Day of Cicle 13895",
+    "createdAt": "21th Solar Day of Cycle 13895",
     "general": {
       "species": "Heracleum sphondylium",
       "estimatedAge": "2.5 years",

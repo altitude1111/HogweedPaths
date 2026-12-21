@@ -293,27 +293,19 @@
       },
       "accent-dark": {
         "value": "#3d9964",
-        "gone": "no node uses it since 2026-12-20; the home lead text (365:30084) is accent green now. Still used by the home lead and the side panel hover (V2, V4)."
-      },
-      "selected": {
-        "value": "#caced2",
-        "gone": "since 2026-12-20 neither the add-patch mode nor a selected patch has a fill in the frames; the old node, the pressed \"add a patch\" cell 120:24339, is gone (V4)."
+        "gone": "no node uses it since 2026-12-20; the home lead text (365:30084) is accent green now. Still used by the home lead (V2)."
       },
       "patch-white": {
         "node": "366:31583",
         "paint": "fill"
       },
-      "patch-beige": {
+      "patch-yellow": {
         "node": "366:31584",
         "paint": "fill"
       },
-      "patch-mint": {
-        "value": "#e5fffb",
-        "gone": "the add-patch palette (366:31571) has two colours since 2026-12-20, white and #ffffcc, plus the Antimoneia sign (V4)."
-      },
-      "patch-lavender": {
-        "value": "#eae5ff",
-        "gone": "as patch-mint (V4)."
+      "patch-antimonea": {
+        "node": "366:31585",
+        "paint": "stroke"
       }
     },
     "text": {

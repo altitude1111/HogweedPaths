@@ -4,8 +4,8 @@ import type { MapViewName } from './view.ts'
 import s from './ConditionsStrip.module.css'
 
 /**
- * The strip under the map: four square cells, each with one sign of the conditions the view is
- * about (day, wind, sun, pollen for humans; cycle, photosynthesis, drought, CO₂ for hogweed).
+ * The strip under the map: rows of four square cells, each with one sign of the conditions the
+ * view is about (day, wind, sun, pollen for humans; eight signs of growth and strength for hogweed).
  */
 export function ConditionsStrip({ view }: { view: MapViewName }) {
   return (

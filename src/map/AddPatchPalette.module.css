@@ -1,8 +1,8 @@
 /*
- * From the Figma "add a patch" frame: a 240 px column over the right edge of the map, white
- * line on its left. Sizes 40/80/160 px with a 12 px label under each, 53 px between items;
- * then 4 colour swatches of 40 px, 60 px apart. Scrolls on short screens (the design shows
- * a scrollbar).
+ * From the Figma "add a patch" frame (366:31571): a 240 px column over the right edge of the
+ * map, white line on its left. Sizes 40/80/160 px with a 12 px label under each, 53 px between
+ * items; then, 80 px lower, 2 colour swatches of 40 px, 60 px apart, and 80 px lower the 80 px
+ * Antimonea sign with its label. Scrolls on short screens (the design shows a scrollbar).
  */
 .palette {
   position: absolute;
@@ -34,7 +34,11 @@
 
 .kinds {
   gap: 60px;
-  margin-top: 53px;
+  margin-top: 80px;
+}
+
+.kind:last-child {
+  margin-top: 20px; /* 80 px above the sign */
 }
 
 .size,
@@ -78,6 +82,12 @@
   border-radius: 50%;
   background: var(--patch-color);
   transition: box-shadow 120ms ease;
+}
+
+.signSwatch {
+  width: 80px;
+  height: 80px;
+  background: none;
 }
 
 .size:hover .ring {

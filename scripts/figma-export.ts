@@ -407,7 +407,7 @@ function buildMap(
   // 4. Patches and place labels.
   const kindColors: Record<string, PatchKind> = {}
   for (const [token, ref] of Object.entries(config.tokens.colors)) {
-    const m = /^patch-(white|beige|mint|lavender)$/.exec(token)
+    const m = /^patch-(white|yellow|antimonea)$/.exec(token)
     const hex = colorOf(ref, index)?.slice(0, 7).toLowerCase()
     if (m && hex) kindColors[hex] = m[1] as PatchKind
   }

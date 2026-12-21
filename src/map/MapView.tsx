@@ -48,7 +48,10 @@ const FLY_MS = 750
 const STEP_MS = 300
 
 interface Props {
-  /** Humans or hogweed view: which base layer is shown, and whether labels and cleaned patches are. */
+  /**
+   * Humans or hogweed view: which base layer is shown, whether labels and cleaned patches are,
+   * and whether patches can be opened (only in the humans view).
+   */
   view?: MapViewName
   patches: Patch[]
   selectedId: string | null
@@ -362,7 +365,12 @@ export function MapView({
             />
           ))}
           {view === 'humans' && <MapLabels labels={mapGeometry.labels} />}
-          <PatchLayer patches={shown} selectedId={selectedId} movableId={movableId} />
+          <PatchLayer
+            patches={shown}
+            selectedId={selectedId}
+            movableId={movableId}
+            interactive={view === 'humans'}
+          />
           {placing && (
             <g
               ref={ghostRef}
@@ -371,7 +379,13 @@ export function MapView({
               visibility="hidden"
               aria-hidden="true"
             >
-              <PatchMark x={0} y={0} d={PATCH_DIAMETER[placing.size]} status="active" />
+              <PatchMark
+                x={0}
+                y={0}
+                d={PATCH_DIAMETER[placing.size]}
+                status="active"
+                kind={placing.kind}
+              />
             </g>
           )}
         </g>
