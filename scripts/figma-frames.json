@@ -121,11 +121,11 @@
   ],
   "map": {
     "id": "96:6965",
-    "$comment": "The humans base layer. Sector A is a component placed in it; the map page frames show instances of that component, which the committed node JSON keeps only as stubs. Place labels are the frames holding one TEXT on the tile background colour."
+    "$comment": "The humans base layer: 3 × 3 sectors of 1920 × 960 since 2026-12-20, named A B C / D E F / G H I by position. Each tile is a component, sector A an instance of the component set 338:90777 (the map page frames show instances of it too, which the committed node JSON keeps only as stubs). Of the two \"right up\" components at the same place, the one on top (336:80706) is drawn; the other is reported as covered. Place labels are the frames holding one TEXT on the tile background colour, or on a forest's or water's colour."
   },
   "hogweedMap": {
-    "id": "294:63390",
-    "$comment": "GONE since 2026-12-20: sector A's hogweed drawing is now a variant of the component set 338:90777, the other sectors are generated. Until PLAN-v2 V5 re-points this, run the export with --only pages, which leaves the map as committed. Source of the hogweed base layer. A tile drawn in the hogweed style (it has soil dots) is used verbatim for its sector, wherever it sits in this frame (sector A is in `focus`); every other sector is generated from the humans tile by scripts/figma/hogweed.ts, with soil from scripts/figma/soil.ts."
+    "componentSets": ["338:90777"],
+    "$comment": "Source of the hogweed base layer (PLAN-v2 V5). A map tile that is an instance of a variant in one of these component sets is drawn, in the hogweed view, from the set's variant that has soil dots (sector A: 294:73105 humans, 338:90778 hogweed). Every other sector is generated from its humans tile by scripts/figma/hogweed.ts, with soil from scripts/figma/soil.ts. Until 2026-12-20 this was the frame \"the whole map hogweed\" (294:63390, gone)."
   },
   "ignoredTopLevel": [
     "294:72405",

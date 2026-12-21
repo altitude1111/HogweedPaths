@@ -5,24 +5,6 @@
   "lastModified": "2026-12-20T22:00:42Z",
   "frames": [
     {
-      "id": "96:6965",
-      "slug": "the-whole-map",
-      "name": "the whole map",
-      "width": 5761,
-      "height": 1920,
-      "nodes": 3256,
-      "hash": "55e004eb0436"
-    },
-    {
-      "id": "294:63390",
-      "slug": "the-whole-map-hogweed",
-      "name": "the whole map hogweed",
-      "width": 5761,
-      "height": 1920,
-      "nodes": 5890,
-      "hash": "61f08f63dc42"
-    },
-    {
       "id": "364:12562",
       "slug": "home-humans-signs",
       "name": "home",
@@ -219,11 +201,20 @@
       "height": 1980,
       "nodes": 1348,
       "hash": "b603a5fd3abc"
+    },
+    {
+      "id": "96:6965",
+      "slug": "the-whole-map",
+      "name": "the whole map",
+      "width": 5760,
+      "height": 2880,
+      "nodes": 4327,
+      "hash": "802256d369f1"
     }
   ],
   "assets": {
-    "map/base.svg": "e6a0f2684fc0",
-    "map/hogweed.svg": "e61576cd66d5",
+    "map/base.svg": "e91a9f2a5872",
+    "map/hogweed.svg": "759c4a68cbfd",
     "illustrations/gallery-home-1.svg": "6e01fa96d3a3",
     "illustrations/gallery-home-2.svg": "e0638e113f9c",
     "illustrations/gallery-home-3.svg": "87e29f243bc2",
@@ -321,6 +312,6 @@
     "illustrations/sign-hogweed-strong-stems-leaves.svg": "c5ea301ad826",
     "illustrations/sign-hogweed-high-fertility.svg": "82728c7a483e"
   },
-  "patchCount": 176,
+  "patchCount": 215,
   "unlistedTopLevel": []
 }

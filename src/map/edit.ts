@@ -19,7 +19,7 @@ const OLD_KINDS: Record<string, PatchKind> = { beige: 'yellow', mint: 'white', l
 /** Diameter of each size in map units, as the "add a patch" palette and the map draw them. */
 export const PATCH_DIAMETER: Record<PatchSize, number> = { '1x': 40, '4x': 80, '8x': 160 }
 
-/** Usable map area. The Figma frame is 1 px wider than its three sectors (PLAN.md section 13). */
+/** Usable map area: the sectors (the Figma frame was 1 px wider than them until 2026-12-20). */
 const sectors = mapGeometry.sectors
 const MAP_W = Math.max(...sectors.map((a) => a.x + a.width))
 const MAP_H = Math.max(...sectors.map((a) => a.y + a.height))

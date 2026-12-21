@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  cellRects,
   cellsUnder,
   generateSoil,
   type Ground,
@@ -10,6 +11,8 @@ import {
   soilNodes,
   soilStats,
   type SoilInput,
+  type Tint,
+  TINT_COLORS,
 } from './soil.ts'
 
 /** A whole map (3 × 2 sectors of 48 × 24 cells) with nothing on it. */
@@ -18,11 +21,45 @@ function emptyMap(cols = 144, rows = 48): SoilInput {
     ground: new Lattice<Ground>(cols, rows, 'free'),
     fixed: new Lattice<Soil | null | undefined>(cols, rows, undefined),
     areas: [],
+    water: [],
   }
 }
 
-function count(soil: Lattice<Soil | null>, kind: Soil | null): number {
-  return soil.cells.filter((s) => s === kind).length
+function count<T>(lattice: Lattice<T>, kind: T): number {
+  return lattice.cells.filter((s) => s === kind).length
+}
+
+/** The 8-connected groups of cells for which `has` holds. */
+function groups(cols: number, rows: number, has: (c: number, r: number) => boolean): number[][][] {
+  const seen = new Set<number>()
+  const out: number[][][] = []
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      if (!has(c, r) || seen.has(r * cols + c)) continue
+      const group: number[][] = []
+      const stack = [[c, r]]
+      seen.add(r * cols + c)
+      while (stack.length) {
+        const [x, y] = stack.pop()!
+        group.push([x, y])
+        for (const [dc, dr] of NEAR) {
+          const [nx, ny] = [x + dc, y + dr]
+          if (
+            nx >= 0 &&
+            ny >= 0 &&
+            nx < cols &&
+            ny < rows &&
+            has(nx, ny) &&
+            !seen.has(ny * cols + nx)
+          ) {
+            seen.add(ny * cols + nx)
+            stack.push([nx, ny])
+          }
+        }
+      }
+      out.push(group)
+    }
+  return out
 }
 
 const NEAR = [
@@ -70,7 +107,7 @@ describe('generateSoil', () => {
     map.ground.set(20, 10, 'symbol')
     for (let r = 30; r < 36; r++) for (let c = 60; c < 68; c++) map.ground.set(c, r, 'area')
     map.areas.push({ c: 60, r: 30, w: 8, h: 6 })
-    const soil = generateSoil(map)
+    const { soil } = generateSoil(map)
 
     expect(soil.get(20, 10)).toBeNull()
     const ring = NEAR.map(([dc, dr]) => soil.get(20 + dc, 10 + dr))
@@ -84,27 +121,33 @@ describe('generateSoil', () => {
   it('puts nutrient-rich soil on every cell of farmland', () => {
     const map = emptyMap()
     for (let r = 5; r < 11; r++) for (let c = 30; c < 40; c++) map.ground.set(c, r, 'fertile')
-    const soil = generateSoil(map)
-    for (let r = 5; r < 11; r++) for (let c = 30; c < 40; c++) expect(soil.get(c, r)).toBe('rich')
+    const { soil, tint } = generateSoil(map)
+    for (let r = 5; r < 11; r++)
+      for (let c = 30; c < 40; c++) {
+        expect(soil.get(c, r)).toBe('rich')
+        expect(tint.get(c, r)).toBeNull()
+      }
   })
 
   it('mixes soils on open ground', () => {
     // On a map with no symbols. In a real sector about 40% of the cells are under or next to a
     // symbol, so the same clusters make up about twice the share of the dots there (the export
     // prints the check against the designer's sector A: fair 18%, nutrient-rich 7%).
-    const soil = generateSoil(emptyMap())
+    const { soil, tint } = generateSoil(emptyMap())
     const dots = soil.cells.filter((s) => s && s !== 'blank').length
     expect(count(soil, 'blank') / soil.cells.length).toBeLessThan(0.05)
     expect(count(soil, 'fair') / dots).toBeGreaterThan(0.05)
     expect(count(soil, 'fair') / dots).toBeLessThan(0.15)
     expect(count(soil, 'rich') / dots).toBeGreaterThan(0.015)
     expect(count(soil, 'rich') / dots).toBeLessThan(0.06)
-    // About 8 dry cells per sector.
-    expect(count(soil, 'dry')).toBeGreaterThan(6 * 4)
-    expect(count(soil, 'dry')).toBeLessThan(6 * 14)
+    // With no areas to line, only the dry blocks: about one per sector, 4 to 9 cells each.
+    const blocks = groups(144, 48, (c, r) => tint.get(c, r) === 'dry')
+    expect(blocks.length).toBeGreaterThanOrEqual(3)
+    expect(blocks.length).toBeLessThanOrEqual(15)
+    expect(count(tint, 'wet')).toBe(0)
   })
 
-  it('lays dry soil in straight runs of 2 to 6 cells, apart from each other and from symbols', () => {
+  it('lays dry blocks of 2 to 3 cells a side on open ground, apart from each other', () => {
     const map = emptyMap()
     for (let i = 0; i < 200; i++)
       map.ground.set(
@@ -112,39 +155,54 @@ describe('generateSoil', () => {
         Math.floor(random('s', i, 'r') * 48),
         'symbol',
       )
-    const soil = generateSoil(map)
-    const seen = new Set<number>()
-    let runs = 0
-    for (let r = 0; r < 48; r++) {
-      for (let c = 0; c < 144; c++) {
-        if (soil.get(c, r) !== 'dry' || seen.has(r * 144 + c)) continue
-        runs++
-        const run: number[][] = []
-        const stack = [[c, r]]
-        seen.add(r * 144 + c)
-        while (stack.length) {
-          const [x, y] = stack.pop()!
-          run.push([x, y])
-          for (const [dc, dr] of NEAR) {
-            const [nx, ny] = [x + dc, y + dr]
-            if (soil.get(nx, ny) === 'dry' && !seen.has(ny * 144 + nx)) {
-              seen.add(ny * 144 + nx)
-              stack.push([nx, ny])
-            }
-          }
-        }
-        expect(run.length).toBeGreaterThanOrEqual(2)
-        expect(run.length).toBeLessThanOrEqual(6)
-        const straight =
-          run.every(([x]) => x === run[0][0]) || run.every(([, y]) => y === run[0][1])
-        expect(straight).toBe(true)
-        for (const [x, y] of run) {
-          expect(map.ground.get(x, y)).toBe('free')
-          expect(NEAR.some(([dc, dr]) => map.ground.get(x + dc, y + dr) === 'symbol')).toBe(false)
-        }
+    const { soil, tint } = generateSoil(map)
+    const blocks = groups(144, 48, (c, r) => tint.get(c, r) === 'dry')
+    expect(blocks.length).toBeGreaterThan(0)
+    for (const block of blocks) {
+      const cs = block.map(([c]) => c)
+      const rs = block.map(([, r]) => r)
+      const w = Math.max(...cs) - Math.min(...cs) + 1
+      const h = Math.max(...rs) - Math.min(...rs) + 1
+      expect(block.length).toBe(w * h) // a whole rectangle, not two touching
+      expect([w, h].every((n) => n >= 2 && n <= 3)).toBe(true)
+      for (const [x, y] of block) {
+        expect(map.ground.get(x, y)).toBe('free')
+        // A tinted cell holds a fair dot, never a blank.
+        expect(soil.get(x, y)).toBe('fair')
       }
     }
-    expect(runs).toBeGreaterThan(0)
+  })
+
+  it('lines forest with dry soil along whole sides, and water with waterlogged soil', () => {
+    const map = emptyMap()
+    const areas = [
+      { c: 10, r: 10, w: 8, h: 6, water: false },
+      { c: 40, r: 10, w: 5, h: 12, water: true },
+      { c: 70, r: 20, w: 8, h: 8, water: false },
+      { c: 100, r: 20, w: 6, h: 10, water: true },
+    ]
+    for (const a of areas) {
+      for (let r = a.r; r < a.r + a.h; r++)
+        for (let c = a.c; c < a.c + a.w; c++) map.ground.set(c, r, 'area')
+      map.areas.push(a)
+      map.water!.push(a.water)
+    }
+    const { tint } = generateSoil(map)
+    const beside = (a: (typeof areas)[number], t: Tint) => {
+      let n = 0
+      for (let r = a.r - 2; r < a.r + a.h + 2; r++)
+        for (let c = a.c - 2; c < a.c + a.w + 2; c++) if (tint.get(c, r) === t) n++
+      return n
+    }
+    const forests = areas.filter((a) => !a.water)
+    const waters = areas.filter((a) => a.water)
+    expect(forests.reduce((n, a) => n + beside(a, 'dry'), 0)).toBeGreaterThan(0)
+    expect(waters.reduce((n, a) => n + beside(a, 'wet'), 0)).toBeGreaterThan(0)
+    for (const a of forests) expect(beside(a, 'wet')).toBe(0)
+    // Never inside an area.
+    for (const a of areas)
+      for (let r = a.r; r < a.r + a.h; r++)
+        for (let c = a.c; c < a.c + a.w; c++) expect(tint.get(c, r)).toBeNull()
   })
 
   it('keeps what the designer drew, and runs the designer’s clusters on across the border', () => {
@@ -153,9 +211,15 @@ describe('generateSoil', () => {
     for (let r = 0; r < 24; r++) for (let c = 0; c < 48; c++) map.fixed.set(c, r, 'blank')
     for (let r = 10; r < 13; r++) for (let c = 44; c < 48; c++) map.fixed.set(c, r, 'fair')
     map.fixed.set(5, 5, null)
-    const soil = generateSoil(map)
+    map.fixedTint = new Lattice<Tint | null | undefined>(144, 48, undefined)
+    for (let r = 0; r < 24; r++) for (let c = 0; c < 48; c++) map.fixedTint.set(c, r, null)
+    map.fixedTint.set(3, 3, 'wet')
+    const { soil, tint } = generateSoil(map)
     for (let r = 0; r < 24; r++)
-      for (let c = 0; c < 48; c++) expect(soil.get(c, r)).toBe(map.fixed.get(c, r))
+      for (let c = 0; c < 48; c++) {
+        expect(soil.get(c, r)).toBe(map.fixed.get(c, r))
+        expect(tint.get(c, r)).toBe(c === 3 && r === 3 ? 'wet' : null)
+      }
     for (let r = 10; r < 13; r++) expect(soil.get(48, r)).toBe('fair')
     // Nothing spills from the generated sectors into the designer's.
     expect(count(soil, 'rich')).toBeGreaterThan(0)
@@ -163,14 +227,19 @@ describe('generateSoil', () => {
 
   it('is the same on every run, and a change stays local', () => {
     const before = generateSoil(emptyMap())
-    expect(generateSoil(emptyMap()).cells).toEqual(before.cells)
+    expect(generateSoil(emptyMap())).toEqual(before)
 
     const map = emptyMap()
     map.ground.set(5, 5, 'symbol')
     const after = generateSoil(map)
     const changed: number[][] = []
     for (let r = 0; r < 48; r++)
-      for (let c = 0; c < 144; c++) if (before.get(c, r) !== after.get(c, r)) changed.push([c, r])
+      for (let c = 0; c < 144; c++)
+        if (
+          before.soil.get(c, r) !== after.soil.get(c, r) ||
+          before.tint.get(c, r) !== after.tint.get(c, r)
+        )
+          changed.push([c, r])
     expect(changed.length).toBeGreaterThan(0)
     // Clusters choose their place within their block (at most 24 × 12 cells) and reach out a few
     // cells from it, so a change can't travel further than that.
@@ -181,28 +250,46 @@ describe('generateSoil', () => {
   })
 })
 
+describe('cellRects', () => {
+  it('covers the cells with few rectangles: row runs merged down', () => {
+    const on = new Set(['1,0', '2,0', '1,1', '2,1', '4,1', '0,2', '1,2', '2,2'])
+    expect(cellRects({ c: 0, r: 0, w: 5, h: 3 }, (c, r) => on.has(`${c},${r}`))).toEqual([
+      { c: 1, r: 0, w: 2, h: 2 },
+      { c: 4, r: 1, w: 1, h: 1 },
+      { c: 0, r: 2, w: 3, h: 1 },
+    ])
+  })
+})
+
 describe('soilNodes', () => {
-  it('draws one path per dot colour and a frame per dry cell, in the sector’s coordinates', () => {
+  it('draws the tints as rectangles and one path per dot colour, in the sector’s coordinates', () => {
     const soil = new Lattice<Soil | null>(4, 2, null)
+    const tint = new Lattice<Tint | null>(4, 2, null)
     soil.set(2, 0, 'weak')
     soil.set(3, 0, 'weak')
     soil.set(2, 1, 'rich')
-    soil.set(3, 1, 'dry')
+    soil.set(3, 1, 'fair')
+    tint.set(3, 0, 'dry')
+    tint.set(3, 1, 'dry')
+    tint.set(2, 1, 'wet')
     soil.set(0, 0, 'fair') // outside the sector
-    const nodes = soilNodes(soil, { c: 2, r: 0, w: 2, h: 2 }, '1:2')
+    const { tints, dots } = soilNodes({ soil, tint }, { c: 2, r: 0, w: 2, h: 2 }, '1:2')
 
-    expect(nodes.map((n) => n.name)).toEqual(['dry soil', 'weak soil', 'rich soil'])
-    const [dry, weak, rich] = nodes
-    expect(dry).toMatchObject({
-      type: 'FRAME',
-      strokeWeight: 2,
+    expect(tints.map((n) => n.name)).toEqual(['dry soil', 'waterlogged soil'])
+    expect(tints[0]).toMatchObject({
+      type: 'RECTANGLE',
+      size: { x: 40, y: 80 },
       relativeTransform: [
         [1, 0, 40],
-        [0, 1, 40],
+        [0, 1, 0],
       ],
-      children: [{ type: 'ELLIPSE', size: { x: 8, y: 8 } }],
     })
-    expect(dry.fills![0].opacity).toBeCloseTo(0.2)
+    expect(tints[0].strokes).toBeUndefined()
+    expect(tints[1].fills![0].color).toMatchObject({ r: 0xbf / 255, g: 0xcd / 255, b: 0xd4 / 255 })
+    expect(TINT_COLORS).toEqual({ dry: '#cccccc', wet: '#bfcdd4' })
+
+    expect(dots.map((n) => n.name)).toEqual(['weak soil', 'fair soil', 'rich soil'])
+    const [weak, , rich] = dots
     // Dots of 8 units at the cell centres (20, 20) and (60, 20).
     expect(weak.fillGeometry).toEqual([
       {
@@ -210,8 +297,8 @@ describe('soilNodes', () => {
         windingRule: 'NONZERO',
       },
     ])
-    expect(rich.fills![0].color).toMatchObject({ r: 0xb2 / 255, g: 1, b: 0xb2 / 255 })
-    expect(SOIL_COLORS.rich).toBe('#b2ffb2')
+    expect(rich.fills![0].color).toMatchObject({ r: 0xb2 / 255, g: 1, b: 0xd3 / 255 })
+    expect(SOIL_COLORS.rich).toBe('#b2ffd3')
   })
 })
 
@@ -230,9 +317,11 @@ describe('soilStats', () => {
       [5, 2],
     ])
       soil.set(c, r, 'fair')
-    soil.set(2, 2, 'dry')
-    const s = soilStats(soil, ground, { c: 0, r: 0, w: 6, h: 3 })
-    expect(s).toMatchObject({ free: 17, weak: 10, fair: 4, dry: 1, blank: 2 })
+    const tint = new Lattice<Tint | null>(6, 3, null)
+    tint.set(2, 2, 'dry')
+    tint.set(5, 2, 'wet')
+    const s = soilStats({ soil, tint }, ground, { c: 0, r: 0, w: 6, h: 3 })
+    expect(s).toMatchObject({ free: 17, weak: 11, fair: 4, blank: 2, dry: 1, wet: 1 })
     expect(s.fairClusters).toEqual([3, 1])
     expect(s.dottedNear).toBeCloseTo(1 / 3) // (1, 1) has a dot, (1, 0) and (0, 1) don't
     expect(s.dottedAway).toBe(1)

@@ -35,7 +35,7 @@ export interface Message {
 
 export interface Patch {
   id: string
-  /** Centre in map coordinates (0..5761, 0..1920). */
+  /** Centre in map coordinates (0..5760, 0..2880: 3 × 3 sectors). */
   x: number
   y: number
   /** Diameter in map units, as drawn in Figma. */

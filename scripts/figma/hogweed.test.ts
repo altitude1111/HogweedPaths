@@ -1,16 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import {
   classify,
-  designedTiles,
+  designedVariants,
   footprint,
   hogweedMap,
   hogweedTile,
   readDesignedTile,
 } from './hogweed.ts'
+import { readLabels } from './patches.ts'
 import type { FigmaNode, Paint } from './types.ts'
 
 const WHITE: Paint = { type: 'SOLID', color: { r: 1, g: 1, b: 1, a: 1 } }
 const BG: Paint = { type: 'SOLID', color: { r: 0.76, g: 0.78, b: 0.8, a: 1 } } // #c2c7cc
+const FOREST: Paint = {
+  type: 'SOLID',
+  color: { r: 0xbf / 255, g: 0xd4 / 255, b: 0xcd / 255, a: 1 },
+}
+const PINK: Paint = { type: 'SOLID', color: { r: 0xfb / 255, g: 0xe5 / 255, b: 1, a: 1 } }
 
 let nextId = 1
 /** A node at (x, y) in tile coordinates; the tile sits at (0, 0). */
@@ -60,7 +66,12 @@ function tile(children: FigmaNode[]): FigmaNode {
 }
 
 const kindOf = (node: FigmaNode, t = tile([node])) =>
-  classify(node, { tile: t, bg: '#c2c7cc', infoBoxes: new Set() })
+  classify(node, {
+    tile: t,
+    bg: '#c2c7cc',
+    infoBoxes: new Set(),
+    labels: new Set(readLabels(t, t.absoluteBoundingBox!).map((l) => l.figmaId)),
+  })
 
 describe('classify', () => {
   it('knows every sign of the humans legend that is on the map', () => {
@@ -82,6 +93,13 @@ describe('classify', () => {
       [n('ELLIPSE', 40, 40, 40, 40, { strokes: [WHITE] }), 'dried patch'],
       [ring(40, 40, 40), 'dried patch'],
       [ring(40, 40, 40, [n('ELLIPSE', 54, 54, 12, 12, { strokes: [WHITE] })]), 'infertile patch'],
+      // An Antimonea patch: the sign, in pink since 2026-12-20 (white with 4 lines before).
+      [
+        ring(40, 40, 80, [line(44, 40, 72, 59), line(80, 99, 0, 21), line(44, 99, 71, 0)], {
+          strokes: [PINK],
+        }),
+        'hogweed patch',
+      ],
       [
         ring(40, 40, 80, [
           line(0, 0, 72, 59),
@@ -89,7 +107,7 @@ describe('classify', () => {
           line(0, 0, 71, 0),
           line(0, 0, 30, 16),
         ]),
-        'antimoneia',
+        'hogweed patch',
       ],
       [
         ring(40, 40, 40, [line(0, 0, 16, 29), line(0, 0, 16, 29), line(0, 0, 0, 39)]),
@@ -125,6 +143,15 @@ describe('classify', () => {
         }),
         'biomass or water',
       ],
+      // Since 2026-12-20 forest and water have colours of their own.
+      [
+        n('FRAME', 0, 0, 320, 240, {
+          fills: [FOREST],
+          strokes: [WHITE],
+          children: [line(0, 10, 1920, 0)],
+        }),
+        'biomass or water',
+      ],
       [
         n('FRAME', 0, 0, 400, 480, {
           fills: [BG],
@@ -135,6 +162,27 @@ describe('classify', () => {
       ],
     ]
     for (const [node, kind] of cases) expect(kindOf(node), `${node.type} ${node.name}`).toBe(kind)
+
+    // A label on a forest, in the forest's colour (as a sibling of the forest, or inside it).
+    const forestLabel = () =>
+      n('FRAME', 100, 110, 79, 15, {
+        fills: [FOREST],
+        children: [n('TEXT', 106, 110, 67, 15, { characters: 'f m34–a' })],
+      })
+    const inside = forestLabel()
+    const forest = n('FRAME', 0, 0, 320, 240, {
+      fills: [FOREST],
+      strokes: [WHITE],
+      children: [line(0, 10, 1920, 0), inside],
+    })
+    const beside = forestLabel()
+    const t = tile([forest, beside])
+    expect(kindOf(beside, t)).toBe('place label')
+    expect(kindOf(forest, t)).toBe('biomass or water')
+    expect(readLabels(t, t.absoluteBoundingBox!).map((l) => [l.figmaId, l.fill])).toEqual([
+      [inside.id, '#bfd4cd'],
+      [beside.id, '#bfd4cd'],
+    ])
   })
 
   it("doesn't guess: an unknown shape has no kind", () => {
@@ -199,7 +247,8 @@ describe('hogweedTile', () => {
       [1, 0, 360],
       [0, 1, 280],
     ])
-    expect(kids[3]).toMatchObject({ id: water.id, children: [] }) // obstruction area: no hatching
+    // Obstruction area: no hatching, in the background colour.
+    expect(kids[3]).toMatchObject({ id: water.id, children: [], fills: [BG] })
     expect(kids[4]).toMatchObject({ id: infertile.id, children: [] }) // now a dried patch
     expect(kids[5]).toBe(patch) // kept; the React layer draws it
     expect(census.counts).toMatchObject({ facility: 1, 'cleaned patch': 1, 'grid line': 2 })
@@ -229,6 +278,7 @@ describe('hogweedTile', () => {
     expect(hog.children!.map((k) => k.id)).not.toContain(garden.id) // no outline, soil only
     expect(ground.fertile).toEqual([{ x: 400, y: 480, width: 400, height: 240 }])
     expect(ground.areas).toEqual([{ x: 1520, y: 0, width: 200, height: 480 }])
+    expect(ground.water).toEqual([true]) // hatched with vertical lines
     expect(ground.symbols).toEqual([
       { x: 320, y: 280, width: 40, height: 40 },
       { x: 360, y: 280, width: 40, height: 40 },
@@ -250,42 +300,51 @@ describe('designer tiles', () => {
       n('ELLIPSE', 16 + (i % 48) * 40, 16 + Math.floor(i / 48) * 40, 8, 8, { fills: [WHITE] }),
     )
 
-  it('are found inside nested frames by their soil dots, and win over generated ones', () => {
-    const designed = n('FRAME', 0, 0, 1920, 960, {
-      name: 'left up',
+  it('are the hogweed variant of a tile’s component set, and win over generated ones', () => {
+    const humansVariant = n('COMPONENT', 0, 1000, 1920, 960, { name: 'Property 1=Default' })
+    const designed = n('COMPONENT', 0, 2000, 1920, 960, {
+      name: 'Property 1=Variant2',
       fills: [BG],
       children: soil(60),
     })
-    const copy = n('FRAME', 1920, 0, 1920, 960, {
-      name: 'centre up',
-      fills: [BG],
-      children: soil(10),
+    const sparse = n('COMPONENT', 0, 3000, 1920, 960, { children: soil(10) })
+    const set = n('COMPONENT_SET', 0, 1000, 1920, 2960, {
+      children: [humansVariant, designed, sparse],
     })
-    const focus = n('FRAME', 0, 0, 1920, 960, { name: 'focus', children: [copy, designed] })
-    const map = n('FRAME', 0, 0, 3840, 960, { name: 'the whole map hogweed', children: [focus] })
-    const found = designedTiles(map)
-    expect(found.map((d) => [d.node.id, d.x, d.y, d.dots])).toEqual([[designed.id, 0, 0, 60]])
 
-    const humansA = tile([n('ELLIPSE', 672, 552, 16, 16, { fills: [WHITE] })])
+    const humansA = n('INSTANCE', 0, 0, 1920, 960, {
+      componentId: humansVariant.id,
+      fills: [BG],
+      children: [n('ELLIPSE', 672, 552, 16, 16, { fills: [WHITE] })],
+    })
     const humansB = {
       ...tile([triangle(0, 0)]),
       absoluteBoundingBox: { x: 1920, y: 0, width: 1920, height: 960 },
     }
+    const tiles = [
+      { node: humansA, x: 0, y: 0, sector: 'M34 – A' },
+      { node: humansB, x: 1920, y: 0, sector: 'M34 – B' },
+    ]
+    const found = designedVariants(tiles, [set])
+    expect(found.map((d) => [d.node.id, d.x, d.y, d.dots])).toEqual([[designed.id, 0, 0, 60]])
+    expect(designedVariants(tiles, [])).toEqual([])
+
     const humans = n('FRAME', 0, 0, 3840, 960, { children: [humansA, humansB] })
-    const { root, sectors } = hogweedMap(
-      humans,
-      [
-        { node: humansA, x: 0, y: 0, sector: 'M34 – A' },
-        { node: humansB, x: 1920, y: 0, sector: 'M34 – B' },
-      ],
-      found,
-    )
+    const { root, sectors } = hogweedMap(humans, tiles, found)
     expect(sectors.map((s) => [s.sector, s.source])).toEqual([
       ['M34 – A', 'designer'],
       ['M34 – B', 'generated'],
     ])
     expect(root.children![0].id).toBe(designed.id)
-    expect(root.children![1].children![0].name).toBe('obstruction')
+    // Drawn where the humans tile is, not where the variant sits in its set.
+    expect(root.children![0].relativeTransform).toEqual([
+      [1, 0, 0],
+      [0, 1, 0],
+    ])
+    // Generated: the facility is now a square; tints (if any) go first, dots last.
+    const b = root.children![1].children!
+    expect(b.map((k) => k.name)).toContain('obstruction')
+    expect(b.at(-1)!.name).toMatch(/ soil$/)
   })
 })
 
@@ -296,14 +355,17 @@ describe('soil on the hogweed map', () => {
   }
   const dotAt = (c: number, r: number, fill: Paint = GREY) =>
     n('ELLIPSE', c * 40 + 16, r * 40 + 16, 8, 8, { fills: [fill] })
-  const dry = (c: number, r: number) =>
+  const DRY: Paint = { type: 'SOLID', color: { r: 0.8, g: 0.8, b: 0.8, a: 1 } } // #cccccc
+  const WET: Paint = { type: 'SOLID', color: { r: 0xbf / 255, g: 0xcd / 255, b: 0xd4 / 255, a: 1 } }
+  /** Dry soil until 2026-12-20: one see-through, outlined cell. */
+  const oldDry = (c: number, r: number) =>
     n('FRAME', c * 40, r * 40, 40, 40, {
       fills: [{ ...WHITE, opacity: 0.2 }],
       strokes: [WHITE],
       children: [dotAt(c, r)],
     })
 
-  it('reads a designer tile: dots by colour, dry soil, areas and symbols', () => {
+  it('reads a designer tile: dots by colour, tinted ground, areas and symbols', () => {
     const area = n('FRAME', 0, 0, 320, 240, { fills: [BG], strokes: [WHITE] })
     const square = n('RECTANGLE', 400, 0, 40, 40, { strokes: [WHITE] })
     const zones = n('GROUP', 0, 0, 1600, 960, {
@@ -316,7 +378,9 @@ describe('soil on the hogweed map', () => {
       square,
       dotAt(10, 0),
       dotAt(11, 0, WHITE),
-      dry(0, 6),
+      oldDry(0, 6),
+      n('RECTANGLE', 0, 280, 320, 80, { fills: [DRY] }),
+      n('RECTANGLE', 1480, 240, 40, 240, { fills: [WET] }),
     ])
     const g = readDesignedTile(designed)
     expect(g.areas).toEqual([{ x: 0, y: 0, width: 320, height: 240 }])
@@ -324,7 +388,12 @@ describe('soil on the hogweed map', () => {
     expect(g.soil).toEqual([
       { x: 420, y: 20, soil: 'weak' },
       { x: 460, y: 20, soil: 'fair' },
-      { x: 20, y: 260, soil: 'dry' },
+      { x: 20, y: 260, soil: 'weak' },
+    ])
+    expect(g.tints).toEqual([
+      { rect: { x: 0, y: 240, width: 40, height: 40 }, tint: 'dry' },
+      { rect: { x: 0, y: 280, width: 320, height: 80 }, tint: 'dry' },
+      { rect: { x: 1480, y: 240, width: 40, height: 240 }, tint: 'wet' },
     ])
 
     const odd = tile([dotAt(1, 1, BG)])
@@ -333,9 +402,12 @@ describe('soil on the hogweed map', () => {
 
   it('generates soil for every sector but the designer’s, and keeps the designer’s', () => {
     const soil = Array.from({ length: 60 }, (_, i) => dotAt(i % 48, Math.floor(i / 48) + 10))
-    const designed = n('FRAME', 0, 0, 1920, 960, { name: 'left up', fills: [BG], children: soil })
-    const map = n('FRAME', 0, 0, 3840, 960, { children: [designed] })
-    const found = designedTiles(map)
+    const designed = n('COMPONENT', 0, 0, 1920, 960, {
+      name: 'left up',
+      fills: [BG],
+      children: soil,
+    })
+    const found = [{ node: designed, x: 0, y: 0, dots: 60 }]
 
     const humansA = tile([])
     const patch = ring(2000, 400, 40, [n('ELLIPSE', 2016, 416, 8, 8, { fills: [WHITE] })])
@@ -348,7 +420,8 @@ describe('soil on the hogweed map', () => {
       { node: humansA, x: 0, y: 0, sector: 'A' },
       { node: humansB, x: 1920, y: 0, sector: 'B' },
     ]
-    const { root, sectors, soil: lattice } = hogweedMap(humans, tiles, found)
+    const { root, sectors, soil: map } = hogweedMap(humans, tiles, found)
+    const lattice = map.soil
 
     expect(root.children![0].children).toHaveLength(60) // the designer's tile, untouched
     const b = root.children![1].children!
@@ -359,6 +432,6 @@ describe('soil on the hogweed map', () => {
     expect(lattice.get(50, 10)).toBeNull()
     expect(lattice.get(51, 10)).toBe('blank')
     // The same output on every run.
-    expect(hogweedMap(humans, tiles, found).soil.cells).toEqual(lattice.cells)
+    expect(hogweedMap(humans, tiles, found).soil).toEqual(map)
   })
 })
