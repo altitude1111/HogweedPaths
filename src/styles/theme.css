@@ -3,7 +3,7 @@
  *
  * Colours point at the generated tokens.css (imported before this file), so a colour change
  * in Figma flows through on the next `npm run figma:export`.
- * Sizes stay here: they scale with --u and are tuned for the substitute display font.
+ * Sizes stay here and scale with --u; display sizes have a set for each display font.
  * Components use only these semantic names, never raw values.
  */
 
@@ -19,12 +19,10 @@
   --color-selected: #caced2;
 
   /*
-   * Display (heading) font.
-   * The design uses Constrictor TRIAL XWide Light; until its licence is settled the site uses
-   * Roboto Serif Italic at its widest setting, lightened and slanted a little further.
-   * To switch to Constrictor: add its @font-face in fonts.css and change this block only:
-   *   --font-display: 'Constrictor', ...; --font-display-style: normal;
-   *   --font-display-weight: 300; --font-display-stretch: normal; --font-display-skew: 0deg;
+   * Display (heading) font: fallback.
+   * The design uses Constrictor X-Wide Light (html.font-constrictor below). Until its file has
+   * loaded, or where it isn't served, the site uses Roboto Serif Italic at its widest setting,
+   * lightened and slanted a little further, with the sizes and tracking tuned for it.
    */
   --font-display: 'Roboto Serif Variable', 'Times New Roman', serif;
   --font-display-style: italic;
@@ -79,4 +77,22 @@
   --tile-aspect: 1918 / 475; /* one full-width row of the atlas page */
   --tile-radius: calc(150 * var(--u)); /* stadium corners: circular, r 150 in every Figma frame */
   --map-peek: 46px; /* the map page fills the screen less this band, so the strip below peeks in */
+}
+
+/*
+ * Display font: Constrictor X-Wide Light, as in Figma, with Figma's sizes and tracking.
+ * Set by displayFont.ts once the font file has loaded.
+ */
+:root.font-constrictor {
+  --font-display: 'Constrictor', 'Roboto Serif Variable', 'Times New Roman', serif;
+  --font-display-style: normal;
+  --font-display-weight: 300;
+  --font-display-stretch: normal;
+  --font-display-skew: 0deg;
+
+  --text-title: calc(129 * var(--u));
+  --text-tile: calc(60 * var(--u));
+  --text-tile-small: calc(40 * var(--u));
+  --text-section-title: calc(80 * var(--u));
+  --tracking-tile: 0.3em;
 }

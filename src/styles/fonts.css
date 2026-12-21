@@ -1,8 +1,19 @@
 /*
- * Self-hosted fonts (bundled by Vite from the @fontsource packages, open licences).
+ * Self-hosted fonts.
  * Body: Inter, weight and optical-size axes (Figma's "Inter Display" is Inter at opsz 32).
- * Display: Roboto Serif italic, weight + width axes.
- * The Constrictor trial file is never committed (see .gitignore and theme.css).
+ * Display: Constrictor X-Wide Light (Frere-Jones Type, licensed). Its file is never committed:
+ * `npm run fonts` copies it into public/fonts/ locally and the deploy writes it from a secret
+ * (see .gitignore and PLAN-v2.md, "Display font"). Used as bought: never subset or converted.
+ * Fallback: Roboto Serif italic, weight + width axes (bundled from @fontsource, open licence);
+ * displayFont.ts switches theme.css to Constrictor's settings only once its file has loaded.
  */
 @import '@fontsource-variable/inter/opsz.css'; /* weight + optical size axes */
 @import '@fontsource-variable/roboto-serif/wdth-italic.css';
+
+@font-face {
+  font-family: 'Constrictor';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/Constrictor-XWideLight.woff2') format('woff2');
+}
