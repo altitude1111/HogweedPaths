@@ -1,5 +1,6 @@
 /**
- * The Antimonea patch type: the Antimoneia sign (a leaf over a stem, in a circle) instead of a
+ * The Antimonea patch type: the Antimoneia sign (a leaf over the ground line, a stem below it,
+ * in a circle; no vein, as in Figma 294:72359 on the map and 364:16478 on home) instead of a
  * ring with a dot, in the colour of the type. Traced from the 320 px sign
  * (src/assets/svg/illustrations/sign-humans-antimoneia-a.svg) as strokes, so its lines keep
  * the design's 2 px at every size, as in the "add a patch" palette (366:31585, 80 px).
@@ -7,8 +8,7 @@
 const BOX = 320
 const LINES = [
   'M160 1 L221 91 H302.5 L160 233.5 L17.5 91 H99 Z', // leaf
-  'M99 91 L160 156 L222 91', // vein
-  'M160 1 V319', // stem
+  'M160 235 V319', // stem, below the ground only
   'M19 235 H301', // ground
 ]
 
