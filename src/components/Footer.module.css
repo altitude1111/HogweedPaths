@@ -13,7 +13,7 @@
 
 .line {
   display: grid;
-  grid-template-columns: calc(176 * var(--u)) auto 1fr auto;
+  grid-template-columns: auto auto 1fr auto;
   align-items: center;
   margin-top: calc(12 * var(--u));
   padding: 0 var(--page-gutter);
@@ -24,7 +24,13 @@
   text-transform: uppercase;
 }
 
+/*
+ * The series text starts at x 216, as drawn; the small print keeps its 12 px while that x
+ * scales, so below about 1500 px it would run into the copyright: keep a gap there instead.
+ */
 .home {
+  min-width: calc(176 * var(--u));
+  padding-right: 16px;
   text-decoration: none;
 }
 
