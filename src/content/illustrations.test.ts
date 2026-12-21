@@ -3,7 +3,6 @@ import { illustrations } from '../assets/illustrations.ts'
 import { artifactSymbol, artifactsPageCount } from './artifacts.ts'
 import { gallery, signGroups } from './home.ts'
 import { conditionsStrip } from './map.ts'
-import { loopIllustration } from './mothersTales.ts'
 
 const used = [
   ...gallery,
@@ -11,7 +10,6 @@ const used = [
     group.sections.flatMap((section) => section.signs.map((sign) => sign.illustration)),
   ),
   ...Array.from({ length: artifactsPageCount }, (_, i) => artifactSymbol(i + 1)),
-  loopIllustration,
   ...[...conditionsStrip.humans, ...conditionsStrip.hogweed].map((cell) => cell.sign),
 ]
 

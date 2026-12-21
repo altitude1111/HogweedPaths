@@ -9,13 +9,15 @@ interface Props {
   /** Which page this is: its title, and the menu leaves it out. */
   id: PageId
   children?: ReactNode
+  /** Drawn between the header and the menu band (the atlas's band of hogweed drawings). */
+  beforeMenu?: ReactNode
 }
 
 /**
  * Page frame shared by every page: header with title and info strip, the "main menu" band
  * (except on the landing, whose nav tiles do that job), content, footer.
  */
-export function Page({ id, children }: Props) {
+export function Page({ id, children, beforeMenu }: Props) {
   const { title } = pages[id]
   const isHome = id === 'home'
 
@@ -26,6 +28,7 @@ export function Page({ id, children }: Props) {
   return (
     <>
       <PageHeader title={title} linkHome={!isHome} />
+      {beforeMenu}
       {!isHome && <MainMenu current={id} />}
       <main>{children}</main>
       <Footer />

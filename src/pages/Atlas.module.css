@@ -1,0 +1,33 @@
+/* Geometry from the Figma atlas frame (124:31067); numbers are design pixels at 1920 wide. */
+
+/*
+ * The band of hogweed drawings fills the frame from the header (where other pages have the menu
+ * band, y 361) to the menu band, which the atlas has at y 1064. The drawing starts at y 366 and
+ * x −233 and is 2387 wide, so it runs off both edges of the page. It scales with the page width
+ * beyond 1920 too (where --u stops), so it always spans the page.
+ */
+.band {
+  --scale: calc(100cqw / 1920);
+
+  position: relative;
+  height: calc(703 * var(--scale));
+  overflow: hidden;
+}
+
+.bandDrawing {
+  position: absolute;
+  top: calc(5 * var(--scale));
+  left: calc(-233 * var(--scale));
+}
+
+/*
+ * Section titles are 408 px tiles. "Page in development" sits 199 px below the open title's grid
+ * line and as far above the next one (y 9444 between 9245 and 9715); the footer follows the last
+ * title after 40 px.
+ */
+.sections {
+  --in-development-space-above: calc(199 * var(--u));
+  --in-development-space-below: calc(199 * var(--u));
+
+  padding-bottom: calc(40 * var(--u));
+}

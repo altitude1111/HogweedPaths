@@ -157,10 +157,6 @@
       "name": "gallery-home-4"
     },
     {
-      "id": "165:2",
-      "name": "mothers-tales-loop"
-    },
-    {
       "id": "294:62449",
       "name": "strip-day-of-cycle"
     },
@@ -271,6 +267,41 @@
     {
       "id": "367:337761",
       "name": "gallery-08"
+    },
+    {
+      "id": "376:11285",
+      "name": "atlas-band",
+      "$comment": "The atlas page: the band of hogweed drawings between the header and the menu band (2387 wide, from x -233: it runs off both edges)."
+    },
+    {
+      "id": "373:8343",
+      "name": "atlas-taxonomy-sign"
+    },
+    {
+      "id": "376:11027",
+      "name": "atlas-photo-leaf",
+      "$comment": "The symbols on the three Mother's Tales photos, left to right."
+    },
+    {
+      "id": "373:9243",
+      "name": "atlas-photo-circle"
+    },
+    {
+      "id": "373:9246",
+      "name": "atlas-photo-umbel"
+    },
+    {
+      "id": "376:29326",
+      "name": "atlas-circles",
+      "$comment": "Mother's Tales: the row of 4 circles, the line of umbels and the row of 4 leaves, each exported whole."
+    },
+    {
+      "id": "376:29309",
+      "name": "atlas-umbels"
+    },
+    {
+      "id": "376:29285",
+      "name": "atlas-leaves"
     }
   ],
   "tokens": {
