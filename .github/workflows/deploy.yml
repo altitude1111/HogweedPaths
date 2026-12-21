@@ -27,17 +27,19 @@ jobs:
           cache: npm
       - run: npm ci
       # The licensed display font is never in the repo (PLAN-v2.md, "Display font"): it comes
-      # from a secret holding the WOFF2 as base64. Without the secret the site uses Roboto Serif.
+      # from two secrets holding the two halves of the WOFF2 as base64 (one secret would be over
+      # GitHub's 48 KB limit once encrypted). Without them the site uses Roboto Serif.
       - name: Write the display font
         env:
-          CONSTRICTOR_WOFF2: ${{ secrets.CONSTRICTOR_WOFF2 }}
+          CONSTRICTOR_WOFF2_1: ${{ secrets.CONSTRICTOR_WOFF2_1 }}
+          CONSTRICTOR_WOFF2_2: ${{ secrets.CONSTRICTOR_WOFF2_2 }}
         run: |
-          if [ -n "$CONSTRICTOR_WOFF2" ]; then
+          if [ -n "$CONSTRICTOR_WOFF2_1" ] && [ -n "$CONSTRICTOR_WOFF2_2" ]; then
             mkdir -p public/fonts
-            printf '%s' "$CONSTRICTOR_WOFF2" | base64 -d > public/fonts/Constrictor-XWideLight.woff2
+            printf '%s%s' "$CONSTRICTOR_WOFF2_1" "$CONSTRICTOR_WOFF2_2" | base64 -d > public/fonts/Constrictor-XWideLight.woff2
             echo "Display font: Constrictor"
           else
-            echo "Display font: Roboto Serif (no CONSTRICTOR_WOFF2 secret)"
+            echo "Display font: Roboto Serif (no CONSTRICTOR_WOFF2_1/_2 secrets)"
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
